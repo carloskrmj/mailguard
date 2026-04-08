@@ -1,0 +1,968 @@
+import re
+import unicodedata
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+try:
+    from html_utils import processar_html_completo
+except ModuleNotFoundError:
+    import sys
+
+    sys.path.append(str(Path(__file__).resolve().parents[2]))
+    from html_utils import processar_html_completo
+
+from app_core.template_scoring import evaluate_template_score
+
+
+CAMPO_NOME = "%%Nome%%"
+CAMPO_NOME_CURSO = "%%NomeCurso%%"
+EMAIL_CONTATO = "cursopresencialsp@fgv.br"
+HEADER_URL = "https://www18.fgv.br/mailing/_EXT/2026/Header/POS_IDE.png"
+FOOTER_URL = (
+    "https://www18.fgv.br/mailing/_EXT/2025/RJ/PRESIDENCIA/10268_mestrado/"
+    "DPE/inscricao/images/footer.png"
+)
+WHATSAPP_IMAGE_URL = (
+    "https://www18.fgv.br/mailing/_EXT/2025/RJ/PRESIDENCIA/8139_mestradao/images/tulio.png"
+)
+SMS_TOTAL_LIMIT = 160
+SMS_PREFIX = "FGV: "
+SMS_OPTOUT = "(p/ sair envie ENCERRAR)"
+SMS_LINK_TAG = "%%LinkSMS%%"
+SMS_LINK_LEN_FOR_COUNT = 21
+
+
+@dataclass(frozen=True)
+class TemplateProfile:
+    cta_text: str
+    cta_url_field: str
+    whatsapp_url: str
+
+
+PROFILES_BY_PHASE_KEY = {
+    "fase4.1": TemplateProfile(
+        cta_text="AGENDAMENTO",
+        cta_url_field="%%URLAgenda%%",
+        whatsapp_url="https://api.whatsapp.com/send/?phone=551137993455&text=Gostaria+de+receber+informa%C3%A7%C3%B5es+sobre+agendamento+da+entrevista+do+MBA+da+FGV.&type=phone_number&app_absent=0",
+    ),
+    "fase4.2": TemplateProfile(
+        cta_text="REAGENDE",
+        cta_url_field="%%URLReagenda%%",
+        whatsapp_url="https://api.whatsapp.com/send/?phone=551137993455&text=Gostaria+de+receber+informa%C3%A7%C3%B5es+sobre+reagendamento+da+entrevista+do+MBA+da+FGV.&type=phone_number&app_absent=0",
+    ),
+    "fase4.3": TemplateProfile(
+        cta_text="MATRICULE-SE",
+        cta_url_field="%%URLMatricula%%",
+        whatsapp_url="https://api.whatsapp.com/send/?phone=551137993455&text=Gostaria+de+receber+informa%C3%A7%C3%B5es+sobre+a+matr%C3%ADcula+do+MBA+da+FGV.&type=phone_number&app_absent=0",
+    ),
+    "fase4.4": TemplateProfile(
+        cta_text="FINALIZAR",
+        cta_url_field="%%URLDocumentacao%%",
+        whatsapp_url="https://api.whatsapp.com/send/?phone=551137993455&text=Gostaria+de+receber+informa%C3%A7%C3%B5es+sobre+os+documentos+do+MBA+da+FGV.&type=phone_number&app_absent=0",
+    ),
+    "fase4.5": TemplateProfile(
+        cta_text="PAGAMENTOS",
+        cta_url_field="%%URLPagamento%%",
+        whatsapp_url="https://api.whatsapp.com/send/?phone=551137993455&text=Gostaria+de+receber+informa%C3%A7%C3%B5es+sobre+os+pagamentos+do+MBA+da+FGV.&type=phone_number&app_absent=0",
+    ),
+    "fase4.6": TemplateProfile(
+        cta_text="PENDÊNCIAS",
+        cta_url_field="%%URLPendencia%%",
+        whatsapp_url="https://api.whatsapp.com/send/?phone=551137993455&text=Gostaria+de+receber+informa%C3%A7%C3%B5es+sobre+as+pend%C3%AAncias+para+o+MBA+da+FGV.&type=phone_number&app_absent=0",
+    ),
+}
+
+# Regras específicas por fase/etapa para sobrescrever o CTA padrão do profile.
+# mode:
+# - "primary": usa botão principal da fase (com possibilidade de sobrescrever texto/url)
+# - "contact": usa botão de contato (WhatsApp)
+# - "none": não renderiza botão
+PHASE_STEP_CTA_OVERRIDES = {
+    "fase4.1": {
+        "confirmacao": {"mode": "none"},
+    },
+    "fase4.3": {
+        "reprovado": {"mode": "primary", "text": "SAIBA MAIS"},
+    },
+}
+
+
+def _normalize_text(text: str) -> str:
+    text = text.replace("```html", "").replace("```", "").strip()
+    text = text.replace(" – ", ". ").replace(" — ", ". ")
+    return text.strip()
+
+
+def _replace_dynamic_fields(text: str) -> str:
+    # Normaliza somente padrões conhecidos para evitar duplicação de %%...%%.
+    replacements = [
+        (r"%%\s*Nome\s*%%", CAMPO_NOME),
+        (r"%%\s*Programa\s*%%\s*em\s*%%\s*Curso\s*%%", CAMPO_NOME_CURSO),
+        (r"%%\s*Programa\s*%%", CAMPO_NOME_CURSO),
+        (r"%%\s*Curso\s*%%", CAMPO_NOME_CURSO),
+        (r"\{\{\s*CAMPO_NOME\s*}_CURSO\s*}", CAMPO_NOME_CURSO),
+        (r"\{\{\s*CAMPO_NOME_CURSO\s*}}", CAMPO_NOME_CURSO),
+        (r"\{\{\s*CAMPO_NOME\s*}}", CAMPO_NOME),
+        (r"\{\s*CAMPO_NOME_CURSO\s*\}", CAMPO_NOME_CURSO),
+        (r"\{\s*CAMPO_NOME\s*\}", CAMPO_NOME),
+        (r"%%\s*CAMPO_NOME\s*%%", CAMPO_NOME),
+        (r"%%\s*CAMPO_NOME_CURSO\s*%%", CAMPO_NOME_CURSO),
+        (r"%%\s*CAMPO_NOME\s*%%\s*_CURSO\s*%%", CAMPO_NOME_CURSO),
+        (r"%%\s*NomeCurso\s*%%", CAMPO_NOME_CURSO),
+        (r"%%\s*Nome\s*%%", CAMPO_NOME),
+    ]
+    for pattern, target in replacements:
+        text = re.sub(pattern, target, text, flags=re.IGNORECASE)
+
+    # Corrige artefatos como %%%%CAMPO_NOME%%%% -> %%Nome%%
+    text = re.sub(r"%{3,}\s*CAMPO_NOME\s*%{3,}", CAMPO_NOME, text, flags=re.IGNORECASE)
+    text = re.sub(
+        r"%{3,}\s*CAMPO_NOME_CURSO\s*%{3,}",
+        CAMPO_NOME_CURSO,
+        text,
+        flags=re.IGNORECASE,
+    )
+    text = re.sub(r"%{3,}\s*Nome\s*%{3,}", CAMPO_NOME, text, flags=re.IGNORECASE)
+    text = re.sub(r"%{3,}\s*NomeCurso\s*%{3,}", CAMPO_NOME_CURSO, text, flags=re.IGNORECASE)
+    text = re.sub(r"%{4,}", "%%", text)
+
+    # Substitui tokens nus apenas quando são palavras isoladas, sem tocar em %%...%% já corretos.
+    text = re.sub(r"(?<![%\w])CAMPO_NOME_CURSO(?![%\w])", CAMPO_NOME_CURSO, text)
+    text = re.sub(r"(?<![%\w])CAMPO_NOME(?![%\w])", CAMPO_NOME, text)
+    return text.strip()
+
+
+def _bold_dynamic_fields(text: str) -> str:
+    for field in (CAMPO_NOME_CURSO, CAMPO_NOME):
+        # Se já estiver em negrito, não altera.
+        text = re.sub(
+            rf"(?i)<\s*b\s*>\s*{re.escape(field)}\s*<\s*/\s*b\s*>",
+            f"<b>{field}</b>",
+            text,
+        )
+        # Aplica negrito sem capturar/remover espaços adjacentes.
+        text = re.sub(
+            rf"(?i)(?<!>){re.escape(field)}(?!<)",
+            f"<b>{field}</b>",
+            text,
+        )
+    return text
+
+
+def _enforce_spacing_around_dynamic_fields(text: str) -> str:
+    if not text:
+        return text
+
+    # Garante 1 espaço quando variável (ou variável em <b>) encosta em letra/número.
+    boundary_chars = r"A-Za-zÀ-ÖØ-öø-ÿ0-9"
+    targets = [
+        CAMPO_NOME,
+        CAMPO_NOME_CURSO,
+        f"<b>{CAMPO_NOME}</b>",
+        f"<b>{CAMPO_NOME_CURSO}</b>",
+        "%%Nome%%",
+        "%%NomeCurso%%",
+        "<b>%%Nome%%</b>",
+        "<b>%%NomeCurso%%</b>",
+    ]
+    for token in targets:
+        escaped = re.escape(token)
+        text = re.sub(rf"([{boundary_chars}])({escaped})", r"\1 \2", text)
+        text = re.sub(rf"({escaped})([{boundary_chars}])", r"\1 \2", text)
+
+    # Normaliza espaços múltiplos, preservando quebras com <br>.
+    text = re.sub(r"[ \t]{2,}", " ", text)
+    return text.strip()
+
+
+def _remove_unwanted_links_from_content(text: str) -> str:
+    # Remove âncoras HTML mantendo apenas o texto.
+    text = re.sub(r"(?is)<a\b[^>]*>(.*?)</a>", r"\1", text)
+    # Remove links markdown.
+    text = re.sub(r"\[([^\]]+)\]\((https?://[^\)]+)\)", r"\1", text)
+    # Remove URLs em texto puro.
+    text = re.sub(r"https?://\S+", "", text)
+    text = re.sub(r"\s{2,}", " ", text).strip()
+    return text
+
+
+def _mandatory_sections() -> str:
+    return """
+
+INSTRUÇÕES DE ESCRITA:
+- Siga estritamente as instruções da etapa recebidas no prompt.
+- Não invente contexto, persona, tom, estrutura ou regras que não estejam no prompt da etapa.
+- Fale diretamente com o candidato usando "você" e linguagem simples.
+- Mantenha o texto curto e escaneável.
+- Não incluir links no corpo do texto (o CTA é tratado separadamente no template).
+
+PROIBIDOS:
+- Tom de bronca ou culpa.
+- Expressões agressivas ou negativas.
+- Formalismo excessivo.
+- Emojis.
+- Linguagem jurídica ou burocrática.
+- Linguagem imperativa direta para ação do lead (ex.: "Agende agora", "Matricule-se", "Clique aqui", "Finalize hoje", "Garanta sua vaga").
+
+REGRAS OBRIGATÓRIAS DE VARIÁVEIS DINÂMICAS (CRÍTICO):
+- Use variáveis de forma contextual, somente quando fizer sentido para a etapa.
+- Se usar variável, utilize exatamente uma das formas permitidas:
+  - %%Nome%%
+  - %%NomeCurso%%
+  - %%DataEntrevistaTexto%%
+  - %%HoraEntrevista%%
+  - %%LocalEntrevista%%
+  - %%InicioTurmaTexto%%
+  - %%DataFimOfertaTexto%%
+  - %%HashEntrevista%%
+  - %%LinkProcesso%%
+  - %%UrlPrograma%%
+- Não invente novas variáveis.
+- As variáveis NUNCA podem ficar coladas em palavras.
+- Se houver texto antes e depois da variável, deve existir 1 espaço antes e 1 espaço depois.
+- Formato correto: "Especialização em %%NomeCurso%% na FGV".
+- Formato proibido: "Especialização em%%NomeCurso%%na FGV".
+- Também é proibido: "em%%NomeCurso%%", "%%NomeCurso%%na".
+
+AUTO-VALIDAÇÃO ANTES DE RESPONDER:
+1. Revise todo o texto.
+2. Corrija qualquer ocorrência de variável colada.
+3. Valide se o texto respeita as instruções da etapa sem adicionar regras externas.
+4. Só finalize quando NÃO existir padrão de variável colada (letra+%% ou %%+letra).
+
+""".strip()
+
+
+def _ensure_paragraphs(text: str) -> str:
+    if not text:
+        return text
+    if "<br><br>" in text or "<br/><br/>" in text:
+        return (
+            text.replace("<br/><br/>", "<br><br>")
+            .replace("<br /><br />", "<br><br>")
+            .replace("<br><br><br>", "<br><br>")
+        )
+    if "<br>" in text or "<br/>" in text:
+        text = text.replace("<br/>", "<br>")
+        text = text.replace("<br><br>", "|||BREAK|||")
+        text = text.replace("<br>", "<br><br>")
+        return text.replace("|||BREAK|||", "<br><br>")
+
+    sentences = text.replace(". ", ".|").split("|")
+    if len(sentences) < 3:
+        return text
+    size = len(sentences) // 2
+    p1 = " ".join(sentences[:size]).strip()
+    p2 = " ".join(sentences[size:]).strip()
+    return f"{p1}<br><br>{p2}".strip("<br><br>")
+
+
+def _resolve_profile(phase_key: str, phase_name: str) -> TemplateProfile:
+    profile = PROFILES_BY_PHASE_KEY.get(phase_key)
+    if profile:
+        return profile
+
+    phase_name_lower = phase_name.lower()
+    if "reagendamento" in phase_name_lower:
+        return PROFILES_BY_PHASE_KEY["fase4.2"]
+    if "entrevista" in phase_name_lower:
+        return PROFILES_BY_PHASE_KEY["fase4.1"]
+    if "aprova" in phase_name_lower:
+        return PROFILES_BY_PHASE_KEY["fase4.3"]
+    if "document" in phase_name_lower:
+        return PROFILES_BY_PHASE_KEY["fase4.4"]
+    if "pagamento" in phase_name_lower or "financeiro" in phase_name_lower:
+        return PROFILES_BY_PHASE_KEY["fase4.5"]
+    if "pend" in phase_name_lower:
+        return PROFILES_BY_PHASE_KEY["fase4.6"]
+    return PROFILES_BY_PHASE_KEY["fase4.1"]
+
+
+def _normalize_for_match(value: str) -> str:
+    normalized = unicodedata.normalize("NFKD", value or "")
+    normalized = "".join(ch for ch in normalized if not unicodedata.combining(ch))
+    return normalized.lower().strip()
+
+
+def _resolve_cta_mode(step_key: str, step_title: str) -> str:
+    step_key_n = _normalize_for_match(step_key)
+    step_title_n = _normalize_for_match(step_title)
+    joined = f"{step_key_n} {step_title_n}"
+
+    if any(token in joined for token in ("approach", "chamada")):
+        return "contact"
+    if any(token in joined for token in ("sem_cta", "sem cta", "no_cta", "no cta")):
+        return "none"
+    if any(token in joined for token in ("confirmacao", "confirmado", "matriculado", "lembrete")):
+        return "none"
+    return "primary"
+
+
+def _resolve_phase_step_cta_override(
+    phase_key: str, step_key: str, step_title: str
+) -> dict[str, str] | None:
+    phase_rules = PHASE_STEP_CTA_OVERRIDES.get((phase_key or "").strip().lower())
+    if not phase_rules:
+        return None
+
+    step_key_n = _normalize_for_match(step_key)
+    step_title_n = _normalize_for_match(step_title)
+
+    for rule_step, rule_config in phase_rules.items():
+        rule_step_n = _normalize_for_match(rule_step)
+        if rule_step_n in step_key_n or rule_step_n in step_title_n:
+            return rule_config
+    return None
+
+
+def _resolve_cta_mode_with_override(
+    phase_key: str, step_key: str, step_title: str
+) -> tuple[str, dict[str, str] | None]:
+    override = _resolve_phase_step_cta_override(
+        phase_key=phase_key,
+        step_key=step_key,
+        step_title=step_title,
+    )
+    cta_mode = (override or {}).get(
+        "mode",
+        _resolve_cta_mode(step_key=step_key, step_title=step_title),
+    )
+    return cta_mode, override
+
+
+def _build_button_section(url_botao: str, texto_botao: str) -> str:
+    return f"""<table width="600" height="auto" border="0" cellpadding="0" cellspacing="0" align="center">
+  <tr>
+    <td width="50" height="auto"></td>
+    <td width="500" height="40"></td>
+    <td width="50" height="auto"></td>
+  </tr>
+  <tr>
+    <td width="200" height="auto"></td>
+    <td width="200" height="45" bgcolor="#002D4D"><p style="font-family: Arial, Verdana, sans-serif; font-size: 18px; line-height: 21px; margin: 0px; text-align: center; color: #FFFFFF;"><strong><a href="{url_botao}" target="_blank" style="text-decoration: none; color: #FFFFFF;">{texto_botao}</a></strong></p></td>
+    <td width="200" height="auto"></td>
+  </tr>
+  <tr>
+    <td width="50" height="auto"></td>
+    <td width="500" height="30"></td>
+    <td width="50" height="auto"></td>
+  </tr>
+</table>"""
+
+
+def _resolve_cta_section(
+    profile: TemplateProfile,
+    phase_key: str,
+    step_key: str,
+    step_title: str,
+    cta_text_ai: str = "",
+) -> str:
+    cta_mode, override = _resolve_cta_mode_with_override(
+        phase_key=phase_key,
+        step_key=step_key,
+        step_title=step_title,
+    )
+    if cta_mode == "none":
+        return ""
+    if cta_mode == "contact":
+        contato_url = (override or {}).get("url", profile.whatsapp_url)
+        contato_texto = (cta_text_ai or "").strip() or (override or {}).get("text", "ENTRE EM CONTATO")
+        if not contato_url:
+            raise ValueError("CTA de contato solicitado, mas URL de WhatsApp não foi configurada.")
+        if not contato_texto:
+            raise ValueError("CTA de contato solicitado, mas texto de botão não foi configurado.")
+        return _build_button_section(url_botao=contato_url, texto_botao=contato_texto)
+
+    primary_url = (override or {}).get("url", profile.cta_url_field)
+    primary_text = (cta_text_ai or "").strip() or (override or {}).get("text", profile.cta_text)
+    if not primary_url:
+        raise ValueError("CTA principal solicitado, mas campo de URL de botão não foi configurado.")
+    if not primary_text:
+        raise ValueError("CTA principal solicitado, mas texto de botão não foi configurado.")
+    return _build_button_section(url_botao=primary_url, texto_botao=primary_text)
+
+
+def _build_html_template(
+    phase_key: str,
+    titulo: str,
+    conteudo: str,
+    profile: TemplateProfile,
+    step_key: str,
+    cta_text_ai: str = "",
+) -> str:
+    secao_botao = _resolve_cta_section(
+        profile=profile,
+        phase_key=phase_key,
+        step_key=step_key,
+        step_title=titulo,
+        cta_text_ai=cta_text_ai,
+    )
+    return f"""<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>FGV - {titulo}</title>
+</head>
+<body bgcolor="#FFFFFF" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<table width="600" height="auto" border="0" cellpadding="0" cellspacing="0" align="center">
+  <tr>
+    <td><img src="{HEADER_URL}" width="600" height="auto" alt="header" style="display: block; border: 0;"></td>
+  </tr>
+</table>
+<table width="600" height="auto" border="0" cellpadding="0" cellspacing="0" align="center">
+  <tr>
+    <td width="50" height="40"></td>
+    <td width="500" height="auto"></td>
+    <td width="50" height="auto"></td>
+  </tr>
+  <tr>
+    <td width="50" height="auto"></td>
+    <td width="500" height="auto"><p style="font-family: Arial, verdana, sans-serif; color: #5b5b5f; font-size: 14px; margin: 0; line-height: 21px;"><strong style="color: #002D4B; font-size: 18px;">{titulo}</strong><br><br>
+        Olá, <b>{CAMPO_NOME}</b>,
+        <br><br>
+        {conteudo}
+        </p></td>
+    <td width="50" height="auto"></td>
+  </tr>
+  <tr>
+    <td width="50" height="30"></td>
+    <td width="500" height="auto"></td>
+    <td width="50" height="auto"></td>
+  </tr>
+</table>
+{secao_botao}
+<table width="600" height="auto" border="0" cellpadding="0" cellspacing="0" align="center">
+  <tr>
+    <td width="50" height="auto"></td>
+    <td width="500" height="1" bgcolor="#002D4D"></td>
+    <td width="50" height="auto"></td>
+  </tr>
+  <tr>
+    <td width="50" height="auto"></td>
+    <td width="500" height="40"></td>
+    <td width="50" height="auto"></td>
+  </tr>
+</table>
+<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#dbe1e4">
+  <tr>
+    <td width="50" height="auto"></td>
+    <td width="320" height="20"></td>
+    <td width="30" height="20"></td>
+    <td width="150" height="20"></td>
+    <td width="50" height="auto"></td>
+  </tr>
+  <tr>
+    <td width="50"></td>
+    <td width="300" align="left">
+    <p style="font-family: Arial, verdana, sans-serif; color: #003a78; font-size: 16px; line-height: 23px; margin: 0px; letter-spacing: 0.3px">Caso haja dúvidas, você poderá entrar em contato com a FGV pelo e-mail <a href="mailto:{EMAIL_CONTATO}" target="_blank" style="color: #002d4b; text-decoration: none;"><strong>{EMAIL_CONTATO}</strong></a> ou pelo telefone <strong style="color: #002d4b;">(11) 3799-3455</strong></p>
+    </td>
+    <td width="50"></td>
+    <td width="150">
+    <a href="{profile.whatsapp_url}" target="_blank" style="border: 0;"><img src="{WHATSAPP_IMAGE_URL}" style="display: block; border: 0;" alt="Graduação FGV" width="150" height="auto"/></a>
+    </td>
+    <td width="50"></td>
+  </tr>
+  <tr>
+    <td width="50" height="auto"></td>
+    <td width="320" height="20"></td>
+    <td width="30" height="20"></td>
+    <td width="150" height="20"></td>
+    <td width="50" height="auto"></td>
+  </tr>
+</table>
+<table width="600" height="auto" border="0" cellpadding="0" cellspacing="0" align="center">
+  <tr>
+<td width="600" height="30">
+</td>
+</tr>
+  <tr>
+<td width="600" height="auto">
+<img src="{FOOTER_URL}" width="600" height="auto" alt="Além de tudo, FGV" style="display: block; border: 0;"/>
+</td>
+</tr>
+</table>
+<!--Barra DICOM 2024 Portugues-->
+<table width="600" height="53" border="0" cellpadding="0" cellspacing="0" align="center" bgcolor="#ffffff">
+  <tr>
+    <td width="auto" height="auto" bgcolor="#ffffff"><a href="https://portal.fgv.br/" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2026/600/pt/imagens/barra_dicom_600px_pt_01.png" width="363" height="53" alt="DICOM" style="display:block; border:0px"></a></td>
+    <td bgcolor="#ffffff"><a href="https://www.linkedin.com/company/fgv" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2026/600/pt/imagens/barra_dicom_600px_pt_02.png" width="42" height="53" alt="LinkedIn" style="display:block;border:0px"></a></td>
+    <td bgcolor="#ffffff"><a href="https://www.facebook.com/FGV/" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2026/600/pt/imagens/barra_dicom_600px_pt_03.png" width="26" height="53" alt="Facebook" style="display:block;border:0px"></a></td>
+    <td width="auto" height="auto" bgcolor="#ffffff"><a href="https://www.instagram.com/FGV.OFICIAL/" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2026/600/pt/imagens/barra_dicom_600px_pt_04.png" width="27" height="53" alt="Instagram" style="display:block; border:0px"></a></td>
+    <td width="auto" height="auto" bgcolor="#ffffff"><a href="https://twitter.com/fgv" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2026/600/pt/imagens/barra_dicom_600px_pt_05.png" width="26" height="53" alt="Twitter" style="display:block; border:0px"></a></td>
+    <td bgcolor="#ffffff"><a href="https://www.tiktok.com/@fgv.oficial" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2026/600/pt/imagens/barra_dicom_600px_pt_06.png" width="26" height="53" alt="TikTok" style="display:block;border:0px"></a></td>
+    <td bgcolor="#ffffff"><a href="https://www.youtube.com/fgv" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2026/600/pt/imagens/barra_dicom_600px_pt_07.png" width="27" height="53" alt="YouTube" style="display:block;border:0px"></a></td>
+    <td width="30"></td>
+  </tr>
+</table>
+<!--Barra DICOM 2024 Portugues-->
+<custom name="opencounter" type="tracking"/>
+<p>
+  &nbsp;
+</p>
+ 
+<table cellpadding="2" cellspacing="0" ID="Table5" Border=0 width="100%">
+  <tr>
+    <td align="center">
+      <font face="Arial, sans-serif" color="#444444" size="1">
+        Este e-mail foi enviado por: <b>%%Member_Busname%%</b><br>%%Member_Addr%% %%Member_City%%, %%Member_State%%, %%Member_PostalCode%%, %%Member_Country%%<br><br>
+    
+        Para visualizar este e-mail como página da web, acesse <a href="%%view_email_url%%"> aqui</a>.<br><br>
+        Acesse <a href="%%profile_center_url%%">aqui</a> para atualizar seus dados conosco.<br><br>
+ 
+        Caso não queira mais receber nossos e-mails, clique <a href="%%unsub_center_url%%" alias="Unsubscribe">aqui</a>.
+      </font>
+    </td>
+  </tr>
+</table>
+
+<p>
+  &nbsp;
+</p>
+</body>
+</html>"""
+
+
+def _generate_step_content(client: Any, step_title: str, step_prompt: str, model: str) -> str:
+    enforced_prompt = f"{step_prompt.strip()}\n\n{_mandatory_sections()}"
+    system_prompt = f"""
+Você é um especialista em email marketing para instituições de ensino premium.
+
+TAREFA:
+{enforced_prompt}
+
+FORMATO OBRIGATÓRIO:
+- Retorne apenas o conteúdo HTML do corpo do email (sem template completo).
+- O conteúdo deve ter exatamente 2 parágrafos separados por <br><br>.
+- Não começar com "Olá" (a saudação já existe no template base).
+- Não incluir blocos markdown.
+- Não incluir links (nem em texto, nem em tag HTML).
+"""
+
+    response = client.chat.completions.create(
+        model=model,
+        messages=[
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": f"Gere o conteúdo do email: {step_title}"},
+        ],
+        temperature=0.4,
+        max_tokens=1800,
+    )
+    return response.choices[0].message.content or ""
+
+
+def _generate_step_title(client: Any, phase_name: str, step_key: str, step_prompt: str, model: str) -> str:
+    system_prompt = """
+Você é especialista em CRM educacional da FGV.
+Crie UM título de email em português (pt-BR), curto e natural, para a etapa informada.
+
+REGRAS OBRIGATÓRIAS:
+- O título deve conter obrigatoriamente a variável %%Nome%%.
+- Retorne somente o título, sem aspas, sem markdown e sem explicações.
+- Não use emojis.
+- Não use quebras de linha.
+- Tamanho recomendado: até 70 caracteres.
+""".strip()
+    user_prompt = (
+        f"Fase: {phase_name}\n"
+        f"Etapa: {step_key}\n\n"
+        f"Instruções da etapa:\n{step_prompt}\n\n"
+        "Gere o título agora."
+    )
+    response = client.chat.completions.create(
+        model=model,
+        messages=[
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt},
+        ],
+        temperature=0.6,
+        max_tokens=80,
+    )
+    raw_title = (response.choices[0].message.content or "").strip().strip('"').strip("'")
+    raw_title = " ".join(raw_title.split())
+    title = _replace_dynamic_fields(raw_title)
+    if CAMPO_NOME not in title:
+        title = f"{CAMPO_NOME}, {title}" if title else f"{CAMPO_NOME}, sua jornada na FGV continua"
+    return title
+
+
+def _generate_cta_text(client: Any, phase_name: str, step_key: str, step_prompt: str, model: str) -> str:
+    system_prompt = """
+Você é especialista em copy de botões de email para CRM educacional.
+Gere APENAS o texto do botão CTA em português (pt-BR).
+
+REGRAS:
+- Retorne somente o texto do botão, sem aspas e sem explicações.
+- Máximo de 3 palavras.
+- Preferir caixa alta.
+- Sem pontuação final.
+- Sem emojis.
+""".strip()
+    user_prompt = (
+        f"Fase: {phase_name}\n"
+        f"Etapa: {step_key}\n\n"
+        f"Instruções da etapa:\n{step_prompt}\n\n"
+        "Gere o texto do CTA do botão."
+    )
+    response = client.chat.completions.create(
+        model=model,
+        messages=[
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt},
+        ],
+        temperature=0.4,
+        max_tokens=20,
+    )
+    raw = (response.choices[0].message.content or "").strip().strip('"').strip("'")
+    text = " ".join(raw.split())
+    text = re.sub(r"[^\wÀ-ÖØ-öø-ÿ ]+", "", text).strip()
+    words = text.split()
+    if len(words) > 3:
+        words = words[:3]
+    text = " ".join(words).upper()
+    return text or ""
+
+
+def _extract_plain_text_for_sms(text: str) -> str:
+    if not text:
+        return ""
+    text = re.sub(r"(?i)<br\s*/?>", " ", text)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = text.replace("&nbsp;", " ")
+    text = re.sub(r"\s{2,}", " ", text)
+    return text.strip()
+
+
+def _strip_accents_for_sms(text: str) -> str:
+    normalized = unicodedata.normalize("NFKD", text or "")
+    return "".join(ch for ch in normalized if not unicodedata.combining(ch))
+
+
+def _remove_disallowed_sms_variables(text: str) -> str:
+    def _repl(match: re.Match) -> str:
+        token = match.group(0)
+        return token if token == SMS_LINK_TAG else ""
+
+    return re.sub(r"%%[^%]+%%", _repl, text)
+
+
+def _sanitize_sms_body(text: str) -> str:
+    text = _extract_plain_text_for_sms(text)
+    text = text.replace(SMS_PREFIX, " ")
+    text = text.replace(SMS_OPTOUT, " ")
+    text = _remove_disallowed_sms_variables(text)
+    text = _strip_accents_for_sms(text)
+    text = re.sub(r"[^\x20-\x7E]+", " ", text)
+    text = re.sub(r"\s{2,}", " ", text).strip()
+    return text
+
+
+def _estimated_sms_length(text: str) -> int:
+    if not text:
+        return 0
+    expanded = text.replace(SMS_LINK_TAG, "X" * SMS_LINK_LEN_FOR_COUNT)
+    return len(expanded)
+
+
+def _truncate_sms_body_to_budget(text: str, body_budget: int) -> str:
+    if body_budget <= 0:
+        return ""
+    if _estimated_sms_length(text) <= body_budget:
+        return text.strip()
+
+    out = []
+    index = 0
+    while index < len(text):
+        if text.startswith(SMS_LINK_TAG, index):
+            next_candidate = "".join(out) + SMS_LINK_TAG
+            if _estimated_sms_length(next_candidate) > body_budget:
+                break
+            out.append(SMS_LINK_TAG)
+            index += len(SMS_LINK_TAG)
+            continue
+
+        next_candidate = "".join(out) + text[index]
+        if _estimated_sms_length(next_candidate) > body_budget:
+            break
+        out.append(text[index])
+        index += 1
+
+    truncated = "".join(out).rstrip()
+    if " " in truncated and index < len(text):
+        truncated = truncated.rsplit(" ", 1)[0].rstrip()
+    return truncated
+
+
+def _build_final_sms_message(body_text: str) -> str:
+    body_text = body_text.strip()
+    if body_text:
+        return f"{SMS_PREFIX}{body_text} {SMS_OPTOUT}"
+    return f"{SMS_PREFIX}{SMS_OPTOUT}"
+
+
+def _sms_body_budget() -> int:
+    # 160 total - (cabecalho + espaco antes do opt-out + opt-out)
+    # Exatamente a regra de 130 chars para corpo sem link.
+    return SMS_TOTAL_LIMIT - len(SMS_PREFIX) - 1 - len(SMS_OPTOUT)
+
+
+def analyze_sms_message_text(message_text: str) -> dict:
+    body = message_text or ""
+    if body.startswith(SMS_PREFIX):
+        body = body[len(SMS_PREFIX) :]
+    if body.endswith(SMS_OPTOUT):
+        body = body[: -len(SMS_OPTOUT)]
+    body = body.strip()
+    if body.endswith(")"):
+        # fallback para caso raro de opt-out colado com separador inconsistente
+        body = re.sub(r"\(?p/\s*sair\s*envie\s*ENCERRAR\)?$", "", body).strip()
+
+    full_estimated = _estimated_sms_length(message_text)
+    has_accents = _strip_accents_for_sms(message_text) != message_text
+    starts_ok = message_text.startswith(SMS_PREFIX)
+    ends_ok = message_text.endswith(SMS_OPTOUT)
+    body_budget = _sms_body_budget()
+    body_estimated = _estimated_sms_length(body)
+    contains_link = SMS_LINK_TAG in body
+    body_text_budget = body_budget - (SMS_LINK_LEN_FOR_COUNT if contains_link else 0)
+
+    return {
+        "char_count": full_estimated,
+        "max_chars": SMS_TOTAL_LIMIT,
+        "status": "generated",
+        "source": "manual",
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "rules": {
+            "starts_with_prefix": starts_ok,
+            "ends_with_optout": ends_ok,
+            "has_accents": has_accents,
+            "contains_only_allowed_variables": _remove_disallowed_sms_variables(message_text) == message_text,
+            "contains_link_tag": contains_link,
+            "body_budget": body_budget,
+            "body_estimated_chars": body_estimated,
+            "body_text_budget_if_link": body_text_budget,
+            "within_total_limit": full_estimated <= SMS_TOTAL_LIMIT,
+        },
+    }
+
+
+def _build_sms_from_email_content(
+    client: Any,
+    phase_name: str,
+    step_key: str,
+    email_title: str,
+    email_content: str,
+    model: str,
+    max_chars: int = SMS_TOTAL_LIMIT,
+) -> dict:
+    sms_system_prompt = """
+Você adapta conteúdo de email para SMS em português (pt-BR).
+
+REGRAS OBRIGATÓRIAS:
+- Resuma e adapte para SMS curto e direto.
+- Retorne APENAS o corpo da mensagem (sem "FGV: " e sem "(p/ sair envie ENCERRAR)").
+- Limite do corpo: 130 caracteres (contando espacos).
+- Nao use acentos e nao use cedilha.
+- Nao usar HTML, markdown ou emojis.
+- Nao use variaveis, exceto %%LinkSMS%%.
+- Se usar %%LinkSMS%%, considere que ele conta como 21 caracteres no limite.
+- Use escrita rapida aceitavel (ex.: p/, 18h).
+""".strip()
+    sms_user_prompt = (
+        f"Fase: {phase_name}\n"
+        f"Etapa: {step_key}\n"
+        f"Título do email: {email_title}\n\n"
+        f"Conteúdo do email:\n{email_content}\n\n"
+        "Gere agora o corpo do SMS."
+    )
+    try:
+        response = client.chat.completions.create(
+            model=model,
+            messages=[
+                {"role": "system", "content": sms_system_prompt.format(max_chars=max_chars)},
+                {"role": "user", "content": sms_user_prompt},
+            ],
+            temperature=0.3,
+            max_tokens=220,
+        )
+        raw_sms = (response.choices[0].message.content or "").strip().strip('"').strip("'")
+        sms_body = _sanitize_sms_body(raw_sms)
+        sms_body = _truncate_sms_body_to_budget(sms_body, _sms_body_budget())
+        sms_text = _build_final_sms_message(sms_body)
+        sms_metrics = analyze_sms_message_text(sms_text)
+        return {
+            "text": sms_text,
+            "char_count": sms_metrics["char_count"],
+            "max_chars": max_chars,
+            "status": "generated",
+            "source": "ai",
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "rules": sms_metrics["rules"],
+        }
+    except Exception:
+        fallback_source = f"{email_title}. {email_content}".strip(". ").strip()
+        fallback_body = _sanitize_sms_body(fallback_source)
+        fallback_body = _truncate_sms_body_to_budget(fallback_body, _sms_body_budget())
+        fallback_sms = _build_final_sms_message(fallback_body)
+        fallback_metrics = analyze_sms_message_text(fallback_sms)
+        return {
+            "text": fallback_sms,
+            "char_count": fallback_metrics["char_count"],
+            "max_chars": max_chars,
+            "status": "fallback",
+            "source": "fallback",
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "rules": fallback_metrics["rules"],
+        }
+
+
+def regenerate_sms_for_payload(
+    client: Any,
+    payload: dict,
+    model: str = "gpt-4.1-mini",
+    max_chars: int = SMS_TOTAL_LIMIT,
+) -> dict:
+    phase_name = str(payload.get("phase_name", "")).strip()
+    step_key = str(payload.get("step_key", "")).strip()
+    email_title = str(payload.get("title", "")).strip()
+    email_content = str(payload.get("content", "")).strip()
+
+    # Quando o HTML foi carregado manualmente (sem geração IA prévia),
+    # usamos o texto extraído do próprio HTML como fonte para adaptação do SMS.
+    if not email_content:
+        html_source = str(payload.get("html", "")).strip()
+        email_content = _extract_plain_text_for_sms(html_source)
+
+    if not email_title:
+        email_title = f"{phase_name} - {step_key}".strip(" -")
+
+    return _build_sms_from_email_content(
+        client=client,
+        phase_name=phase_name,
+        step_key=step_key,
+        email_title=email_title,
+        email_content=email_content,
+        model=model,
+        max_chars=max_chars,
+    )
+
+
+def generate_template_for_step(
+    client: Any,
+    phase_key: str,
+    phase_name: str,
+    step_key: str,
+    step_prompt: str,
+    model: str = "gpt-4.1-mini",
+    generate_subject: bool = True,
+) -> dict:
+    profile = _resolve_profile(phase_key, phase_name)
+    step_title = _generate_step_title(
+        client=client,
+        phase_name=phase_name,
+        step_key=step_key,
+        step_prompt=step_prompt,
+        model=model,
+    )
+    generated = _generate_step_content(client, step_title, step_prompt, model=model)
+    content = _enforce_spacing_around_dynamic_fields(
+        _bold_dynamic_fields(
+            _ensure_paragraphs(
+                _remove_unwanted_links_from_content(
+                    _replace_dynamic_fields(_normalize_text(generated))
+                )
+            )
+        )
+    )
+    title = _enforce_spacing_around_dynamic_fields(
+        _bold_dynamic_fields(_replace_dynamic_fields(step_title))
+    )
+    cta_mode, _ = _resolve_cta_mode_with_override(
+        phase_key=phase_key,
+        step_key=step_key,
+        step_title=title,
+    )
+    cta_text_ai = ""
+    if cta_mode != "none":
+        cta_text_ai = _generate_cta_text(
+            client=client,
+            phase_name=phase_name,
+            step_key=step_key,
+            step_prompt=step_prompt,
+            model=model,
+        )
+
+    html = _build_html_template(
+        phase_key=phase_key,
+        titulo=title,
+        conteudo=content,
+        profile=profile,
+        step_key=step_key,
+        cta_text_ai=cta_text_ai,
+    )
+    subject = ""
+    if generate_subject:
+        try:
+            html, subject = processar_html_completo(
+                html=html,
+                client=client,
+                tema=f"{phase_name} - {step_key}",
+                gerar_assunto=True,
+            )
+        except Exception:
+            subject = ""
+
+    sms_artifact = _build_sms_from_email_content(
+        client=client,
+        phase_name=phase_name,
+        step_key=step_key,
+        email_title=title,
+        email_content=content,
+        model=model,
+        max_chars=SMS_TOTAL_LIMIT,
+    )
+    template_score = evaluate_template_score(
+        client=client,
+        model=model,
+        html=html,
+        title=title,
+        content=content,
+        cta_text=cta_text_ai,
+    )
+
+    pipeline_stages = [
+        {
+            "stage": "email_generation",
+            "status": "generated",
+            "artifacts": ["title", "content", "html", "subject"],
+        },
+        {
+            "stage": "sms_adaptation",
+            "status": sms_artifact["status"],
+            "artifacts": ["sms_text"],
+        },
+        {
+            "stage": "template_scoring",
+            "status": template_score.get("status", "error"),
+            "artifacts": ["template_score"],
+        },
+    ]
+
+    return {
+        "html": html,
+        "subject": subject,
+        "content": content,
+        "title": title,
+        "cta_text": cta_text_ai,
+        "phase_key": phase_key,
+        "phase_name": phase_name,
+        "step_key": step_key,
+        "sms_text": sms_artifact["text"],
+        "sms": sms_artifact,
+        "template_score": template_score,
+        "pipeline": {
+            "stages": pipeline_stages,
+            "reprocessable": {"sms_only": True, "score_only": True},
+        },
+    }
