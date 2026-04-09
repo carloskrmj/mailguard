@@ -109,12 +109,14 @@ def render_editor(state_key: str, template_html: str) -> str:
         df = pd.DataFrame(st.session_state[rows_key])
         edited_df = st.data_editor(
             df,
+            height=791,
             use_container_width=True,
             hide_index=True,
             disabled=["id", "original"],
             key=f"data_editor_{state_key}",
+            column_order=["original", "editado"],
             column_config={
-                "id": st.column_config.NumberColumn("ID", width="small"),
+                #"id": st.column_config.NumberColumn("ID", width="small"),
                 "original": st.column_config.TextColumn("Original", width="medium"),
                 "editado": st.column_config.TextColumn("Editado", width="large"),
             },

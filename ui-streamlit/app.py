@@ -370,141 +370,161 @@ def render_selected_step(phases: dict, api_key: str, model: str, render_height: 
 
     phase_display_name = phases[selected_phase].get("nome_fase", selected_phase)
     st.markdown(f"### {phase_display_name} - {selected_step}")
-    st.caption("Título do email: gerado dinamicamente por IA a cada geração")
-
-    with st.expander("Prompt da etapa", expanded=False):
-        st.code(step_payload["prompt"], language="text")
+    st.caption("Fluxo: 1) Geração  2) Avaliação  3) Edição  4) Exportação")
 
     selected_key = f"{selected_phase}::{selected_step}"
     upload_toggle_key = f"show_upload_{selected_key}"
     if upload_toggle_key not in st.session_state:
         st.session_state[upload_toggle_key] = False
 
-    col_generate, col_load = st.columns([1, 1])
-    with col_generate:
-        if st.button("Gerar template HTML desta etapa", key=f"generate_html_{selected_phase}_{selected_step}"):
-            if not api_key:
-                st.error("OPENAI_API_KEY não encontrada no .env.")
-            else:
-                with st.spinner("Gerando email, adaptando SMS e avaliando score do template..."):
-                    try:
-                        client = OpenAI(api_key=api_key)
-                        html_payload = generate_template_for_step(
-                            client=client,
-                            phase_key=selected_phase,
-                            phase_name=phase_display_name,
-                            step_key=selected_step,
-                            step_prompt=step_payload["prompt"],
-                            model=model,
-                            generate_subject=generate_subject,
-                        )
-                        payloads = st.session_state.get("generated_html_payloads", {})
-                        payloads[selected_key] = html_payload
-                        st.session_state["generated_html_payloads"] = payloads
-                        st.success("Email, SMS e score do template gerados com sucesso.")
-                    except Exception as exc:
-                        st.error(f"Erro ao gerar template HTML: {exc}")
+    with st.container(border=True):
+        st.markdown("#### 1. Geração e Entrada")
+        col_generate, col_load, col_prompt = st.columns([1.4, 1, 1])
+        with col_generate:
+            if st.button("Gerar template HTML desta etapa", key=f"generate_html_{selected_phase}_{selected_step}"):
+                if not api_key:
+                    st.error("OPENAI_API_KEY não encontrada no .env.")
+                else:
+                    with st.spinner("Gerando email, adaptando SMS e avaliando score do template..."):
+                        try:
+                            client = OpenAI(api_key=api_key)
+                            html_payload = generate_template_for_step(
+                                client=client,
+                                phase_key=selected_phase,
+                                phase_name=phase_display_name,
+                                step_key=selected_step,
+                                step_prompt=step_payload["prompt"],
+                                model=model,
+                                generate_subject=generate_subject,
+                            )
+                            payloads = st.session_state.get("generated_html_payloads", {})
+                            payloads[selected_key] = html_payload
+                            st.session_state["generated_html_payloads"] = payloads
+                            st.success("Email, SMS e score do template gerados com sucesso.")
+                        except Exception as exc:
+                            st.error(f"Erro ao gerar template HTML: {exc}")
 
-    with col_load:
-        if st.button("Carregar HTML", key=f"toggle_upload_{selected_phase}_{selected_step}"):
-            st.session_state[upload_toggle_key] = not st.session_state[upload_toggle_key]
+        with col_load:
+            if st.button("Carregar HTML", key=f"toggle_upload_{selected_phase}_{selected_step}"):
+                st.session_state[upload_toggle_key] = not st.session_state[upload_toggle_key]
 
-    if st.session_state.get(upload_toggle_key):
-        uploaded_html = st.file_uploader(
-            "Selecione um template HTML já pronto",
-            type=["html", "htm"],
-            key=f"upload_html_{selected_phase}_{selected_step}",
-            help="O HTML carregado será exibido no editor e no preview desta etapa.",
-        )
-        if uploaded_html is not None:
-            try:
-                file_bytes = uploaded_html.getvalue()
+        with col_prompt:
+            with st.expander("Ver prompt da etapa", expanded=False):
+                st.code(step_payload["prompt"], language="text")
+
+        if st.session_state.get(upload_toggle_key):
+            uploaded_html = st.file_uploader(
+                "Selecione um template HTML já pronto",
+                type=["html", "htm"],
+                key=f"upload_html_{selected_phase}_{selected_step}",
+                help="O HTML carregado será exibido no editor e no preview desta etapa.",
+            )
+            if uploaded_html is not None:
                 try:
-                    html_loaded = file_bytes.decode("utf-8")
-                except UnicodeDecodeError:
-                    html_loaded = file_bytes.decode("latin-1")
+                    file_bytes = uploaded_html.getvalue()
+                    upload_sig = sha1(file_bytes).hexdigest()
+                    upload_sig_key = f"upload_html_sig_{selected_key}"
+                    if st.session_state.get(upload_sig_key) == upload_sig:
+                        # Evita sobrescrever payload/score em todo rerun com o mesmo arquivo já carregado.
+                        pass
+                    else:
+                        st.session_state[upload_sig_key] = upload_sig
+                    try:
+                        html_loaded = file_bytes.decode("utf-8")
+                    except UnicodeDecodeError:
+                        html_loaded = file_bytes.decode("latin-1")
 
-                payloads = st.session_state.get("generated_html_payloads", {})
-                html_payload = payloads.get(
-                    selected_key,
-                    {
-                        "subject": "",
-                        "content": "",
-                        "title": "",
-                        "phase_key": selected_phase,
-                        "phase_name": phase_display_name,
-                        "step_key": selected_step,
-                        "sms_text": "",
-                        "sms": {
-                            "text": "",
-                            "char_count": 0,
-                            "max_chars": 160,
-                            "status": "not_generated",
-                            "source": "manual_html",
-                            "rules": {},
-                        },
-                        "pipeline": {
-                            "stages": [
-                                {
-                                    "stage": "email_generation",
-                                    "status": "uploaded_html",
-                                    "artifacts": ["html"],
-                                },
-                                {
-                                    "stage": "sms_adaptation",
+                    if st.session_state.get(upload_sig_key) == upload_sig:
+                        payloads = st.session_state.get("generated_html_payloads", {})
+                        html_payload = payloads.get(
+                            selected_key,
+                            {
+                                "subject": "",
+                                "content": "",
+                                "title": "",
+                                "phase_key": selected_phase,
+                                "phase_name": phase_display_name,
+                                "step_key": selected_step,
+                                "sms_text": "",
+                                "sms": {
+                                    "text": "",
+                                    "char_count": 0,
+                                    "max_chars": 160,
                                     "status": "not_generated",
-                                    "artifacts": ["sms_text"],
+                                    "source": "manual_html",
+                                    "rules": {},
                                 },
-                                {
-                                    "stage": "template_scoring",
-                                    "status": "not_generated",
-                                    "artifacts": ["template_score"],
+                                "pipeline": {
+                                    "stages": [
+                                        {
+                                            "stage": "email_generation",
+                                            "status": "uploaded_html",
+                                            "artifacts": ["html"],
+                                        },
+                                        {
+                                            "stage": "sms_adaptation",
+                                            "status": "not_generated",
+                                            "artifacts": ["sms_text"],
+                                        },
+                                        {
+                                            "stage": "template_scoring",
+                                            "status": "not_generated",
+                                            "artifacts": ["template_score"],
+                                        },
+                                    ],
+                                    "reprocessable": {"sms_only": True, "score_only": True},
                                 },
-                            ],
-                            "reprocessable": {"sms_only": True, "score_only": True},
-                        },
-                    },
-                )
-                html_payload["html"] = html_loaded
-                html_payload["subject"] = "Assunto não disponível para HTML carregado"
-                html_payload["template_score"] = empty_template_score(status="not_generated")
-                payloads[selected_key] = html_payload
-                st.session_state["generated_html_payloads"] = payloads
-                st.success("Template HTML carregado com sucesso.")
-            except Exception as exc:
-                st.error(f"Erro ao carregar HTML: {exc}")
+                            },
+                        )
+                        # Só inicializa/zera score quando de fato um novo arquivo foi carregado.
+                        previous_sig = st.session_state.get(f"upload_html_applied_sig_{selected_key}")
+                        if previous_sig != upload_sig:
+                            html_payload["html"] = html_loaded
+                            html_payload["subject"] = "Assunto não disponível para HTML carregado"
+                            html_payload["template_score"] = empty_template_score(status="not_generated")
+                            payloads[selected_key] = html_payload
+                            st.session_state["generated_html_payloads"] = payloads
+                            st.session_state[f"upload_html_applied_sig_{selected_key}"] = upload_sig
+                            st.success("Template HTML carregado com sucesso.")
+                except Exception as exc:
+                    st.error(f"Erro ao carregar HTML: {exc}")
 
     payloads = st.session_state.get("generated_html_payloads", {})
     selected_payload = payloads.get(selected_key)
     if not selected_payload:
         return
 
-    pipeline = selected_payload.get("pipeline", {})
-    stages = pipeline.get("stages", [])
-    if stages:
-        stages_label = " -> ".join(
-            f"{stage.get('stage', 'etapa')}: {stage.get('status', 'na')}" for stage in stages
-        )
-        st.caption(f"Pipeline: {stages_label}")
-
-    if selected_payload.get("subject"):
-        st.info(f"Assunto sugerido: {selected_payload['subject']}")
-    if selected_payload.get("title"):
-        st.info(f"Título gerado por IA: {selected_payload['title']}")
-
-    st.markdown("### Score do Template")
+    with st.container(border=True):
+        st.markdown("#### 2. Avaliação do Template")
     template_score = selected_payload.get("template_score", empty_template_score())
     current_hash = build_template_score_input_hash(selected_payload)
     score_hash = str(template_score.get("template_hash", "")).strip()
     score_status = str(template_score.get("status", "not_generated")).strip() or "not_generated"
     score_stale = score_hash and score_hash != current_hash
 
-    score_col1, score_col2, score_col3 = st.columns([1, 1, 2])
-    with score_col1:
-        st.metric("Score total", f"{template_score.get('total', 0)} / {template_score.get('max_total', 25)}")
-    with score_col2:
-        st.metric("Percentual", f"{template_score.get('percentage', 0)}%")
-    with score_col3:
+    score_left_col, score_right_col = st.columns([1, 2], gap="large")
+    with score_left_col:
+        total_label = "Score total"
+        total_value = f"{template_score.get('total', 0)} / {template_score.get('max_total', 25)}"
+        pct_label = "Percentual"
+        pct_value = f"{template_score.get('percentage', 0)}%"
+        st.markdown(
+            f"""
+            <div class="score-stack">
+              <div class="score-card">
+                <div class="score-label">{total_label}</div>
+                <div class="score-value">{total_value}</div>
+              </div>
+              <div class="score-card">
+                <div class="score-label">{pct_label}</div>
+                <div class="score-value">{pct_value}</div>
+              </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    with score_right_col:
         evaluated_at = str(template_score.get("evaluated_at", "")).strip()
         model_used = str(template_score.get("model", "")).strip()
         if evaluated_at:
@@ -512,226 +532,252 @@ def render_selected_step(phases: dict, api_key: str, model: str, render_height: 
         if model_used:
             st.caption(f"Modelo: {model_used}")
 
-    if score_status == "error":
-        st.warning(f"Falha ao gerar score: {template_score.get('error', 'erro desconhecido')}")
-    elif score_status == "not_generated":
-        st.info("Score ainda não foi gerado para este template.")
-
-    if score_stale:
-        st.warning("O score está desatualizado em relação ao HTML atual. Recalcule para refletir as últimas edições.")
-
-    categories = template_score.get("categories", [])
-    if categories:
-        score_df = pd.DataFrame(
-            [
-                {
-                    "Categoria": row.get("label", row.get("key", "")),
-                    "Score": row.get("score", 0),
-                    "Máximo": row.get("max", 5),
-                    "Notas": row.get("notes", ""),
-                }
-                for row in categories
-            ]
-        )
-        st.dataframe(score_df, use_container_width=True, hide_index=True)
-
-    knowledge_meta = template_score.get("knowledge", {})
-    st.caption(
-        "Base de evidência: "
-        f"{knowledge_meta.get('local_pdf_count', 0)} PDF(s) local(is) "
-        f"{'(com fallback em artigos)' if knowledge_meta.get('fallback_articles_used', False) else '(sem fallback web)'}"
-    )
-
-    justifications = template_score.get("justifications", [])
-    if justifications:
-        for item in justifications:
-            cat = str(item.get("category_key", "")).strip()
-            with st.expander(f"Justificativa: {cat}", expanded=False):
-                reason = str(item.get("reason", "")).strip()
-                if reason:
-                    st.write(reason)
-                evs = item.get("evidence", [])
-                if not evs:
-                    st.caption("Sem evidências disponíveis para esta categoria.")
-                for ev in evs:
-                    source = str(ev.get("source", "")).strip() or "fonte não informada"
-                    source_type = str(ev.get("source_type", "")).strip()
-                    page = ev.get("page")
-                    snippet = str(ev.get("snippet", "")).strip()
-                    url = str(ev.get("url", "")).strip()
-                    doi = str(ev.get("doi", "")).strip()
-                    label = f"{source} [{source_type}]"
-                    if page:
-                        label += f" p.{page}"
-                    st.markdown(f"- **{label}**")
-                    if snippet:
-                        st.caption(snippet)
-                    if doi:
-                        st.caption(f"DOI: {doi}")
-                    if url:
-                        st.caption(f"URL: {url}")
-
-    if st.button("Recalcular score do template", key=f"regenerate_score_{selected_phase}_{selected_step}"):
-        if not api_key:
-            st.error("OPENAI_API_KEY não encontrada no .env.")
-        else:
-            with st.spinner("Recalculando score com base no template e referências..."):
-                try:
-                    client = OpenAI(api_key=api_key)
-                    score_payload = regenerate_template_score_for_payload(
-                        client=client,
-                        payload=selected_payload,
-                        model=model,
-                    )
-                    selected_payload["template_score"] = score_payload
-                    upsert_pipeline_stage(
-                        selected_payload,
-                        stage_name="template_scoring",
-                        status=score_payload.get("status", "error"),
-                        artifacts=["template_score"],
-                    )
-                    payloads[selected_key] = selected_payload
-                    st.session_state["generated_html_payloads"] = payloads
-                    st.success("Score recalculado com sucesso.")
-                    st.rerun()
-                except Exception as exc:
-                    st.error(f"Erro ao recalcular score: {exc}")
-
-    st.markdown("### Editor")
-    html_renderizado = render_editor(selected_key, selected_payload["html"])
-    selected_payload["html"] = html_renderizado
-    payloads[selected_key] = selected_payload
-    st.session_state["generated_html_payloads"] = payloads
-    conteudo_token = format_content_token(phase_display_name, selected_step)
-    fase_token = format_phase_token(selected_phase)
-    download_filename = f"IDESP_ESPECIALIZAÇÃO_2026_{conteudo_token}_{fase_token}_V0_REGULAR.html"
-
-    st.download_button(
-        "Baixar HTML editado",
-        data=html_renderizado,
-        file_name=download_filename,
-        mime="text/html",
-        key=f"download_html_{selected_phase}_{selected_step}",
-    )
-
-    st.markdown("### Canais")
-    col_email, col_sms = st.columns([2, 1])
-    with col_email:
-        st.markdown("#### Preview Email")
-        st.components.v1.html(html_renderizado, height=render_height, scrolling=True)
-
-    with col_sms:
-        st.markdown("#### Texto SMS")
-        sms_payload = selected_payload.get("sms", {})
-        sms_text = selected_payload.get("sms_text", sms_payload.get("text", ""))
-        max_chars = int(sms_payload.get("max_chars", 160))
-        sms_status = sms_payload.get("status", "na")
-        sms_source = sms_payload.get("source", "na")
-        sms_generated_at = sms_payload.get("generated_at", "")
-        sms_editor_key = f"sms_editor_{selected_key}"
-        sms_sync_key = f"sms_editor_sync_{selected_key}"
-        sms_signature = f"{sms_generated_at}|{sms_source}|{sms_text}"
-        if st.session_state.get(sms_sync_key) != sms_signature:
-            st.session_state[sms_editor_key] = sms_text
-            st.session_state[sms_sync_key] = sms_signature
-        st.text_area(
-            "SMS adaptado do email",
-            height=260,
-            key=sms_editor_key,
-        )
-        edited_sms_text = st.session_state.get(sms_editor_key, "")
-        sms_analysis = analyze_sms_message_text(edited_sms_text)
-        selected_payload["sms_text"] = edited_sms_text
-        selected_payload["sms"] = {
-            **sms_payload,
-            "text": edited_sms_text,
-            "char_count": sms_analysis["char_count"],
-            "max_chars": max_chars,
-            "rules": sms_analysis["rules"],
-            "source": "manual_edit" if edited_sms_text != sms_text else sms_source,
-            "status": sms_status,
-            "generated_at": sms_generated_at or sms_analysis["generated_at"],
-        }
-        payloads[selected_key] = selected_payload
-        st.session_state["generated_html_payloads"] = payloads
-
-        st.caption(f"Caracteres (contagem SMS): {sms_analysis['char_count']} / {max_chars}")
-        rules = sms_analysis.get("rules", {})
-        if not rules.get("starts_with_prefix", False):
-            st.warning('O SMS precisa começar com "FGV: ".')
-        if not rules.get("ends_with_optout", False):
-            st.warning('O SMS precisa terminar com "(p/ sair envie ENCERRAR)".')
-        if rules.get("has_accents", False):
-            st.warning("Remova acentos e cedilha do SMS.")
-        if not rules.get("contains_only_allowed_variables", False):
-            st.warning("Use apenas a variável %%LinkSMS%% no SMS.")
-        if not rules.get("within_total_limit", False):
-            st.warning("SMS acima do limite configurado.")
-        st.caption(
-            f"Corpo estimado: {rules.get('body_estimated_chars', 0)} / {rules.get('body_budget', 130)} "
-            f"(sem link)."
-        )
-        if rules.get("contains_link_tag", False):
-            st.caption(
-                f"Com %%LinkSMS%%: sobram {rules.get('body_text_budget_if_link', 109)} caracteres para texto."
-            )
-        sms_html_content = build_sms_preview_html(edited_sms_text)
-        sms_filename = f"SMS_{conteudo_token}_{fase_token}.html"
-        action_col1, action_col2 = st.columns([1, 1])
+        action_col1, _ = st.columns([1, 2])
         with action_col1:
-            if st.button("Reprocessar SMS", key=f"regenerate_sms_{selected_phase}_{selected_step}"):
+            if st.button("Recalcular score do template", key=f"regenerate_score_{selected_phase}_{selected_step}"):
                 if not api_key:
                     st.error("OPENAI_API_KEY não encontrada no .env.")
                 else:
-                    with st.spinner("Reprocessando apenas o SMS a partir do conteúdo do email..."):
+                    with st.spinner("Recalculando score com base no template e referências..."):
                         try:
                             client = OpenAI(api_key=api_key)
-                            sms_payload = regenerate_sms_for_payload(
+                            score_payload = regenerate_template_score_for_payload(
                                 client=client,
                                 payload=selected_payload,
                                 model=model,
                             )
-                            selected_payload["sms"] = sms_payload
-                            selected_payload["sms_text"] = sms_payload.get("text", "")
-                            pipeline = selected_payload.get("pipeline", {})
-                            stages = pipeline.get("stages", [])
-                            sms_stage_updated = False
-                            for stage in stages:
-                                if stage.get("stage") == "sms_adaptation":
-                                    stage["status"] = sms_payload.get("status", "generated")
-                                    sms_stage_updated = True
-                                    break
-                            if not sms_stage_updated:
-                                stages.append(
-                                    {
-                                        "stage": "sms_adaptation",
-                                        "status": sms_payload.get("status", "generated"),
-                                        "artifacts": ["sms_text"],
-                                    }
-                                )
-                            pipeline["stages"] = stages
-                            reprocessable = pipeline.get("reprocessable", {})
-                            reprocessable["sms_only"] = True
-                            reprocessable["score_only"] = True
-                            pipeline["reprocessable"] = reprocessable
-                            selected_payload["pipeline"] = pipeline
+                            selected_payload["template_score"] = score_payload
+                            upsert_pipeline_stage(
+                                selected_payload,
+                                stage_name="template_scoring",
+                                status=score_payload.get("status", "error"),
+                                artifacts=["template_score"],
+                            )
                             payloads[selected_key] = selected_payload
                             st.session_state["generated_html_payloads"] = payloads
-                            st.success("SMS reprocessado com sucesso.")
+                            st.success("Score recalculado com sucesso.")
                             st.rerun()
                         except Exception as exc:
-                            st.error(f"Erro ao reprocessar SMS: {exc}")
-        with action_col2:
-            st.download_button(
-                "Baixar SMS",
-                data=sms_html_content,
-                file_name=sms_filename,
-                mime="text/html",
-                key=f"download_sms_{selected_phase}_{selected_step}",
-                use_container_width=True,
+                            st.error(f"Erro ao recalcular score: {exc}")
+
+    with score_right_col:
+        if score_status == "error":
+            st.warning(f"Falha ao gerar score: {template_score.get('error', 'erro desconhecido')}")
+        elif score_status == "not_generated":
+            st.info("Score ainda não foi gerado para este template.")
+
+        if score_stale:
+            st.warning("O score está desatualizado em relação ao HTML atual. Recalcule para refletir as últimas edições.")
+
+        categories = template_score.get("categories", [])
+        if categories:
+            card_cols = st.columns(len(categories))
+            for idx, row in enumerate(categories):
+                with card_cols[idx]:
+                    score_val = int(row.get("score", 0))
+                    score_max = int(row.get("max", 5))
+                    label = row.get("label", row.get("key", "Categoria"))
+                    st.markdown(f"**{label}**")
+                    st.progress(score_val / score_max if score_max else 0.0, text=f"{score_val}/{score_max}")
+
+            score_df = pd.DataFrame(
+                [
+                    {
+                        "Categoria": row.get("label", row.get("key", "")),
+                        "Score": row.get("score", 0),
+                        "Máximo": row.get("max", 5),
+                        "Notas": row.get("notes", ""),
+                    }
+                    for row in categories
+                ]
             )
-        st.markdown("##### Preview celular")
-        st.components.v1.html(build_sms_phone_mock_html(edited_sms_text), height=359, scrolling=False)
+            with st.expander("Detalhes por categoria", expanded=False):
+                st.dataframe(score_df, use_container_width=True, hide_index=True)
+
+        knowledge_meta = template_score.get("knowledge", {})
+        st.caption(
+            "Base de evidência: "
+            f"{knowledge_meta.get('local_pdf_count', 0)} PDF(s) local(is) "
+            f"{'(com fallback em artigos)' if knowledge_meta.get('fallback_articles_used', False) else '(sem fallback web)'}"
+        )
+
+        justifications = template_score.get("justifications", [])
+        if justifications:
+            for item in justifications:
+                cat = str(item.get("category_key", "")).strip()
+                with st.expander(f"Justificativa: {cat}", expanded=False):
+                    reason = str(item.get("reason", "")).strip()
+                    if reason:
+                        st.write(reason)
+                    evs = item.get("evidence", [])
+                    if not evs:
+                        st.caption("Sem evidências disponíveis para esta categoria.")
+                    for ev in evs:
+                        source = str(ev.get("source", "")).strip() or "fonte não informada"
+                        source_type = str(ev.get("source_type", "")).strip()
+                        page = ev.get("page")
+                        snippet = str(ev.get("snippet", "")).strip()
+                        url = str(ev.get("url", "")).strip()
+                        doi = str(ev.get("doi", "")).strip()
+                        label = f"{source} [{source_type}]"
+                        if page:
+                            label += f" p.{page}"
+                        st.markdown(f"- **{label}**")
+                        if snippet:
+                            st.caption(snippet)
+                        if doi:
+                            st.caption(f"DOI: {doi}")
+                        if url:
+                            st.caption(f"URL: {url}")
+
+    conteudo_token = format_content_token(phase_display_name, selected_step)
+    fase_token = format_phase_token(selected_phase)
+    download_filename = f"IDESP_ESPECIALIZAÇÃO_2026_{conteudo_token}_{fase_token}_V0_REGULAR.html"
+    col_edit, col_channels = st.columns([1.35, 1], gap="large")
+    with col_edit:
+        st.markdown("#### 3. Edição")
+        with st.container(border=True):
+            html_renderizado = render_editor(selected_key, selected_payload["html"])
+        selected_payload["html"] = html_renderizado
+        payloads[selected_key] = selected_payload
+        st.session_state["generated_html_payloads"] = payloads
+
+    with col_channels:
+        st.markdown("#### 4. Canais e Exportação")
+        with st.container(border=True):
+            tab_email, tab_sms = st.tabs(["Email", "SMS"])
+            with tab_email:
+                email_header_col1, email_header_col2 = st.columns([2, 1])
+                with email_header_col1:
+                    st.markdown("##### Preview Email")
+                with email_header_col2:
+                    st.download_button(
+                        "Baixar HTML editado",
+                        data=html_renderizado,
+                        file_name=download_filename,
+                        mime="text/html",
+                        key=f"download_html_{selected_phase}_{selected_step}",
+                        use_container_width=True,
+                    )
+                st.components.v1.html(html_renderizado, height=render_height, scrolling=True)
+
+            with tab_sms:
+                st.markdown("##### Texto SMS")
+                sms_payload = selected_payload.get("sms", {})
+                sms_text = selected_payload.get("sms_text", sms_payload.get("text", ""))
+                max_chars = int(sms_payload.get("max_chars", 160))
+                sms_status = sms_payload.get("status", "na")
+                sms_source = sms_payload.get("source", "na")
+                sms_generated_at = sms_payload.get("generated_at", "")
+                sms_editor_key = f"sms_editor_{selected_key}"
+                sms_sync_key = f"sms_editor_sync_{selected_key}"
+                sms_signature = f"{sms_generated_at}|{sms_source}|{sms_text}"
+                if st.session_state.get(sms_sync_key) != sms_signature:
+                    st.session_state[sms_editor_key] = sms_text
+                    st.session_state[sms_sync_key] = sms_signature
+                st.text_area(
+                    "SMS adaptado do email",
+                    height=260,
+                    key=sms_editor_key,
+                )
+                edited_sms_text = st.session_state.get(sms_editor_key, "")
+                sms_analysis = analyze_sms_message_text(edited_sms_text)
+                selected_payload["sms_text"] = edited_sms_text
+                selected_payload["sms"] = {
+                    **sms_payload,
+                    "text": edited_sms_text,
+                    "char_count": sms_analysis["char_count"],
+                    "max_chars": max_chars,
+                    "rules": sms_analysis["rules"],
+                    "source": "manual_edit" if edited_sms_text != sms_text else sms_source,
+                    "status": sms_status,
+                    "generated_at": sms_generated_at or sms_analysis["generated_at"],
+                }
+                payloads[selected_key] = selected_payload
+                st.session_state["generated_html_payloads"] = payloads
+
+                st.caption(f"Caracteres (contagem SMS): {sms_analysis['char_count']} / {max_chars}")
+                rules = sms_analysis.get("rules", {})
+                sms_warnings = []
+                if not rules.get("starts_with_prefix", False):
+                    sms_warnings.append('O SMS precisa começar com "FGV: ".')
+                if not rules.get("ends_with_optout", False):
+                    sms_warnings.append('O SMS precisa terminar com "(p/ sair envie ENCERRAR)".')
+                if rules.get("has_accents", False):
+                    sms_warnings.append("Remova acentos e cedilha do SMS.")
+                if not rules.get("contains_only_allowed_variables", False):
+                    sms_warnings.append("Use apenas a variável %%LinkSMS%% no SMS.")
+                if not rules.get("within_total_limit", False):
+                    sms_warnings.append("SMS acima do limite configurado.")
+                if sms_warnings:
+                    with st.expander("Validações do SMS", expanded=True):
+                        for warning in sms_warnings:
+                            st.warning(warning)
+                st.caption(
+                    f"Corpo estimado: {rules.get('body_estimated_chars', 0)} / {rules.get('body_budget', 130)} "
+                    f"(sem link)."
+                )
+                if rules.get("contains_link_tag", False):
+                    st.caption(
+                        f"Com %%LinkSMS%%: sobram {rules.get('body_text_budget_if_link', 109)} caracteres para texto."
+                    )
+                sms_html_content = build_sms_preview_html(edited_sms_text)
+                sms_filename = f"SMS_{conteudo_token}_{fase_token}.html"
+                action_col1, action_col2 = st.columns([1, 1])
+                with action_col1:
+                    if st.button("Reprocessar SMS", key=f"regenerate_sms_{selected_phase}_{selected_step}"):
+                        if not api_key:
+                            st.error("OPENAI_API_KEY não encontrada no .env.")
+                        else:
+                            with st.spinner("Reprocessando apenas o SMS a partir do conteúdo do email..."):
+                                try:
+                                    client = OpenAI(api_key=api_key)
+                                    sms_payload = regenerate_sms_for_payload(
+                                        client=client,
+                                        payload=selected_payload,
+                                        model=model,
+                                    )
+                                    selected_payload["sms"] = sms_payload
+                                    selected_payload["sms_text"] = sms_payload.get("text", "")
+                                    pipeline = selected_payload.get("pipeline", {})
+                                    stages = pipeline.get("stages", [])
+                                    sms_stage_updated = False
+                                    for stage in stages:
+                                        if stage.get("stage") == "sms_adaptation":
+                                            stage["status"] = sms_payload.get("status", "generated")
+                                            sms_stage_updated = True
+                                            break
+                                    if not sms_stage_updated:
+                                        stages.append(
+                                            {
+                                                "stage": "sms_adaptation",
+                                                "status": sms_payload.get("status", "generated"),
+                                                "artifacts": ["sms_text"],
+                                            }
+                                        )
+                                    pipeline["stages"] = stages
+                                    reprocessable = pipeline.get("reprocessable", {})
+                                    reprocessable["sms_only"] = True
+                                    reprocessable["score_only"] = True
+                                    pipeline["reprocessable"] = reprocessable
+                                    selected_payload["pipeline"] = pipeline
+                                    payloads[selected_key] = selected_payload
+                                    st.session_state["generated_html_payloads"] = payloads
+                                    st.success("SMS reprocessado com sucesso.")
+                                    st.rerun()
+                                except Exception as exc:
+                                    st.error(f"Erro ao reprocessar SMS: {exc}")
+                with action_col2:
+                    st.download_button(
+                        "Baixar SMS",
+                        data=sms_html_content,
+                        file_name=sms_filename,
+                        mime="text/html",
+                        key=f"download_sms_{selected_phase}_{selected_step}",
+                        use_container_width=True,
+                    )
+                st.markdown("##### Preview celular")
+                st.components.v1.html(build_sms_phone_mock_html(edited_sms_text), height=359, scrolling=False)
 
 
 with st.sidebar:
@@ -745,13 +791,72 @@ api_key = os.getenv("OPENAI_API_KEY", "")
 st.markdown(
     """
     <style>
+    .block-container {
+        padding-top: 2.4rem;
+        padding-bottom: 2rem;
+        max-width: 1800px;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
     div[data-testid="stFileUploader"] {
         max-width: 420px;
     }
     div[data-testid="column"] div.stButton > button {
-        min-height: 40px;
+        min-height: 42px;
         border-radius: 10px;
-        font-weight: 500;
+        font-weight: 600;
+    }
+    div[data-testid="stMetric"] {
+        border: 1px solid #E6E8EC;
+        border-radius: 12px;
+        padding: 0.6rem 0.8rem;
+        background: #FAFBFC;
+    }
+    div[data-testid="stMetricLabel"] {
+        color: #1F2937 !important;
+    }
+    div[data-testid="stMetricLabel"] * {
+        color: #1F2937 !important;
+    }
+    div[data-testid="stMetricLabel"] p {
+        color: #1F2937 !important;
+    }
+    div[data-testid="stMetricValue"] {
+        color: #111827 !important;
+    }
+    div[data-testid="stMetricValue"] * {
+        color: #111827 !important;
+    }
+    .score-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-height: 420px;
+    }
+    .score-card {
+        border: 1px solid #E6E8EC;
+        border-radius: 12px;
+        background: #FAFBFC;
+        padding: 14px 16px;
+        min-height: 204px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    .score-label {
+        color: #1F2937;
+        font-size: 0.96rem;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+    .score-value {
+        color: #111827;
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1;
+    }
+    div[data-testid="stVerticalBlock"] > div:has(> div[data-testid="stAlert"]) {
+        margin-bottom: 0.45rem;
     }
     </style>
     """,

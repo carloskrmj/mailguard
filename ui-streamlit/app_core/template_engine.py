@@ -2,6 +2,7 @@ import re
 import unicodedata
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 
@@ -32,6 +33,18 @@ SMS_PREFIX = "FGV: "
 SMS_OPTOUT = "(p/ sair envie ENCERRAR)"
 SMS_LINK_TAG = "%%LinkSMS%%"
 SMS_LINK_LEN_FOR_COUNT = 21
+ALLOWED_DYNAMIC_FIELDS = [
+    CAMPO_NOME,
+    CAMPO_NOME_CURSO,
+    "%%DataEntrevistaTexto%%",
+    "%%HoraEntrevista%%",
+    "%%LocalEntrevista%%",
+    "%%InicioTurmaTexto%%",
+    "%%DataFimOfertaTexto%%",
+    "%%HashEntrevista%%",
+    "%%LinkProcesso%%",
+    "%%UrlPrograma%%",
+]
 
 
 @dataclass(frozen=True)
@@ -92,6 +105,11 @@ PHASE_STEP_CTA_OVERRIDES = {
 def _normalize_text(text: str) -> str:
     text = text.replace("```html", "").replace("```", "").strip()
     text = text.replace(" – ", ". ").replace(" — ", ". ")
+    # Evita blocos com quebras excessivas vindas da LLM.
+    text = re.sub(r"\r\n?", "\n", text)
+    text = re.sub(r"\n{2,}", "\n", text)
+    text = re.sub(r"[ \t]*\n[ \t]*", " ", text)
+    text = re.sub(r"[ \t]{2,}", " ", text)
     return text.strip()
 
 
@@ -174,6 +192,7 @@ def _enforce_spacing_around_dynamic_fields(text: str) -> str:
 
     # Normaliza espaços múltiplos, preservando quebras com <br>.
     text = re.sub(r"[ \t]{2,}", " ", text)
+    text = re.sub(r"\s+([,.;:!?])", r"\1", text)
     return text.strip()
 
 
@@ -220,6 +239,9 @@ REGRAS OBRIGATÓRIAS DE VARIÁVEIS DINÂMICAS (CRÍTICO):
   - %%LinkProcesso%%
   - %%UrlPrograma%%
 - Não invente novas variáveis.
+- Evite repetição de variáveis no corpo.
+- No corpo do email, %%Nome%% deve aparecer no máximo 1 vez (preferencialmente 0, pois a saudação já usa %%Nome%%).
+- Evite repetir na primeira frase do corpo a mesma formulação do título.
 - As variáveis NUNCA podem ficar coladas em palavras.
 - Se houver texto antes e depois da variável, deve existir 1 espaço antes e 1 espaço depois.
 - Formato correto: "Especialização em %%NomeCurso%% na FGV".
@@ -233,6 +255,81 @@ AUTO-VALIDAÇÃO ANTES DE RESPONDER:
 4. Só finalize quando NÃO existir padrão de variável colada (letra+%% ou %%+letra).
 
 """.strip()
+
+
+def _remove_nome_from_title(title: str) -> str:
+    if not title:
+        return title
+    cleaned = title
+    cleaned = re.sub(rf"\s*{re.escape(CAMPO_NOME)}\s*", " ", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\s+([,.;:!?])", r"\1", cleaned)
+    cleaned = re.sub(r"\(\s*\)", "", cleaned)
+    cleaned = re.sub(r"\s{2,}", " ", cleaned).strip(" ,.;:!?-")
+    return cleaned or "Sua jornada na FGV continua"
+
+
+def _plain_text_for_compare(text: str) -> str:
+    text = re.sub(r"(?is)<[^>]+>", " ", text or "")
+    text = re.sub(r"%%[^%]+%%", " ", text)
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(ch for ch in text if not unicodedata.combining(ch))
+    text = re.sub(r"[^A-Za-z0-9 ]+", " ", text).lower()
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def _remove_first_sentence_if_echo(content: str, title: str) -> str:
+    if not content:
+        return content
+    first_part, sep, rest = content.partition("<br><br>")
+    first_part = first_part.strip()
+    if not first_part:
+        return content
+
+    sentence_match = re.match(r"(.+?[.!?])(\s+|$)", first_part)
+    first_sentence = sentence_match.group(1).strip() if sentence_match else first_part
+
+    title_cmp = _plain_text_for_compare(title)
+    sentence_cmp = _plain_text_for_compare(first_sentence)
+    if not title_cmp or not sentence_cmp:
+        return content
+
+    similarity = SequenceMatcher(a=title_cmp, b=sentence_cmp).ratio()
+    if similarity < 0.78 and sentence_cmp not in title_cmp and title_cmp not in sentence_cmp:
+        return content
+
+    updated_first = first_part[len(first_sentence) :].lstrip(" ,.:;!-")
+    if sep:
+        updated = updated_first
+        if rest:
+            updated = f"{updated_first}<br><br>{rest}" if updated_first else rest
+        return updated.strip()
+    return updated_first.strip() or content
+
+
+def _limit_dynamic_variable_repetition_in_content(content: str) -> str:
+    if not content:
+        return content
+    limits = {var: 1 for var in ALLOWED_DYNAMIC_FIELDS}
+    limits[CAMPO_NOME] = 0
+
+    cleaned = content
+    for variable, allowed_count in limits.items():
+        count = 0
+
+        def _replace(match: re.Match) -> str:
+            nonlocal count
+            count += 1
+            return match.group(0) if count <= allowed_count else ""
+
+        cleaned = re.sub(re.escape(variable), _replace, cleaned)
+
+    cleaned = re.sub(r"[ \t]{2,}", " ", cleaned)
+    cleaned = re.sub(r"\s+([,.;:!?])", r"\1", cleaned)
+    cleaned = re.sub(r"\s*<br>\s*", "<br>", cleaned)
+    cleaned = re.sub(r"(<br>){3,}", "<br><br>", cleaned)
+    cleaned = cleaned.strip(" ,.;:!?")
+    return cleaned.strip()
 
 
 def _ensure_paragraphs(text: str) -> str:
@@ -558,7 +655,7 @@ Você é especialista em CRM educacional da FGV.
 Crie UM título de email em português (pt-BR), curto e natural, para a etapa informada.
 
 REGRAS OBRIGATÓRIAS:
-- O título deve conter obrigatoriamente a variável %%Nome%%.
+- Não use %%Nome%% no título (a saudação já inclui o nome no template).
 - Retorne somente o título, sem aspas, sem markdown e sem explicações.
 - Não use emojis.
 - Não use quebras de linha.
@@ -581,9 +678,7 @@ REGRAS OBRIGATÓRIAS:
     )
     raw_title = (response.choices[0].message.content or "").strip().strip('"').strip("'")
     raw_title = " ".join(raw_title.split())
-    title = _replace_dynamic_fields(raw_title)
-    if CAMPO_NOME not in title:
-        title = f"{CAMPO_NOME}, {title}" if title else f"{CAMPO_NOME}, sua jornada na FGV continua"
+    title = _remove_nome_from_title(_replace_dynamic_fields(raw_title))
     return title
 
 
@@ -865,18 +960,19 @@ def generate_template_for_step(
         step_prompt=step_prompt,
         model=model,
     )
-    generated = _generate_step_content(client, step_title, step_prompt, model=model)
-    content = _enforce_spacing_around_dynamic_fields(
-        _bold_dynamic_fields(
-            _ensure_paragraphs(
-                _remove_unwanted_links_from_content(
-                    _replace_dynamic_fields(_normalize_text(generated))
-                )
-            )
-        )
-    )
     title = _enforce_spacing_around_dynamic_fields(
         _bold_dynamic_fields(_replace_dynamic_fields(step_title))
+    )
+    generated = _generate_step_content(client, step_title, step_prompt, model=model)
+    content_base = _ensure_paragraphs(
+        _remove_unwanted_links_from_content(
+            _replace_dynamic_fields(_normalize_text(generated))
+        )
+    )
+    content_base = _remove_first_sentence_if_echo(content_base, title)
+    content_base = _limit_dynamic_variable_repetition_in_content(content_base)
+    content = _enforce_spacing_around_dynamic_fields(
+        _bold_dynamic_fields(content_base)
     )
     cta_mode, _ = _resolve_cta_mode_with_override(
         phase_key=phase_key,
