@@ -215,7 +215,10 @@ INSTRUÇÕES DE ESCRITA:
 - Não invente contexto, persona, tom, estrutura ou regras que não estejam no prompt da etapa.
 - Fale diretamente com o candidato usando "você" e linguagem simples.
 - Mantenha o texto curto e escaneável.
+- Escreva de forma objetiva, com 2 a 3 frases curtas por parágrafo.
 - Não incluir links no corpo do texto (o CTA é tratado separadamente no template).
+- A última frase deve ser apenas de encerramento institucional, com tom cordial e informativo.
+- Não adicione nenhuma frase extra após o encerramento.
 
 PROIBIDOS:
 - Tom de bronca ou culpa.
@@ -223,7 +226,8 @@ PROIBIDOS:
 - Formalismo excessivo.
 - Emojis.
 - Linguagem jurídica ou burocrática.
-- Linguagem imperativa direta para ação do lead (ex.: "Agende agora", "Matricule-se", "Clique aqui", "Finalize hoje", "Garanta sua vaga").
+- É proibido terminar com comandos como: "Reagendar entrevista agora", "Clique aqui", "Inscreva-se", "Agende", "Compre agora".
+- Não repetir no corpo o mesmo comando/intenção do texto do botão CTA.
 
 REGRAS OBRIGATÓRIAS DE VARIÁVEIS DINÂMICAS (CRÍTICO):
 - Use variáveis de forma contextual, somente quando fizer sentido para a etapa.
@@ -253,6 +257,7 @@ AUTO-VALIDAÇÃO ANTES DE RESPONDER:
 2. Corrija qualquer ocorrência de variável colada.
 3. Valide se o texto respeita as instruções da etapa sem adicionar regras externas.
 4. Só finalize quando NÃO existir padrão de variável colada (letra+%% ou %%+letra).
+5. Não use quebras extras: somente <br><br> entre os dois parágrafos.
 
 """.strip()
 
@@ -354,6 +359,121 @@ def _ensure_paragraphs(text: str) -> str:
     p1 = " ".join(sentences[:size]).strip()
     p2 = " ".join(sentences[size:]).strip()
     return f"{p1}<br><br>{p2}".strip("<br><br>")
+
+
+def _normalize_paragraph_breaks(text: str) -> str:
+    if not text:
+        return text
+    normalized = text.replace("<br/>", "<br>").replace("<br />", "<br>")
+    normalized = re.sub(r"\s*<br>\s*", "<br>", normalized)
+    normalized = re.sub(r"(<br>){3,}", "<br><br>", normalized)
+    normalized = re.sub(r"^(<br>)+", "", normalized)
+    normalized = re.sub(r"(<br>)+$", "", normalized)
+    return normalized.strip()
+
+
+def _split_sentences(text: str) -> list[str]:
+    if not text:
+        return []
+    parts = re.split(r"(?<=[.!?])\s+", text.strip())
+    return [p.strip() for p in parts if p and p.strip()]
+
+
+def _shorten_paragraph(paragraph: str, max_sentences: int = 3, max_chars: int = 340) -> str:
+    sentences = _split_sentences(paragraph)
+    if not sentences:
+        return paragraph.strip()
+    if len(sentences) > max_sentences:
+        sentences = sentences[:max_sentences]
+    while len(" ".join(sentences)) > max_chars and len(sentences) > 2:
+        sentences = sentences[:-1]
+    return " ".join(sentences).strip()
+
+
+def _calibrate_content_length(content: str) -> str:
+    if not content:
+        return content
+    parts = content.split("<br><br>")
+    if len(parts) < 2:
+        parts = _ensure_paragraphs(content).split("<br><br>")
+    if len(parts) >= 2:
+        p1 = _shorten_paragraph(parts[0])
+        p2 = _shorten_paragraph(parts[1])
+        return f"{p1}<br><br>{p2}".strip("<br><br>")
+    return _shorten_paragraph(content)
+
+
+def _remove_cta_echo_from_content(content: str, cta_text: str) -> str:
+    if not content or not cta_text:
+        return content
+
+    cta_cmp = _plain_text_for_compare(cta_text)
+    if not cta_cmp:
+        return content
+
+    cta_tokens = {token for token in cta_cmp.split() if len(token) >= 3}
+    if not cta_tokens:
+        return content
+
+    action_verbs = {
+        "agende",
+        "agendar",
+        "reagende",
+        "reagendar",
+        "matricule",
+        "matricular",
+        "clique",
+        "clicar",
+        "finalize",
+        "finalizar",
+        "acesse",
+        "acessar",
+        "defina",
+        "definir",
+        "gere",
+        "gerar",
+        "pague",
+        "pagar",
+        "continue",
+        "continuar",
+    }
+
+    def _looks_like_cta_echo(sentence: str) -> bool:
+        sentence_cmp = _plain_text_for_compare(sentence)
+        if not sentence_cmp:
+            return False
+        words = sentence_cmp.split()
+        if len(words) > 8:
+            return False
+
+        similarity = SequenceMatcher(a=cta_cmp, b=sentence_cmp).ratio()
+        token_overlap = len(set(words) & cta_tokens)
+        starts_with_action = bool(words) and words[0] in action_verbs
+
+        if sentence_cmp in cta_cmp or cta_cmp in sentence_cmp:
+            return True
+        if similarity >= 0.72:
+            return True
+        if starts_with_action and token_overlap >= 1:
+            return True
+        return False
+
+    paragraphs = _normalize_paragraph_breaks(content).split("<br><br>")
+    cleaned_paragraphs: list[str] = []
+    for paragraph in paragraphs:
+        sentences = _split_sentences(paragraph)
+        if not sentences:
+            if paragraph.strip():
+                cleaned_paragraphs.append(paragraph.strip())
+            continue
+        kept = [s for s in sentences if not _looks_like_cta_echo(s)]
+        rebuilt = " ".join(kept).strip()
+        if rebuilt:
+            cleaned_paragraphs.append(rebuilt)
+
+    if not cleaned_paragraphs:
+        return content
+    return "<br><br>".join(cleaned_paragraphs)
 
 
 def _resolve_profile(phase_key: str, phase_name: str) -> TemplateProfile:
@@ -496,6 +616,8 @@ def _build_html_template(
         step_title=titulo,
         cta_text_ai=cta_text_ai,
     )
+    
+    # retirei a variavel {titulo}, ela ficava logo abaixo do campo nome
     return f"""<!doctype html>
 <html>
 <head>
@@ -516,9 +638,13 @@ def _build_html_template(
   </tr>
   <tr>
     <td width="50" height="auto"></td>
-    <td width="500" height="auto"><p style="font-family: Arial, verdana, sans-serif; color: #5b5b5f; font-size: 14px; margin: 0; line-height: 21px;"><strong style="color: #002D4B; font-size: 18px;">{titulo}</strong><br><br>
-        Olá, <b>{CAMPO_NOME}</b>,
-        <br><br>
+    <td width="500" height="auto">
+        <p style="font-family: Arial, verdana, sans-serif; color: #5b5b5f; font-size: 14px; margin: 0; line-height: 21px;">
+            <strong style="color: #002D4B; font-size: 18px;">
+                Olá <b>{CAMPO_NOME}</b>.<br/>
+                
+            </strong><br/>
+        
         {conteudo}
         </p></td>
     <td width="50" height="auto"></td>
@@ -632,9 +758,11 @@ TAREFA:
 FORMATO OBRIGATÓRIO:
 - Retorne apenas o conteúdo HTML do corpo do email (sem template completo).
 - O conteúdo deve ter exatamente 2 parágrafos separados por <br><br>.
+- Cada parágrafo deve ter entre 2 e 3 frases curtas e objetivas.
 - Não começar com "Olá" (a saudação já existe no template base).
 - Não incluir blocos markdown.
 - Não incluir links (nem em texto, nem em tag HTML).
+- Não inserir linhas em branco extras ou sequências repetidas de <br>.
 """
 
     response = client.chat.completions.create(
@@ -643,8 +771,8 @@ FORMATO OBRIGATÓRIO:
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": f"Gere o conteúdo do email: {step_title}"},
         ],
-        temperature=0.4,
-        max_tokens=1800,
+        temperature=0.3,
+        max_tokens=1400,
     )
     return response.choices[0].message.content or ""
 
@@ -682,22 +810,167 @@ REGRAS OBRIGATÓRIAS:
     return title
 
 
-def _generate_cta_text(client: Any, phase_name: str, step_key: str, step_prompt: str, model: str) -> str:
+def _extract_cta_reference_from_step_prompt(step_prompt: str) -> str:
+    if not step_prompt:
+        return ""
+
+    # Prioriza linhas explícitas de referência de botão/CTA no prompt da etapa.
+    lines = [line.strip() for line in step_prompt.splitlines() if line.strip()]
+    explicit_patterns = [
+        r"(?i)^(?:[-*]\s*)?(?:texto\s+do\s+bot[aã]o|bot[aã]o\s+cta|cta|call[\s-]?to[\s-]?action)\s*[:\-]\s*(.+)$",
+        r"(?i)^(?:[-*]\s*)?(?:refer[eê]ncia\s+cta|refer[eê]ncia\s+de\s+cta|refer[eê]ncia\s+do\s+bot[aã]o)\s*[:\-]\s*(.+)$",
+        r"(?i)\b(?:ex\.?|exemplo)\s*[:\-]\s*[\"“”']([^\"“”']{2,80})[\"“”']",
+    ]
+    for line in lines:
+        for pattern in explicit_patterns:
+            match = re.search(pattern, line)
+            if match:
+                candidate = match.group(1).strip().strip('"').strip("'")
+                candidate = re.sub(r"\s+", " ", candidate).strip(" .;:,-")
+                if candidate and _is_valid_cta_reference(candidate):
+                    return candidate
+
+    # Fallback: busca exemplos entre aspas em linhas que mencionam CTA/botão.
+    for line in lines:
+        line_n = _normalize_for_match(line)
+        if "cta" in line_n or "botao" in line_n:
+            quoted = re.findall(r"[\"“”']([^\"“”']{2,80})[\"“”']", line)
+            if quoted:
+                for candidate_raw in quoted:
+                    candidate = candidate_raw.strip()
+                    candidate = re.sub(r"\s+", " ", candidate).strip(" .;:,-")
+                    if _is_valid_cta_reference(candidate):
+                        return candidate
+
+    return ""
+
+
+def _normalize_cta_label(text: str) -> str:
+    raw = " ".join((text or "").split()).strip().strip('"').strip("'")
+    # Mantém hífen para CTAs naturais como "Matricule-se".
+    raw = re.sub(r"[^\wÀ-ÖØ-öø-ÿ \-]+", "", raw).strip()
+    words = raw.split()
+    if len(words) > 5:
+        words = words[:5]
+    return " ".join(words).strip()
+
+
+def _is_valid_cta_reference(text: str) -> bool:
+    normalized = _normalize_for_match(text)
+    if not normalized:
+        return False
+
+    words = [w for w in normalized.split() if w]
+    if not words:
+        return False
+
+    forbidden_single_words = {
+        "voce",
+        "você",
+        "lead",
+        "cta",
+        "botao",
+        "botão",
+    }
+    if len(words) == 1 and words[0] in forbidden_single_words:
+        return False
+
+    meta_terms = {
+        "frase",
+        "curta",
+        "maximo",
+        "máximo",
+        "palavras",
+        "narrativa",
+        "emocional",
+        "comunicacao",
+        "comunicação",
+        "direta",
+        "tom",
+        "instrucoes",
+        "instruções",
+    }
+    if len(set(words) & meta_terms) >= 2:
+        return False
+
+    # CTA de botão tende a ser curto e objetivo.
+    if len(words) > 6:
+        return False
+
+    return True
+
+
+def _generate_cta_text(
+    client: Any,
+    phase_name: str,
+    step_key: str,
+    step_prompt: str,
+    model: str,
+    email_title: str = "",
+    email_content: str = "",
+) -> str:
     system_prompt = """
 Você é especialista em copy de botões de email para CRM educacional.
+
 Gere APENAS o texto do botão CTA em português (pt-BR).
 
 REGRAS:
 - Retorne somente o texto do botão, sem aspas e sem explicações.
-- Máximo de 3 palavras.
-- Preferir caixa alta.
+- Máximo de 5 palavras.
+- Use caixa normal (evite CAIXA ALTA).
 - Sem pontuação final.
 - Sem emojis.
-""".strip()
+- Priorize clareza, ação e naturalidade.
+- Evite imperativos agressivos (ex: "MATRICULE-SE JÁ").
+- Prefira CTAs mais suaves, inspiradores e orientados a benefício.
+- O CTA deve parecer um próximo passo natural, não uma ordem direta.
+- Use linguagem humana e fluida.
+
+EXEMPLOS DE TOM ESPERADO:
+- Garanta seu futuro
+- Dê o próximo passo
+- Continue sua jornada
+- Avance com sua matrícula
+- Faça essa escolha agora
+
+Se houver referência explícita de botão:
+- Use apenas como inspiração semântica
+- NÃO copie
+- NÃO viole as regras de formato
+    """.strip()
+    cta_reference = _extract_cta_reference_from_step_prompt(step_prompt)
+    cta_reference_label = _normalize_cta_label(cta_reference)
+
+    reference_block = ""
+    if cta_reference:
+        reference_block = (
+            "\n\nREFERÊNCIA DE TEXTO DE BOTÃO EXTRAÍDA DO DOCUMENTO:\n"
+            f"- {cta_reference}\n"
+            "Use essa referência como base prioritária de intenção e redação."
+        )
+
+    email_title_clean = " ".join((email_title or "").split()).strip()
+    email_content_clean = re.sub(r"(?i)<br\s*/?>", " ", email_content or "")
+    email_content_clean = re.sub(r"<[^>]+>", " ", email_content_clean)
+    email_content_clean = re.sub(r"\s{2,}", " ", email_content_clean).strip()
+    if len(email_content_clean) > 900:
+        email_content_clean = f"{email_content_clean[:900].rstrip()}..."
+
+    email_context_block = ""
+    if email_title_clean or email_content_clean:
+        email_context_block = (
+            "EMAIL GERADO (USE COMO CONTEXTO PARA O CTA):\n"
+            f"- Título: {email_title_clean or '(não informado)'}\n"
+            f"- Corpo: {email_content_clean or '(não informado)'}\n\n"
+            "O CTA deve refletir a promessa principal desse email sem repetir frases longas do corpo."
+        )
+
     user_prompt = (
         f"Fase: {phase_name}\n"
         f"Etapa: {step_key}\n\n"
         f"Instruções da etapa:\n{step_prompt}\n\n"
+        f"{email_context_block}\n\n"
+        f"{reference_block}\n\n"
         "Gere o texto do CTA do botão."
     )
     response = client.chat.completions.create(
@@ -707,16 +980,16 @@ REGRAS:
             {"role": "user", "content": user_prompt},
         ],
         temperature=0.4,
-        max_tokens=20,
+        max_tokens=40,
     )
     raw = (response.choices[0].message.content or "").strip().strip('"').strip("'")
-    text = " ".join(raw.split())
-    text = re.sub(r"[^\wÀ-ÖØ-öø-ÿ ]+", "", text).strip()
-    words = text.split()
-    if len(words) > 3:
-        words = words[:3]
-    text = " ".join(words).upper()
-    return text or ""
+    text = _normalize_cta_label(raw)
+    if text:
+        return text.upper()
+    # Contingência: usa referência explícita apenas se o modelo não retornar CTA válido.
+    if cta_reference_label and _is_valid_cta_reference(cta_reference_label):
+        return cta_reference_label
+    return ""
 
 
 def _extract_plain_text_for_sms(text: str) -> str:
@@ -963,22 +1236,21 @@ def generate_template_for_step(
     title = _enforce_spacing_around_dynamic_fields(
         _bold_dynamic_fields(_replace_dynamic_fields(step_title))
     )
-    generated = _generate_step_content(client, step_title, step_prompt, model=model)
-    content_base = _ensure_paragraphs(
-        _remove_unwanted_links_from_content(
-            _replace_dynamic_fields(_normalize_text(generated))
-        )
-    )
-    content_base = _remove_first_sentence_if_echo(content_base, title)
-    content_base = _limit_dynamic_variable_repetition_in_content(content_base)
-    content = _enforce_spacing_around_dynamic_fields(
-        _bold_dynamic_fields(content_base)
-    )
     cta_mode, _ = _resolve_cta_mode_with_override(
         phase_key=phase_key,
         step_key=step_key,
         step_title=title,
     )
+    generated = _generate_step_content(client, step_title, step_prompt, model=model)
+    content_base = _normalize_paragraph_breaks(
+        _ensure_paragraphs(
+        _remove_unwanted_links_from_content(
+            _replace_dynamic_fields(_normalize_text(generated))
+        )
+        )
+    )
+    content_base = _remove_first_sentence_if_echo(content_base, title)
+    content_base = _limit_dynamic_variable_repetition_in_content(content_base)
     cta_text_ai = ""
     if cta_mode != "none":
         cta_text_ai = _generate_cta_text(
@@ -987,7 +1259,15 @@ def generate_template_for_step(
             step_key=step_key,
             step_prompt=step_prompt,
             model=model,
+            email_title=title,
+            email_content=content_base,
         )
+    content_base = _remove_cta_echo_from_content(content_base, cta_text_ai)
+    content_base = _calibrate_content_length(content_base)
+    content_base = _normalize_paragraph_breaks(content_base)
+    content = _enforce_spacing_around_dynamic_fields(
+        _bold_dynamic_fields(content_base)
+    )
 
     html = _build_html_template(
         phase_key=phase_key,

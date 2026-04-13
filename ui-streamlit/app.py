@@ -28,7 +28,7 @@ from app_core.template_engine import (
 
 st.set_page_config(page_title="DOCX -> Prompt JSON", layout="wide")
 load_dotenv()
-st.title("Switch AI Generative")
+st.title("Régua IDE")
 
 ORCHESTRATOR_PROMPT_PATH = Path(__file__).with_name("orquestrador.md")
 GENERATED_PHASES_MD_PATH = Path(
@@ -264,6 +264,18 @@ def extract_docx_text(file_bytes: bytes) -> str:
 
 def generate_prompt_json(document_text: str, instructions: str, api_key: str, model: str) -> dict:
     client = OpenAI(api_key=api_key)
+    normalized_doc = strip_accents(document_text).lower()
+    has_reference_marker = "referencia" in normalized_doc
+    reference_instruction = ""
+    if has_reference_marker:
+        reference_instruction = (
+            "\n\nREGRA ADICIONAL OBRIGATÓRIA:\n"
+            "- Se uma etapa do documento trouxer seção 'Referência'/'Referencia', "
+            "inclua esse conteúdo dentro do campo 'prompt' da etapa, em bloco textual "
+            "com o cabeçalho 'REFERÊNCIA (EXEMPLO DO DOCUMENTO):'.\n"
+            "- Não crie chave extra no JSON para referência."
+        )
+
     system_msg = (
         "Você é um especialista em escrita de prompts para CRM. "
         "Siga estritamente as instruções do usuário e retorne APENAS JSON válido."
@@ -273,6 +285,7 @@ def generate_prompt_json(document_text: str, instructions: str, api_key: str, mo
         f"{instructions}\n\n"
         "CONTEÚDO DO DOCUMENTO:\n"
         f"{document_text}\n\n"
+        f"{reference_instruction}\n\n"
         "Retorne somente JSON, sem markdown."
     )
 
@@ -637,7 +650,10 @@ def render_selected_step(phases: dict, api_key: str, model: str, render_height: 
     with col_edit:
         st.markdown("#### 3. Edição")
         with st.container(border=True):
-            html_renderizado = render_editor(selected_key, selected_payload["html"])
+            html_renderizado = render_editor(
+                state_key=selected_key,
+                template_html=selected_payload["html"],
+            )
         selected_payload["html"] = html_renderizado
         payloads[selected_key] = selected_payload
         st.session_state["generated_html_payloads"] = payloads

@@ -104,6 +104,18 @@ A estrutura deve ser exatamente assim:
 3. Apenas organize, reestruture e normalize o conteúdo da etapa para formato de prompt
 4. O prompt deve preservar a intenção original da etapa
 5. O prompt deve ser claro, utilizável por outro agente e pronto para geração do email
+6. Quando existir no documento uma seção com o rótulo "Referência" ou "Referencia" da etapa, esse conteúdo é obrigatório dentro do campo "prompt"
+7. A "Referência" deve ser incorporada como bloco textual interno do próprio "prompt", sem criar novas chaves no JSON
+8. Preserve a intenção da referência como exemplo de redação para a etapa, sem omitir trechos relevantes
+
+### BLOCO DE REFERÊNCIA (OBRIGATÓRIO QUANDO EXISTIR)
+
+- Se houver "Referência"/"Referencia" no documento da etapa, inclua no prompt um bloco com este cabeçalho:
+  `REFERÊNCIA (EXEMPLO DO DOCUMENTO):`
+- Em seguida, traga o texto da referência dessa etapa.
+- Não mover a referência para fora do "prompt".
+- Não criar chave "referencia" no JSON.
+- Se não houver referência na etapa, não inventar bloco de referência.
 
 ## VARIÁVEIS DINÂMICAS
 
@@ -116,7 +128,7 @@ Variáveis disponíveis (Salesforce):
 - Nome do lead: %%Nome%%
 - Nome do curso: %%NomeCurso%%
 - Data da entrevista (texto): %%DataEntrevistaTexto%%
-- Hora da entrevista: %%Hora Entrevista%%
+- Hora da entrevista: %%HoraEntrevista%%
 - Local da entrevista: %%LocalEntrevista%%
 - Início da turma (texto): %%InicioTurmaTexto%%
 - Data fim da oferta (texto): %%DataFimOfertaTexto%%
