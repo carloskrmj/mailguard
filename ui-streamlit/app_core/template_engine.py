@@ -16,6 +16,94 @@ except ModuleNotFoundError:
 
 from app_core.template_scoring import evaluate_template_score
 
+# ---------------------------------------------------------------------------
+# Variações Criativas — constantes
+# ---------------------------------------------------------------------------
+
+_CREATIVE_SYSTEM_PROMPT = """Você é um designer de email marketing especializado em comunicação institucional premium para a FGV (Fundação Getulio Vargas).
+
+Crie o CORPO HTML interno de um email marketing. Você tem liberdade criativa para estruturar o layout: blocos com fundo colorido, listas estilizadas, separadores visuais, destaques tipográficos, tabelas de benefícios, etc.
+
+REGRAS OBRIGATÓRIAS (orquestrador.md — não negociáveis):
+
+1. VARIÁVEIS SALESFORCE — use SOMENTE estas, no formato exato:
+   %%Nome%% | %%NomeCurso%% | %%DataEntrevistaTexto%% | %%HoraEntrevista%% | %%LocalEntrevista%%
+   %%InicioTurmaTexto%% | %%DataFimOfertaTexto%% | %%HashEntrevista%% | %%LinkProcesso%% | %%UrlPrograma%%
+   - Não invente novas variáveis.
+   - Nunca cole variável em palavra: CORRETO "em %%NomeCurso%% na FGV" / ERRADO "em%%NomeCurso%%na".
+   - %%Nome%% NÃO pode aparecer no corpo — a saudação "Olá %%Nome%%." já está no template antes do seu output.
+     Se o corpo incluir um título ou cabeçalho visual (h2, strong, etc.), ele NÃO deve conter %%Nome%%.
+   - Não repita a mesma variável mais de 1 vez.
+
+2. TOM — consultivo, sem imperativo:
+   PROIBIDO: "Agende agora", "Matricule-se já", "Clique aqui", "Finalize hoje".
+   PREFERIR: "Quando quiser, podemos avançar", "Estamos prontos para te apoiar".
+
+3. LINKS — não inclua links no corpo de texto. O botão CTA é injetado separadamente pelo sistema.
+
+4. SEM EMOJIS. SEM formalismo jurídico. SEM linguagem burocrática.
+
+5. Não comece com "Olá" — a saudação já existe no template pai, antes do seu output.
+
+6. HTML INLINE STYLE apenas (compatível com Outlook e Gmail).
+
+7. WIDTH máxima: 500px (há padding lateral de 50px em cada lado no template pai).
+
+8. NÃO inclua <html>, <head>, <body> — apenas o CORPO INTERNO.
+
+9. ALINHAMENTO — todo texto deve ser alinhado à esquerda.
+   PROIBIDO: text-align: center em qualquer elemento de texto (parágrafos, títulos, listas).
+   O botão CTA é o único elemento centralizado e é gerado fora do seu output.
+
+10. PALETA DE CORES — use exclusivamente as cores institucionais presentes no template:
+    - #002D4B — azul primário FGV (títulos, destaques, textos de ênfase)
+    - #002D4D — azul escuro (bordas, separadores, fundos de destaque escuro)
+    - #003a78 — azul secundário (subtítulos, textos de apoio)
+    - #dbe1e4 — cinza-azulado claro (fundos de bloco de destaque, caixas de informação)
+    - #5b5b5f — cinza médio (corpo de texto corrido)
+    - #444444 — cinza escuro (textos secundários, legendas)
+    - #FFFFFF — branco (fundos de seção, texto sobre fundo escuro)
+    PROIBIDO: usar qualquer cor fora desta lista (ex.: laranja, verde, vermelho, amarelo, tons de azul não listados).
+
+11. TEXTO DO BOTÃO CTA — na PRIMEIRA linha da sua resposta, escreva o texto do botão no formato:
+    TEXTO DO BOTÃO: SUA FRASE AQUI
+    Em seguida coloque "---" como separador e depois o HTML do corpo.
+    Regras do texto do botão:
+    - Máximo 5 palavras, em CAIXA ALTA.
+    - Deve ser inspirado no conteúdo e no objetivo da etapa — nunca use texto genérico como "REAGENDE" ou "AGENDAR".
+    - Exemplos de bom texto: "ESCOLHA SEU NOVO HORÁRIO", "VER PRÓXIMAS VAGAS", "DAR O PRÓXIMO PASSO", "CONTINUAR MINHA JORNADA".
+    - Exemplos proibidos: "REAGENDE", "AGENDE", "CLIQUE AQUI", "SAIBA MAIS", "MATRICULE-SE"."""
+
+_VARIANT_APPROACHES: list[tuple[str, str]] = [
+    (
+        "Visual",
+        (
+            "Abordagem VISUAL: use ao menos um bloco com fundo colorido da paleta institucional "
+            "(sugestão: #dbe1e4 para bloco claro ou #002D4B com texto #FFFFFF para bloco escuro de destaque), "
+            "destaque numérico ou tipográfico, e um separador visual entre seções. "
+            "O layout deve chamar atenção visualmente antes mesmo de ler o texto."
+        ),
+    ),
+    (
+        "Lista",
+        (
+            "Abordagem LISTA DE BENEFÍCIOS: organize as informações centrais em uma lista estilizada "
+            "ou tabela de vantagens com 3 a 4 itens objetivos. "
+            "Use ícones tipográficos simples (→, •, ▸) se necessário. "
+            "Cada item deve ter uma linha de texto curta e direta."
+        ),
+    ),
+    (
+        "Narrativa",
+        (
+            "Abordagem NARRATIVA: texto fluido e envolvente em 2 a 3 parágrafos. "
+            "Sem estrutura de lista. Use hierarquia tipográfica clara: "
+            "um título interno de destaque, um parágrafo de contexto e um fechamento acolhedor. "
+            "O foco é na relação com o candidato, não na estrutura visual."
+        ),
+    ),
+]
+
 
 CAMPO_NOME = "%%Nome%%"
 CAMPO_NOME_CURSO = "%%NomeCurso%%"
@@ -1342,3 +1430,261 @@ def generate_template_for_step(
             "reprocessable": {"sms_only": True, "score_only": True},
         },
     }
+
+
+# ---------------------------------------------------------------------------
+# Variações Criativas — funções públicas
+# ---------------------------------------------------------------------------
+
+
+def _build_creative_html_template(
+    body_html: str,
+    titulo: str,
+    profile: TemplateProfile,
+    phase_key: str,
+    step_key: str,
+    cta_text_ai: str = "",
+) -> str:
+    secao_botao = _resolve_cta_section(
+        profile=profile,
+        phase_key=phase_key,
+        step_key=step_key,
+        step_title=titulo,
+        cta_text_ai=cta_text_ai,
+    )
+    return f"""<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>FGV - {titulo}</title>
+</head>
+<body bgcolor="#FFFFFF" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<table width="600" height="auto" border="0" cellpadding="0" cellspacing="0" align="center">
+  <tr>
+    <td><img src="{HEADER_URL}" width="600" height="auto" alt="header" style="display: block; border: 0;"></td>
+  </tr>
+</table>
+<table width="600" height="auto" border="0" cellpadding="0" cellspacing="0" align="center">
+  <tr>
+    <td width="50" height="40"></td>
+    <td width="500" height="auto"></td>
+    <td width="50" height="auto"></td>
+  </tr>
+  <tr>
+    <td width="50" height="auto"></td>
+    <td width="500" height="auto">
+      <p style="font-family: Arial, verdana, sans-serif; color: #002D4B; font-size: 18px; margin: 0 0 16px 0; line-height: 24px;">
+        <strong>Olá <b>{CAMPO_NOME}</b>.</strong>
+      </p>
+      {body_html}
+    </td>
+    <td width="50" height="auto"></td>
+  </tr>
+  <tr>
+    <td width="50" height="30"></td>
+    <td width="500" height="auto"></td>
+    <td width="50" height="auto"></td>
+  </tr>
+</table>
+{secao_botao}
+<table width="600" height="auto" border="0" cellpadding="0" cellspacing="0" align="center">
+  <tr>
+    <td width="50" height="auto"></td>
+    <td width="500" height="1" bgcolor="#002D4D"></td>
+    <td width="50" height="auto"></td>
+  </tr>
+  <tr>
+    <td width="50" height="auto"></td>
+    <td width="500" height="40"></td>
+    <td width="50" height="auto"></td>
+  </tr>
+</table>
+<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#dbe1e4">
+  <tr>
+    <td width="50" height="auto"></td>
+    <td width="320" height="20"></td>
+    <td width="30" height="20"></td>
+    <td width="150" height="20"></td>
+    <td width="50" height="auto"></td>
+  </tr>
+  <tr>
+    <td width="50"></td>
+    <td width="300" align="left">
+    <p style="font-family: Arial, verdana, sans-serif; color: #003a78; font-size: 16px; line-height: 23px; margin: 0px; letter-spacing: 0.3px">Caso haja dúvidas, você poderá entrar em contato com a FGV pelo e-mail <a href="mailto:{EMAIL_CONTATO}" target="_blank" style="color: #002d4b; text-decoration: none;"><strong>{EMAIL_CONTATO}</strong></a> ou pelo telefone <strong style="color: #002d4b;">(11) 3799-3455</strong></p>
+    </td>
+    <td width="50"></td>
+    <td width="150">
+    <a href="{profile.whatsapp_url}" target="_blank" style="border: 0;"><img src="{WHATSAPP_IMAGE_URL}" style="display: block; border: 0;" alt="Graduação FGV" width="150" height="auto"/></a>
+    </td>
+    <td width="50"></td>
+  </tr>
+  <tr>
+    <td width="50" height="auto"></td>
+    <td width="320" height="20"></td>
+    <td width="30" height="20"></td>
+    <td width="150" height="20"></td>
+    <td width="50" height="auto"></td>
+  </tr>
+</table>
+<table width="600" height="auto" border="0" cellpadding="0" cellspacing="0" align="center">
+  <tr>
+<td width="600" height="30">
+</td>
+</tr>
+  <tr>
+<td width="600" height="auto">
+<img src="{FOOTER_URL}" width="600" height="auto" alt="Além de tudo, FGV" style="display: block; border: 0;"/>
+</td>
+</tr>
+</table>
+<!--Barra DICOM 2024 Portugues-->
+<table width="600" height="53" border="0" cellpadding="0" cellspacing="0" align="center" bgcolor="#ffffff">
+  <tr>
+    <td width="auto" height="auto" bgcolor="#ffffff"><a href="https://portal.fgv.br/" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2026/600/pt/imagens/barra_dicom_600px_pt_01.png" width="363" height="53" alt="DICOM" style="display:block; border:0px"></a></td>
+    <td bgcolor="#ffffff"><a href="https://www.linkedin.com/company/fgv" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2026/600/pt/imagens/barra_dicom_600px_pt_02.png" width="42" height="53" alt="LinkedIn" style="display:block;border:0px"></a></td>
+    <td bgcolor="#ffffff"><a href="https://www.facebook.com/FGV/" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2026/600/pt/imagens/barra_dicom_600px_pt_03.png" width="26" height="53" alt="Facebook" style="display:block;border:0px"></a></td>
+    <td width="auto" height="auto" bgcolor="#ffffff"><a href="https://www.instagram.com/FGV.OFICIAL/" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2026/600/pt/imagens/barra_dicom_600px_pt_04.png" width="27" height="53" alt="Instagram" style="display:block; border:0px"></a></td>
+    <td width="auto" height="auto" bgcolor="#ffffff"><a href="https://twitter.com/fgv" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2026/600/pt/imagens/barra_dicom_600px_pt_05.png" width="26" height="53" alt="Twitter" style="display:block; border:0px"></a></td>
+    <td bgcolor="#ffffff"><a href="https://www.tiktok.com/@fgv.oficial" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2026/600/pt/imagens/barra_dicom_600px_pt_06.png" width="26" height="53" alt="TikTok" style="display:block;border:0px"></a></td>
+    <td bgcolor="#ffffff"><a href="https://www.youtube.com/fgv" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2026/600/pt/imagens/barra_dicom_600px_pt_07.png" width="27" height="53" alt="YouTube" style="display:block;border:0px"></a></td>
+    <td width="30"></td>
+  </tr>
+</table>
+<!--Barra DICOM 2024 Portugues-->
+<custom name="opencounter" type="tracking"/>
+<p>
+  &nbsp;
+</p>
+
+<table cellpadding="2" cellspacing="0" ID="Table5" Border=0 width="100%">
+  <tr>
+    <td align="center">
+      <font face="Arial, sans-serif" color="#444444" size="1">
+        Este e-mail foi enviado por: <b>%%Member_Busname%%</b><br>%%Member_Addr%% %%Member_City%%, %%Member_State%%, %%Member_PostalCode%%, %%Member_Country%%<br><br>
+
+        Para visualizar este e-mail como página da web, acesse <a href="%%view_email_url%%"> aqui</a>.<br><br>
+        Acesse <a href="%%profile_center_url%%">aqui</a> para atualizar seus dados conosco.<br><br>
+
+        Caso não queira mais receber nossos e-mails, clique <a href="%%unsub_center_url%%" alias="Unsubscribe">aqui</a>.
+      </font>
+    </td>
+  </tr>
+</table>
+
+<p>
+  &nbsp;
+</p>
+</body>
+</html>"""
+
+
+def _parse_creative_response(raw: str) -> tuple[str, str]:
+    """Separa o texto do botão CTA e o HTML do corpo a partir da resposta do modelo.
+
+    Formato esperado pelo prompt:
+        TEXTO DO BOTÃO: FRASE DO CTA
+        ---
+        <html do corpo>
+
+    Retorna (cta_text, body_html). Se o separador não for encontrado, retorna
+    ("", raw) para não quebrar o fluxo.
+    """
+    raw = raw.strip()
+    raw = re.sub(r"^```html?\s*", "", raw, flags=re.IGNORECASE)
+    raw = re.sub(r"\s*```$", "", raw)
+    raw = raw.strip()
+
+    cta_text = ""
+    body_html = raw
+
+    # Tenta extrair a linha "TEXTO DO BOTÃO: ..."
+    cta_match = re.match(r"(?i)^texto\s+do\s+bot[aã]o\s*:\s*(.+)", raw)
+    if cta_match:
+        first_line_end = raw.index("\n") if "\n" in raw else len(raw)
+        rest = raw[first_line_end:].lstrip()
+        # Remove o separador "---" se presente
+        rest = re.sub(r"^-{2,}\s*", "", rest).strip()
+        cta_text = cta_match.group(1).strip().strip('"').strip("'")
+        # Normaliza para caixa alta e limita a 5 palavras
+        words = cta_text.upper().split()
+        cta_text = " ".join(words[:5])
+        body_html = rest
+
+    return cta_text, body_html
+
+
+def _generate_single_creative_variant(
+    client: Any,
+    step_prompt: str,
+    user_direction: str,
+    variant_index: int,
+    titulo: str,
+    model: str,
+) -> dict[str, str]:
+    """Retorna {"cta_text": str, "body_html": str}."""
+    approach_label, approach_instruction = _VARIANT_APPROACHES[variant_index]
+    direction_text = (
+        user_direction.strip()
+        or "Crie um email marketing visualmente interessante e persuasivo para a etapa descrita."
+    )
+    user_msg = (
+        f"CONTEXTO DA ETAPA:\n{step_prompt}\n\n"
+        f"TÍTULO DA ETAPA: {titulo}\n\n"
+        f"DIREÇÃO CRIATIVA:\n{direction_text}\n\n"
+        f"VARIANTE {variant_index + 1} DE 3 — {approach_label.upper()}:\n{approach_instruction}\n\n"
+        "Lembre-se: primeira linha deve ser o texto do botão (TEXTO DO BOTÃO: ...), "
+        "depois '---', depois o HTML do corpo. Sem markdown, sem blocos de código, sem explicações."
+    )
+    response = client.chat.completions.create(
+        model=model,
+        messages=[
+            {"role": "system", "content": _CREATIVE_SYSTEM_PROMPT},
+            {"role": "user", "content": user_msg},
+        ],
+        temperature=0.7,
+    )
+    raw = (response.choices[0].message.content or "").strip()
+    cta_text, body_html = _parse_creative_response(raw)
+    return {"cta_text": cta_text, "body_html": body_html}
+
+
+def generate_creative_variants_for_step(
+    client: Any,
+    phase_key: str,
+    phase_name: str,
+    step_key: str,
+    step_payload: dict,
+    user_direction: str,
+    model: str,
+) -> list[dict]:
+    step_prompt = step_payload.get("prompt", "")
+    titulo = step_payload.get("titulo", phase_name)
+    profile = _resolve_profile(phase_key=phase_key, phase_name=phase_name)
+
+    variants = []
+    for i in range(3):
+        result = _generate_single_creative_variant(
+            client=client,
+            step_prompt=step_prompt,
+            user_direction=user_direction,
+            variant_index=i,
+            titulo=titulo,
+            model=model,
+        )
+        full_html = _build_creative_html_template(
+            body_html=result["body_html"],
+            titulo=titulo,
+            profile=profile,
+            phase_key=phase_key,
+            step_key=step_key,
+            cta_text_ai=result["cta_text"],
+        )
+        approach_label = _VARIANT_APPROACHES[i][0]
+        variants.append({
+            "html": full_html,
+            "variant_label": f"Variação {i + 1} — {approach_label}",
+            "variant_index": i + 1,
+            "approach": approach_label,
+            "cta_text": result["cta_text"],
+        })
+    return variants

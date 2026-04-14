@@ -19,6 +19,7 @@ from app_core.phase_utils import get_phases_from_result, get_step_payload, phase
 from app_core.template_scoring import regenerate_template_score_for_payload
 from app_core.template_engine import (
     analyze_sms_message_text,
+    generate_creative_variants_for_step,
     generate_template_for_step,
     regenerate_sms_for_payload,
 )
@@ -794,6 +795,158 @@ def render_selected_step(phases: dict, api_key: str, model: str, render_height: 
                     )
                 st.markdown("##### Preview celular")
                 st.components.v1.html(build_sms_phone_mock_html(edited_sms_text), height=359, scrolling=False)
+
+    with st.container(border=True):
+        st.markdown("#### 5. Variações Criativas")
+        st.caption(
+            "A IA tem liberdade para criar 3 layouts alternativos do corpo do email. "
+            "Header, rodapé, bloco de contato e imagem FGV são mantidos fixos."
+        )
+
+        creative_direction_key = f"creative_direction_{selected_key}"
+        creative_variants_key = f"creative_variants_{selected_key}"
+
+        st.text_area(
+            "Direção criativa (opcional)",
+            key=creative_direction_key,
+            height=80,
+            placeholder="Ex: destaque os benefícios do MBA com blocos coloridos e linguagem motivacional",
+        )
+        user_direction = st.session_state.get(creative_direction_key, "")
+
+        if st.button("Gerar 3 variações criativas", key=f"gen_creative_{selected_phase}_{selected_step}"):
+            if not api_key:
+                st.error("OPENAI_API_KEY não encontrada no .env.")
+            else:
+                with st.spinner("Gerando 3 variações criativas (pode levar alguns segundos)..."):
+                    try:
+                        client = OpenAI(api_key=api_key)
+                        variants = generate_creative_variants_for_step(
+                            client=client,
+                            phase_key=selected_phase,
+                            phase_name=phase_display_name,
+                            step_key=selected_step,
+                            step_payload=step_payload,
+                            user_direction=user_direction,
+                            model=model,
+                        )
+                        st.session_state[creative_variants_key] = variants
+                        st.success("3 variações criativas geradas com sucesso.")
+                    except Exception as exc:
+                        st.error(f"Erro ao gerar variações criativas: {exc}")
+
+        creative_variants = st.session_state.get(creative_variants_key)
+        if creative_variants:
+            creative_titulo = step_payload.get("titulo", phase_display_name)
+            tab_labels = [v["variant_label"] for v in creative_variants]
+            tabs = st.tabs(tab_labels)
+            for tab_idx, (tab, variant) in enumerate(zip(tabs, creative_variants)):
+                with tab:
+                    v_index = variant["variant_index"]
+                    creative_filename = (
+                        f"IDESP_ESPECIALIZAÇÃO_2026_{conteudo_token}_{fase_token}"
+                        f"_CRIATIVO_V{v_index}.html"
+                    )
+
+                    # ── Score ──────────────────────────────────────────────
+                    with st.container(border=True):
+                        st.markdown("##### Score")
+                        c_score = variant.get("template_score", empty_template_score())
+                        c_score_status = str(c_score.get("status", "not_generated")).strip() or "not_generated"
+
+                        sc_left, sc_right = st.columns([1, 2], gap="large")
+                        with sc_left:
+                            st.markdown(
+                                f"""
+                                <div class="score-stack">
+                                  <div class="score-card">
+                                    <div class="score-label">Score total</div>
+                                    <div class="score-value">{c_score.get('total', 0)} / {c_score.get('max_total', 25)}</div>
+                                  </div>
+                                  <div class="score-card">
+                                    <div class="score-label">Percentual</div>
+                                    <div class="score-value">{c_score.get('percentage', 0)}%</div>
+                                  </div>
+                                </div>
+                                """,
+                                unsafe_allow_html=True,
+                            )
+
+                        with sc_right:
+                            sc_btn_col, _ = st.columns([1, 2])
+                            with sc_btn_col:
+                                if st.button(
+                                    "Calcular score",
+                                    key=f"score_creative_{selected_phase}_{selected_step}_{v_index}",
+                                    use_container_width=True,
+                                ):
+                                    if not api_key:
+                                        st.error("OPENAI_API_KEY não encontrada no .env.")
+                                    else:
+                                        with st.spinner("Calculando score..."):
+                                            try:
+                                                client = OpenAI(api_key=api_key)
+                                                score_input = {
+                                                    "html": variant["html"],
+                                                    "title": creative_titulo,
+                                                    "content": "",
+                                                    "cta_text": variant.get("cta_text", ""),
+                                                }
+                                                new_score = regenerate_template_score_for_payload(
+                                                    client=client,
+                                                    payload=score_input,
+                                                    model=model,
+                                                )
+                                                creative_variants[tab_idx]["template_score"] = new_score
+                                                st.session_state[creative_variants_key] = creative_variants
+                                                st.success("Score calculado.")
+                                                st.rerun()
+                                            except Exception as exc:
+                                                st.error(f"Erro ao calcular score: {exc}")
+
+                            if c_score_status == "error":
+                                st.warning(f"Falha: {c_score.get('error', 'erro desconhecido')}")
+                            elif c_score_status == "not_generated":
+                                st.info("Score ainda não calculado para esta variação.")
+
+                            c_categories = c_score.get("categories", [])
+                            if c_categories:
+                                cat_cols = st.columns(len(c_categories))
+                                for cat_idx, cat_row in enumerate(c_categories):
+                                    with cat_cols[cat_idx]:
+                                        cat_val = int(cat_row.get("score", 0))
+                                        cat_max = int(cat_row.get("max", 5))
+                                        cat_label = cat_row.get("label", cat_row.get("key", ""))
+                                        st.markdown(f"**{cat_label}**")
+                                        st.progress(
+                                            cat_val / cat_max if cat_max else 0.0,
+                                            text=f"{cat_val}/{cat_max}",
+                                        )
+
+                    # ── Edição (esq) + Preview (dir) ───────────────────────
+                    cv_edit_col, cv_preview_col = st.columns([1.35, 1], gap="large")
+                    with cv_edit_col:
+                        st.markdown("##### Edição")
+                        with st.container(border=True):
+                            html_renderizado_creative = render_editor(
+                                state_key=f"creative_{selected_key}_{v_index}",
+                                template_html=variant["html"],
+                            )
+                        creative_variants[tab_idx]["html"] = html_renderizado_creative
+                        st.session_state[creative_variants_key] = creative_variants
+
+                    with cv_preview_col:
+                        dl_col2, _ = st.columns([1, 2])
+                        with dl_col2:
+                            st.download_button(
+                                "Baixar HTML",
+                                data=html_renderizado_creative,
+                                file_name=creative_filename,
+                                mime="text/html",
+                                key=f"download_creative_{selected_phase}_{selected_step}_{v_index}",
+                                use_container_width=True,
+                            )
+                        st.components.v1.html(html_renderizado_creative, height=render_height, scrolling=True)
 
 
 with st.sidebar:
