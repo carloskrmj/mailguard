@@ -6,15 +6,15 @@ FGV — Campanha 2026
 
 SLIDE 2 — O PROBLEMA QUE RESOLVE
 Produzir templates de email e SMS para cada fase da jornada do candidato é lento e caro
-
 Situação Anterior	Com a Régua IDE
 Cada ajuste exigia nova geração completa por IA	Ajustes finos sem nova chamada à IA
 Retrabalho manual fora do sistema	Editor integrado com preview em tempo real
 Risco de inconsistência visual entre templates	Layout institucional padronizado e controlado
 Custo alto de tokens por campanha	IA usada apenas onde agrega valor
+
+
 SLIDE 3 — O QUE É O SISTEMA
 Uma ferramenta web com 4 capacidades principais:
-
 Ingestão de briefing — lê um documento .docx com as instruções da régua
 Geração por IA — converte o briefing em templates de Email + SMS via OpenAI (GPT-4.1)
 Avaliação automática — score de qualidade do template (0–25 pts) em 5 dimensões
@@ -60,16 +60,20 @@ SLIDE 4 — FLUXO COMPLETO (passo a passo)
   7. EXPORTAÇÃO
      Download do HTML do email + HTML do SMS
      prontos para uso operacional no CRM
+
+
 SLIDE 5 — AS 5 FASES DO TEMPLATE (o que a IA avalia)
 Cada template gerado recebe um score de 0 a 25 pontos, avaliado em:
 
-Dimensão	O que mede	Máx
-Clareza	Proposta entendível em 3 segundos?	5
-Estrutura	Parágrafos curtos, escaneável, hierarquia?	5
-Copy	Gancho, benefício claro, sem "enrolação"?	5
-CTA	Botão de ação presente e direto?	5
-Conversão	Conjunto persuade o candidato a agir?	5
+Dimensão	         O que mede	                                 Máx
+Clareza	         Proposta entendível em 3 segundos?	         5
+Estrutura	      Parágrafos curtos, escaneável, hierarquia?	5
+Copy	            Gancho, benefício claro, sem "enrolação"?	   5
+CTA	            Botão de ação presente e direto?	            5
+Conversão	      Conjunto persuade o candidato a agir?	      5
+
 A avaliação usa boas práticas de Nielsen Norman Group e Content Marketing Institute como referência.
+
 
 SLIDE 6 — CANAIS SUPORTADOS
 Email HTML

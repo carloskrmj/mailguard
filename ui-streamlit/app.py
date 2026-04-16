@@ -307,7 +307,7 @@ def render_phase_cards(phases: dict) -> None:
         st.info("O JSON retornado não contém fases no formato esperado.")
         return
 
-    st.subheader("Fases e Etapas")
+    st.subheader("PLATAFORMA DE VALIDAÇÃO DE CONTEÚDO")
     phase_names = sorted(phases.keys(), key=phase_sort_key)
     cards_per_row = 3
 
