@@ -29,6 +29,10 @@ from app_core.template_engine import (
 
 st.set_page_config(page_title="DOCX -> Prompt JSON", layout="wide")
 load_dotenv()
+st.markdown("<style>.block-container { padding-top: 2.5rem; }</style>", unsafe_allow_html=True)
+_img_col, _, _ = st.columns(3)
+with _img_col:
+    st.image(str(Path(__file__).parent / "assets" / "Midia.png"), use_container_width=True)
 st.title("Régua IDE")
 
 ORCHESTRATOR_PROMPT_PATH = Path(__file__).with_name("orquestrador.md")
@@ -103,6 +107,36 @@ def format_phase_token(phase_key: str) -> str:
     if fallback:
         return f"FASE{fallback.group(1)}"
     return "FASE"
+
+
+def normalize_uploaded_html_filename(filename: str) -> str:
+    cleaned = Path(str(filename or "").strip()).name
+    if not cleaned:
+        return ""
+    stem = Path(cleaned).stem.strip()
+    suffix = Path(cleaned).suffix.lower()
+    if not stem:
+        return ""
+    if suffix not in {".html", ".htm"}:
+        suffix = ".html"
+    return f"{stem}{suffix}"
+
+
+def resolve_download_filenames(
+    payload: dict,
+    default_email_filename: str,
+    default_sms_filename: str,
+) -> tuple[str, str]:
+    uploaded_name = normalize_uploaded_html_filename(payload.get("uploaded_html_filename", ""))
+    if not uploaded_name:
+        return default_email_filename, default_sms_filename
+
+    uploaded_path = Path(uploaded_name)
+    sms_stem = uploaded_path.stem
+    if not re.search(r"(?i)(?:^|[_-])sms$", sms_stem):
+        sms_stem = f"{sms_stem}_SMS"
+    sms_filename = f"{sms_stem}{uploaded_path.suffix or '.html'}"
+    return uploaded_name, sms_filename
 
 
 def load_orchestrator_prompt(path: Path) -> str:
@@ -342,16 +376,16 @@ def render_phase_cards(phases: dict) -> None:
                             st.session_state["selected_step"] = step_name
 
 
-def process_uploaded_docx(uploaded_docx, api_key: str, model: str) -> None:
+def process_uploaded_docx(uploaded_docx, api_key: str, model: str) -> bool:
     file_bytes = uploaded_docx.getvalue()
     document_text = extract_docx_text(file_bytes)
 
     if not api_key:
         st.error("OPENAI_API_KEY não encontrada no .env.")
-        return
+        return False
     if not document_text.strip():
         st.error("Não foi possível extrair texto do arquivo .docx enviado.")
-        return
+        return False
 
     with st.spinner("Gerando fases a partir do documento..."):
         try:
@@ -368,8 +402,10 @@ def process_uploaded_docx(uploaded_docx, api_key: str, model: str) -> None:
             st.session_state.pop("generated_html_payloads", None)
             save_result_as_markdown(result, GENERATED_PHASES_MD_PATH)
             st.success("Fases geradas e salvas com sucesso.")
+            return True
         except Exception as exc:
             st.error(f"Erro ao gerar JSON: {exc}")
+            return False
 
 
 def render_selected_step(phases: dict, api_key: str, model: str, render_height: int, generate_subject: bool) -> None:
@@ -387,9 +423,6 @@ def render_selected_step(phases: dict, api_key: str, model: str, render_height: 
     st.caption("Fluxo: 1) Geração  2) Avaliação  3) Edição  4) Exportação")
 
     selected_key = f"{selected_phase}::{selected_step}"
-    upload_toggle_key = f"show_upload_{selected_key}"
-    if upload_toggle_key not in st.session_state:
-        st.session_state[upload_toggle_key] = False
 
     with st.container(border=True):
         st.markdown("#### 1. Geração e Entrada")
@@ -419,89 +452,87 @@ def render_selected_step(phases: dict, api_key: str, model: str, render_height: 
                             st.error(f"Erro ao gerar template HTML: {exc}")
 
         with col_load:
-            if st.button("Carregar HTML", key=f"toggle_upload_{selected_phase}_{selected_step}"):
-                st.session_state[upload_toggle_key] = not st.session_state[upload_toggle_key]
+            uploaded_html = st.file_uploader(
+                "Carregar HTML",
+                type=["html", "htm"],
+                key=f"upload_html_{selected_phase}_{selected_step}",
+                help="O HTML carregado será exibido no editor e no preview desta etapa.",
+            )
 
         with col_prompt:
             with st.expander("Ver prompt da etapa", expanded=False):
                 st.code(step_payload["prompt"], language="text")
 
-        if st.session_state.get(upload_toggle_key):
-            uploaded_html = st.file_uploader(
-                "Selecione um template HTML já pronto",
-                type=["html", "htm"],
-                key=f"upload_html_{selected_phase}_{selected_step}",
-                help="O HTML carregado será exibido no editor e no preview desta etapa.",
-            )
-            if uploaded_html is not None:
+        if uploaded_html is not None:
+            try:
+                file_bytes = uploaded_html.getvalue()
+                upload_sig = sha1(file_bytes).hexdigest()
+                upload_sig_key = f"upload_html_sig_{selected_key}"
+                if st.session_state.get(upload_sig_key) == upload_sig:
+                    # Evita sobrescrever payload/score em todo rerun com o mesmo arquivo já carregado.
+                    pass
+                else:
+                    st.session_state[upload_sig_key] = upload_sig
                 try:
-                    file_bytes = uploaded_html.getvalue()
-                    upload_sig = sha1(file_bytes).hexdigest()
-                    upload_sig_key = f"upload_html_sig_{selected_key}"
-                    if st.session_state.get(upload_sig_key) == upload_sig:
-                        # Evita sobrescrever payload/score em todo rerun com o mesmo arquivo já carregado.
-                        pass
-                    else:
-                        st.session_state[upload_sig_key] = upload_sig
-                    try:
-                        html_loaded = file_bytes.decode("utf-8")
-                    except UnicodeDecodeError:
-                        html_loaded = file_bytes.decode("latin-1")
+                    html_loaded = file_bytes.decode("utf-8")
+                except UnicodeDecodeError:
+                    html_loaded = file_bytes.decode("latin-1")
 
-                    if st.session_state.get(upload_sig_key) == upload_sig:
-                        payloads = st.session_state.get("generated_html_payloads", {})
-                        html_payload = payloads.get(
-                            selected_key,
-                            {
-                                "subject": "",
-                                "content": "",
-                                "title": "",
-                                "phase_key": selected_phase,
-                                "phase_name": phase_display_name,
-                                "step_key": selected_step,
-                                "sms_text": "",
-                                "sms": {
-                                    "text": "",
-                                    "char_count": 0,
-                                    "max_chars": 160,
-                                    "status": "not_generated",
-                                    "source": "manual_html",
-                                    "rules": {},
-                                },
-                                "pipeline": {
-                                    "stages": [
-                                        {
-                                            "stage": "email_generation",
-                                            "status": "uploaded_html",
-                                            "artifacts": ["html"],
-                                        },
-                                        {
-                                            "stage": "sms_adaptation",
-                                            "status": "not_generated",
-                                            "artifacts": ["sms_text"],
-                                        },
-                                        {
-                                            "stage": "template_scoring",
-                                            "status": "not_generated",
-                                            "artifacts": ["template_score"],
-                                        },
-                                    ],
-                                    "reprocessable": {"sms_only": True, "score_only": True},
-                                },
+                if st.session_state.get(upload_sig_key) == upload_sig:
+                    payloads = st.session_state.get("generated_html_payloads", {})
+                    html_payload = payloads.get(
+                        selected_key,
+                        {
+                            "subject": "",
+                            "content": "",
+                            "title": "",
+                            "phase_key": selected_phase,
+                            "phase_name": phase_display_name,
+                            "step_key": selected_step,
+                            "sms_text": "",
+                            "sms": {
+                                "text": "",
+                                "char_count": 0,
+                                "max_chars": 160,
+                                "status": "not_generated",
+                                "source": "manual_html",
+                                "rules": {},
                             },
-                        )
-                        # Só inicializa/zera score quando de fato um novo arquivo foi carregado.
-                        previous_sig = st.session_state.get(f"upload_html_applied_sig_{selected_key}")
-                        if previous_sig != upload_sig:
-                            html_payload["html"] = html_loaded
-                            html_payload["subject"] = "Assunto não disponível para HTML carregado"
-                            html_payload["template_score"] = empty_template_score(status="not_generated")
-                            payloads[selected_key] = html_payload
-                            st.session_state["generated_html_payloads"] = payloads
-                            st.session_state[f"upload_html_applied_sig_{selected_key}"] = upload_sig
-                            st.success("Template HTML carregado com sucesso.")
-                except Exception as exc:
-                    st.error(f"Erro ao carregar HTML: {exc}")
+                            "pipeline": {
+                                "stages": [
+                                    {
+                                        "stage": "email_generation",
+                                        "status": "uploaded_html",
+                                        "artifacts": ["html"],
+                                    },
+                                    {
+                                        "stage": "sms_adaptation",
+                                        "status": "not_generated",
+                                        "artifacts": ["sms_text"],
+                                    },
+                                    {
+                                        "stage": "template_scoring",
+                                        "status": "not_generated",
+                                        "artifacts": ["template_score"],
+                                    },
+                                ],
+                                "reprocessable": {"sms_only": True, "score_only": True},
+                            },
+                        },
+                    )
+                    # Só inicializa/zera score quando de fato um novo arquivo foi carregado.
+                    previous_sig = st.session_state.get(f"upload_html_applied_sig_{selected_key}")
+                    if previous_sig != upload_sig:
+                        html_payload["html"] = html_loaded
+                        html_payload["subject"] = "Assunto não disponível para HTML carregado"
+                        html_payload["uploaded_html_filename"] = normalize_uploaded_html_filename(uploaded_html.name)
+                        html_payload["template_score"] = empty_template_score(status="not_generated")
+                        payloads[selected_key] = html_payload
+                        st.session_state["generated_html_payloads"] = payloads
+                        st.session_state[f"upload_html_applied_sig_{selected_key}"] = upload_sig
+                        st.success("Template HTML carregado com sucesso.")
+            except Exception as exc:
+                st.error(f"Erro ao carregar HTML: {exc}")
 
     payloads = st.session_state.get("generated_html_payloads", {})
     selected_payload = payloads.get(selected_key)
@@ -646,7 +677,13 @@ def render_selected_step(phases: dict, api_key: str, model: str, render_height: 
 
     conteudo_token = format_content_token(phase_display_name, selected_step)
     fase_token = format_phase_token(selected_phase)
-    download_filename = f"IDESP_ESPECIALIZAÇÃO_2026_{conteudo_token}_{fase_token}_V0_REGULAR.html"
+    default_email_filename = f"IDESP_ESPECIALIZAÇÃO_2026_{conteudo_token}_{fase_token}_V0_REGULAR.html"
+    default_sms_filename = f"SMS_{conteudo_token}_{fase_token}.html"
+    download_filename, sms_filename = resolve_download_filenames(
+        payload=selected_payload,
+        default_email_filename=default_email_filename,
+        default_sms_filename=default_sms_filename,
+    )
     col_edit, col_channels = st.columns([1.35, 1], gap="large")
     with col_edit:
         st.markdown("#### 3. Edição")
@@ -723,7 +760,9 @@ def render_selected_step(phases: dict, api_key: str, model: str, render_height: 
                 if rules.get("has_accents", False):
                     sms_warnings.append("Remova acentos e cedilha do SMS.")
                 if not rules.get("contains_only_allowed_variables", False):
-                    sms_warnings.append("Use apenas a variável %%LinkSMS%% no SMS.")
+                    sms_warnings.append("Use apenas variáveis permitidas no SMS.")
+                if not rules.get("contains_link_tag", False):
+                    sms_warnings.append("Inclua a variável obrigatória %%LinkSMS%% no SMS.")
                 if not rules.get("within_total_limit", False):
                     sms_warnings.append("SMS acima do limite configurado.")
                 if sms_warnings:
@@ -739,7 +778,6 @@ def render_selected_step(phases: dict, api_key: str, model: str, render_height: 
                         f"Com %%LinkSMS%%: sobram {rules.get('body_text_budget_if_link', 109)} caracteres para texto."
                     )
                 sms_html_content = build_sms_preview_html(edited_sms_text)
-                sms_filename = f"SMS_{conteudo_token}_{fase_token}.html"
                 action_col1, action_col2 = st.columns([1, 1])
                 with action_col1:
                     if st.button("Reprocessar SMS", key=f"regenerate_sms_{selected_phase}_{selected_step}"):
@@ -1037,25 +1075,26 @@ if "generated_result" not in st.session_state:
     if persisted_result is not None:
         st.session_state["generated_result"] = persisted_result
 
-if "generated_result" in st.session_state:
-    with st.sidebar:
-        new_file = st.file_uploader("Gerar novas fases", type=["docx"], key="sidebar_docx")
-        generate_new_phases = st.button("Processar novo arquivo", key="process_sidebar_docx")
-    if new_file is not None and generate_new_phases:
-        process_uploaded_docx(new_file, api_key=api_key, model=model)
-else:
-    uploaded_file = st.file_uploader("Envie um arquivo .docx", type=["docx"], key="main_docx")
-    if uploaded_file is not None:
-        process_uploaded_docx(uploaded_file, api_key=api_key, model=model)
+new_file = st.file_uploader("Gerar novas fases", type=["docx"], key="top_new_docx")
+if new_file is not None:
+    new_file_sig = sha1(new_file.getvalue()).hexdigest()
+    if st.session_state.get("top_new_docx_processed_sig") != new_file_sig:
+        processed_ok = process_uploaded_docx(new_file, api_key=api_key, model=model)
+        if processed_ok:
+            st.session_state["top_new_docx_processed_sig"] = new_file_sig
 
-if "generated_result" in st.session_state:
-    generated_result = st.session_state["generated_result"]
-    phases = get_phases_from_result(generated_result)
-    render_phase_cards(phases)
-    render_selected_step(
-        phases=phases,
-        api_key=api_key,
-        model=model,
-        render_height=render_height,
-        generate_subject=generate_subject,
-    )
+tab_ide, = st.tabs(["Régua IDE"])
+with tab_ide:
+    if "generated_result" in st.session_state:
+        generated_result = st.session_state["generated_result"]
+        phases = get_phases_from_result(generated_result)
+        render_phase_cards(phases)
+        render_selected_step(
+            phases=phases,
+            api_key=api_key,
+            model=model,
+            render_height=render_height,
+            generate_subject=generate_subject,
+        )
+    else:
+        st.info("Envie um arquivo .docx em 'Gerar novas fases' para iniciar a régua.")

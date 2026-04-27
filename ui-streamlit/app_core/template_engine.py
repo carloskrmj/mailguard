@@ -133,6 +133,7 @@ ALLOWED_DYNAMIC_FIELDS = [
     "%%LinkProcesso%%",
     "%%UrlPrograma%%",
 ]
+ALLOWED_SMS_VARIABLES = {SMS_LINK_TAG, *ALLOWED_DYNAMIC_FIELDS}
 
 
 @dataclass(frozen=True)
@@ -1098,7 +1099,7 @@ def _strip_accents_for_sms(text: str) -> str:
 def _remove_disallowed_sms_variables(text: str) -> str:
     def _repl(match: re.Match) -> str:
         token = match.group(0)
-        return token if token == SMS_LINK_TAG else ""
+        return token if token in ALLOWED_SMS_VARIABLES else ""
 
     return re.sub(r"%%[^%]+%%", _repl, text)
 
@@ -1107,6 +1108,7 @@ def _sanitize_sms_body(text: str) -> str:
     text = _extract_plain_text_for_sms(text)
     text = text.replace(SMS_PREFIX, " ")
     text = text.replace(SMS_OPTOUT, " ")
+    text = _replace_dynamic_fields(text)
     text = _remove_disallowed_sms_variables(text)
     text = _strip_accents_for_sms(text)
     text = re.sub(r"[^\x20-\x7E]+", " ", text)
@@ -1148,6 +1150,24 @@ def _truncate_sms_body_to_budget(text: str, body_budget: int) -> str:
     if " " in truncated and index < len(text):
         truncated = truncated.rsplit(" ", 1)[0].rstrip()
     return truncated
+
+
+def _ensure_required_sms_link(text: str, body_budget: int) -> str:
+    if body_budget <= 0:
+        return ""
+
+    # Mantém exatamente uma ocorrência do link obrigatório, no final.
+    text_wo_link = (text or "").replace(SMS_LINK_TAG, " ")
+    text_wo_link = re.sub(r"\s{2,}", " ", text_wo_link).strip()
+
+    if body_budget <= SMS_LINK_LEN_FOR_COUNT:
+        return SMS_LINK_TAG
+
+    text_budget = body_budget - SMS_LINK_LEN_FOR_COUNT
+    base_text = _truncate_sms_body_to_budget(text_wo_link, text_budget)
+    if base_text:
+        return f"{base_text} {SMS_LINK_TAG}"
+    return SMS_LINK_TAG
 
 
 def _build_final_sms_message(body_text: str) -> str:
@@ -1221,8 +1241,26 @@ REGRAS OBRIGATÓRIAS:
 - Limite do corpo: 130 caracteres (contando espacos).
 - Nao use acentos e nao use cedilha.
 - Nao usar HTML, markdown ou emojis.
-- Nao use variaveis, exceto %%LinkSMS%%.
-- Se usar %%LinkSMS%%, considere que ele conta como 21 caracteres no limite.
+- Se usar variavel, utilize exatamente uma das formas permitidas:
+  - %%Nome%%
+  - %%NomeCurso%%
+  - %%DataEntrevistaTexto%%
+  - %%HoraEntrevista%%
+  - %%LocalEntrevista%%
+  - %%InicioTurmaTexto%%
+  - %%DataFimOfertaTexto%%
+  - %%HashEntrevista%%
+  - %%LinkProcesso%%
+  - %%UrlPrograma%%
+  - %%LinkSMS%%
+- Nao invente novas variaveis.
+- Evite repeticao de variaveis no corpo.
+- As variaveis NUNCA podem ficar coladas em palavras.
+- Formato correto: "no %%NomeCurso%% da FGV".
+- Formato proibido: "no%%NomeCurso%%da FGV".
+- Use obrigatoriamente %%LinkSMS%% no corpo do SMS.
+- Preferencialmente, posicione %%LinkSMS%% no final do texto.
+- %%LinkSMS%% conta como 21 caracteres no limite.
 - Use escrita rapida aceitavel (ex.: p/, 18h).
 """.strip()
     sms_user_prompt = (
@@ -1244,6 +1282,7 @@ REGRAS OBRIGATÓRIAS:
         )
         raw_sms = (response.choices[0].message.content or "").strip().strip('"').strip("'")
         sms_body = _sanitize_sms_body(raw_sms)
+        sms_body = _ensure_required_sms_link(sms_body, _sms_body_budget())
         sms_body = _truncate_sms_body_to_budget(sms_body, _sms_body_budget())
         sms_text = _build_final_sms_message(sms_body)
         sms_metrics = analyze_sms_message_text(sms_text)
@@ -1259,6 +1298,7 @@ REGRAS OBRIGATÓRIAS:
     except Exception:
         fallback_source = f"{email_title}. {email_content}".strip(". ").strip()
         fallback_body = _sanitize_sms_body(fallback_source)
+        fallback_body = _ensure_required_sms_link(fallback_body, _sms_body_budget())
         fallback_body = _truncate_sms_body_to_budget(fallback_body, _sms_body_budget())
         fallback_sms = _build_final_sms_message(fallback_body)
         fallback_metrics = analyze_sms_message_text(fallback_sms)
