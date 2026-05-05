@@ -122,6 +122,19 @@ def normalize_uploaded_html_filename(filename: str) -> str:
     return f"{stem}{suffix}"
 
 
+def extract_subject_meta_content(html: str) -> str:
+    """Extrai o content da tag <meta name='subject'>, se existir."""
+    for meta_match in re.finditer(r"<meta\b[^>]*>", html, flags=re.IGNORECASE):
+        meta_tag = meta_match.group(0)
+        attrs = {
+            name.lower(): value
+            for name, value in re.findall(r'([a-zA-Z_:][\w:.-]*)\s*=\s*["\']([^"\']*)["\']', meta_tag)
+        }
+        if attrs.get("name", "").strip().lower() == "subject":
+            return attrs.get("content", "").strip()
+    return ""
+
+
 def resolve_download_filenames(
     payload: dict,
     default_email_filename: str,
@@ -523,14 +536,16 @@ def render_selected_step(phases: dict, api_key: str, model: str, render_height: 
                     # Só inicializa/zera score quando de fato um novo arquivo foi carregado.
                     previous_sig = st.session_state.get(f"upload_html_applied_sig_{selected_key}")
                     if previous_sig != upload_sig:
+                        subject_from_meta = extract_subject_meta_content(html_loaded)
                         html_payload["html"] = html_loaded
-                        html_payload["subject"] = "Assunto não disponível para HTML carregado"
+                        html_payload["subject"] = subject_from_meta or "Assunto não disponível para HTML carregado"
                         html_payload["uploaded_html_filename"] = normalize_uploaded_html_filename(uploaded_html.name)
                         html_payload["template_score"] = empty_template_score(status="not_generated")
                         payloads[selected_key] = html_payload
                         st.session_state["generated_html_payloads"] = payloads
                         st.session_state[f"upload_html_applied_sig_{selected_key}"] = upload_sig
                         st.success("Template HTML carregado com sucesso.")
+                        st.caption(f"{html_payload['uploaded_html_filename']}: {html_payload['subject']}")
             except Exception as exc:
                 st.error(f"Erro ao carregar HTML: {exc}")
 
