@@ -1,0 +1,474 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Agente Altera HTML - Processador de HTMLs de Inscrição
+========================================================
+Autor: Agente de Processamento HTML
+Data: 2025
+"""
+
+import os
+import re
+import unicodedata
+from datetime import datetime
+from docx import Document
+from typing import Dict, List, Optional
+import openai
+import pandas as pd
+
+from io import BytesIO
+
+
+# Pasta de saída
+PASTA_SAIDA = "HTML_INSCRICAO"
+
+# Nova URL da imagem header
+NOVA_URL_HEADER = "https://www18.fgv.br/mailing/_EXT/2026/Header/institucional.png"
+
+# Substituição de email
+EMAIL_ANTIGO = "processoseletivo@fgv.br"
+EMAIL_NOVO = "faleconosco@fgv.br"
+
+# URL do Excel do SharePoint com base de URLs
+URL_SHAREPOINT_EXCEL = "https://fgvbr-my.sharepoint.com/:x:/g/personal/tercia_sa_fgv_br/IQBD5fu2doZCS5EPyuElYAk1AVWLxB3z1atH-5CEUPlZRGY?email=felippe.oliveira%40fgv.br&e=u0wHOs"
+
+# Caminho do arquivo de chave OpenAI
+CAMINHO_CHAVE_OPENAI = "Chave_openAI.txt"
+
+# HTML template completo (fornecido pelo usuário)
+HTML_TEMPLATE = f"""<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>FGV EESP</title>
+</head>
+<body bgcolor="#FFFFFF" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<table width="600" height="auto" border="0" cellpadding="0" cellspacing="0" align="center">
+  <tr>
+    <td><img src="{NOVA_URL_HEADER}" width="600" height="auto" alt="header" style="display: block; border: 0;"></td>
+  </tr>
+</table>
+<table width="600" height="auto" border="0" cellpadding="0" cellspacing="0" align="center">
+  <tr>
+    <td width="50" height="40"></td>
+    <td width="500" height="auto"></td>
+    <td width="50" height="auto"></td>
+  </tr>
+  <tr>
+    <td width="50" height="auto"></td>
+    <td width="500" height="auto"><p style="font-family: Arial, verdana, sans-serif; color: #5b5b5f; font-size: 14px; margin: 0; line-height: 21px;"><strong style="color: #002D4B; font-size: 18px;">Inscrições abertas para o Doutorado Profissional em Finanças e Economia da FGV EESP</strong><br><br>
+		Olá, #NOME,
+    <br><br>
+    O <font style="color:#002D4B;"><strong>Doutorado Profissional em Economia</strong></font> destina-se a um público que já cursou mestrado (profissional ou acadêmico) e planeja seguir seus estudos para aprofundar suas habilidades de pesquisa e docência sem abrir mão da carreira profissional.</p></td>
+    <td width="50" height="auto"></td>
+  </tr>
+  <tr>
+    <td width="50" height="30"></td>
+    <td width="500" height="auto"></td>
+    <td width="50" height="auto"></td>
+  </tr>
+</table>
+<!-- CONTEUDO_INSCRICAO_AQUI -->
+<!-- INSERIR_BOTAO_AQUI -->
+<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#dbe1e4">
+<tr>
+  <td width="50" height="auto"></td>
+  <td width="320" height="20"></td>
+	<td width="30" height="20"></td>
+	<td width="150" height="20"></td>
+	<td width="50" height="auto"></td>
+	</tr>
+<tr>
+  <td width="50"></td>
+  <td width="300" align="left">
+  <p style="font-family: Arial, verdana, sans-serif; color: #003a78; font-size: 16px; line-height: 23px; margin: 0px; letter-spacing: 0.3px">Caso haja dúvidas, você poderá entrar em contato com a FGV pelo e-mail <a href="mailto:{EMAIL_NOVO}" target="_blank" style="color: #002d4b; text-decoration: none;"><strong>{EMAIL_NOVO}</strong></a> ou pelo telefone <strong style="color: #002d4b;">0800-334-4444</strong></p>
+</td>
+<td width="50"></td>
+<td width="150">
+<a href="https://go.fgv.br/TRC0SALrme3" target="_blank" style="border: 0;"><img src="https://www18.fgv.br/mailing/_EXT/2025/RJ/PRESIDENCIA/10268_mestrado/DPE/inscricao/images/tulio.png" style="display: block; border: 0;" alt="Graduação FGV" width="150" height="auto"/></a>
+</td>
+<td width="50"></td>
+</tr>
+<tr>
+  <td width="50" height="auto"></td>
+  <td width="320" height="20"></td>
+	<td width="30" height="20"></td>
+	<td width="150" height="20"></td>
+	<td width="50" height="auto"></td>
+	</tr>
+</table>
+<table width="600" height="auto" border="0" cellpadding="0" cellspacing="0" align="center">
+  <tr>
+<td width="600" height="30">
+</td>
+</tr>
+	<tr>
+<td width="600" height="auto">
+<img src="https://www18.fgv.br/mailing/_EXT/2025/RJ/PRESIDENCIA/10268_mestrado/DPE/inscricao/images/footer.png" width="600" height="auto" alt="Além de tudo, FGV" style="display: block; border: 0;"/>
+</td>
+</tr>
+</table>
+<!--Barra DICOM 2024 Portugues-->
+     <table width="600" height="53" border="0" cellpadding="0" cellspacing="0" align="center" bgcolor="#ffffff">
+            <tr>
+              <td width="auto" height="auto" bgcolor="#ffffff"><a href="https://portal.fgv.br/" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2025/600/pt/imagens/barra_dicom_600px_pt_01.jpg" width="363" height="53" alt="DICOM" style="display:block; border:0px"></a></td>
+				<td bgcolor="#ffffff"><a href="https://www.linkedin.com/company/fgv" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2025/600/pt/imagens/barra_dicom_600px_pt_02.jpg" width="42" height="53" alt="LinkedIn" style="display:block; border:0px"></a></td>
+			  <td bgcolor="#ffffff"><a href="https://www.facebook.com/FGV/" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2025/600/pt/imagens/barra_dicom_600px_pt_03.jpg" width="26" height="53" alt="Facebook" style="display:block; border:0px"></a></td>
+              <td width="auto" height="auto" bgcolor="#ffffff"><a href="https://www.instagram.com/FGV.OFICIAL/" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2025/600/pt/imagens/barra_dicom_600px_pt_04.jpg" width="27" height="53" alt="Instagram" style="display:block; border:0px"></a></td>
+              <td width="auto" height="auto" bgcolor="#ffffff"><a href="https://twitter.com/fgv" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2025/600/pt/imagens/barra_dicom_600px_pt_05.jpg" width="26" height="53" alt="Twitter" style="display:block; border:0px"></a></td>
+              <td bgcolor="#ffffff"><a href="https://www.tiktok.com/@fgv.oficial" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2025/600/pt/imagens/barra_dicom_600px_pt_06.jpg" width="26" height="53" alt="TikTok" style="display:block; border:0px"></a></td>
+              <td bgcolor="#ffffff"><a href="https://www.youtube.com/fgv" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2025/600/pt/imagens/barra_dicom_600px_pt_07.jpg" width="27" height="53" alt="YouTube" style="display:block; border:0px"></a></td>
+              <td width="30"></td>
+            </tr>
+          </table>
+<!--Barra DICOM 2024 Portugues-->
+</body>
+</html>"""
+
+
+def gerar_secao_botoes(urls_curso: Dict[str, Optional[str]], nome_curso: str) -> str:
+    """Gera a seção de botões com apenas o botão INSCREVA-SE centralizado."""
+    # Converter nome_curso para string de forma segura (evita erro com NaN/float)
+    nome_curso_str = str(nome_curso) if pd.notna(nome_curso) else ""
+    nome_normalizado = unicodedata.normalize('NFKD', nome_curso_str.lower()).encode('ASCII', 'ignore').decode('ASCII')
+    
+    tem_mestrado_nome = ('mestrado' in nome_normalizado or 'master' in nome_normalizado)
+    tem_doutorado_nome = ('doutorado' in nome_normalizado)
+    
+    tem_url_mestrado = urls_curso.get('url_mestrado') is not None
+    tem_url_doutorado = urls_curso.get('url_doutorado') is not None
+    
+    print(f"[DEBUG BOTÕES] Nome: {nome_curso}")
+    print(f"[DEBUG BOTÕES] Mestrado no nome: {tem_mestrado_nome}, Doutorado no nome: {tem_doutorado_nome}")
+    print(f"[DEBUG BOTÕES] URL Mestrado: {tem_url_mestrado}, URL Doutorado: {tem_url_doutorado}")
+    
+    # Determinar a URL do curso para o botão INSCREVA-SE
+    if tem_doutorado_nome or tem_url_doutorado:
+        url_inscricao = urls_curso.get('url_doutorado') or "https://mestrado-doutorado.fgv.br/"
+    elif tem_mestrado_nome or tem_url_mestrado:
+        url_inscricao = urls_curso.get('url_mestrado') or "https://mestrado-doutorado.fgv.br/"
+    else:
+        url_inscricao = urls_curso.get('url_mestrado') or urls_curso.get('url_doutorado') or "https://mestrado-doutorado.fgv.br/"
+    
+    print(f"[DEBUG BOTÕES] URL de inscrição: {url_inscricao}")
+    
+    # Retornar botão INSCREVA-SE centralizado (largura fixa 200px)
+    return f"""<table width="600" height="auto" border="0" cellpadding="0" cellspacing="0" align="center">
+  <tr>
+    <td width="50" height="auto"></td>
+    <td width="500" height="40"></td>
+    <td width="50" height="auto"></td>
+  </tr>
+  <tr>
+    <td width="200" height="auto"></td>
+    <td width="200" height="45" bgcolor="#002D4D"><p style="font-family: Arial, Verdana, sans-serif; font-size: 18px; line-height: 21px; margin: 0px; text-align: center; color: #FFFFFF;"><strong><a href="{url_inscricao}" target="_blank" style="text-decoration: none; color: #FFFFFF;">INSCREVA-SE</a></strong></p></td>
+    <td width="200" height="auto"></td>
+  </tr>
+  <tr>
+    <td width="50" height="auto"></td>
+    <td width="500" height="30"></td>
+    <td width="50" height="auto"></td>
+  </tr>
+</table>"""
+
+# ============================================================================
+# CONFIGURAÇÃO DO LLM
+# ============================================================================
+
+def configurar_cliente_openai() -> Optional[openai.OpenAI]:
+    """
+    Configura o cliente OpenAI.
+    
+    Returns:
+        Cliente OpenAI ou None se houver erro
+    """
+    try:
+        if not os.path.exists(CAMINHO_CHAVE_OPENAI):
+            print(f"[AVISO] Arquivo de chave OpenAI não encontrado: {CAMINHO_CHAVE_OPENAI}")
+            print("[INFO] O script continuará sem LLM. Funcionalidades avançadas estarão desabilitadas.")
+            return None
+        
+        with open(CAMINHO_CHAVE_OPENAI, 'r') as f:
+            api_key = f.read().strip()
+        
+        client = openai.OpenAI(api_key=api_key)
+        
+        # Teste de conexão
+        test_resp = client.chat.completions.create(
+            model="gpt-4o",
+            messages=[{"role": "user", "content": "Teste"}],
+            max_tokens=10
+        )
+        print("[OK] Cliente OpenAI configurado com sucesso!")
+        return client
+    except Exception as e:
+        print(f"[AVISO] Erro ao configurar OpenAI: {e}")
+        print("[INFO] O script continuará sem LLM.")
+        return None
+
+def ler_excel_cursos():
+    """
+    Lê o arquivo Excel com informações dos cursos.
+    Usa a planilha Banco_de_videos_e_thumbs_Mestradao.xlsx que contém:
+    - Programa (nome do curso)
+    - PRAÇA (localização)
+    - Escola (instituição)
+    - URL CURSO MESTRADO (site do curso)
+    """
+    df_cursos = pd.read_excel('Banco_de_videos_e_thumbs_Mestradao.xlsx', engine='openpyxl')
+
+    # Criar chave composta (nome do curso + praça) como guardrail
+    df_cursos['chave_composta'] = df_cursos['Programa'].astype(str) + ' - ' + df_cursos['PRAÇA'].astype(str)
+
+    print(f"[INFO] {len(df_cursos)} cursos carregados")
+    print("\n[DEBUG] Cursos carregados:")
+    print(df_cursos[['chave_composta', 'Escola']].to_string())
+
+    return df_cursos
+
+def criar_prompt_gpt(client, txt_curso):
+
+    SYSTEM_PROMPT = """
+Você é um especialista em gerar HTMLs de inscrição para cursos stricto sensu da FGV.
+
+TAREFA: Gerar um HTML completo e bem formatado baseado no template fornecido e nas informações do curso.
+
+INSTRUÇÕES CRÍTICAS:
+1. Retorne APENAS o código HTML completo, sem explicações, sem markdown, sem ```html
+2. O HTML deve estar PERFEITAMENTE formatado e identado
+3. Mantenha TODOS os estilos inline (font-family, color, font-size, etc.)
+4. NÃO remova nenhuma tag de formatação (<strong>, <font>, <br>, etc.)
+5. Use a ESCOLA exata fornecida (ex: FGV EPPG para Brasília, FGV EAESP para São Paulo)
+6. O botão será gerado automaticamente pela função gerar_secao_botoes
+
+ESTRUTURA DO CONTEÚDO A SER GERADO:
+- Título: "Inscrições abertas para o [NOME DO CURSO] da [ESCOLA]"
+- Saudação: "Olá, #NOME,"
+- Parágrafo introdutório com os objetivos do curso (mínimo 2-3 linhas)
+- Informações formatadas:
+  * 📌 Local: [PRAÇA]
+  * 🎓 Titulação: [Mestre/Doutor em...]
+  * ⏳ Duração: [X meses/anos]
+
+TEMPLATE BASE:
+"""
+
+    USER_PROMPT = f"""
+INFORMAÇÕES DO CURSO:
+{txt_curso}
+
+TEMPLATE HTML PARA MODIFICAR:
+{HTML_TEMPLATE}
+
+INSTRUÇÕES DE MODIFICAÇÃO:
+1. Substitua o título no <title> pela ESCOLA correta
+2. Substitua o título principal (<strong style="color: #002D4B; font-size: 18px;">) pelo nome completo do curso e escola
+3. Substitua o parágrafo de conteúdo mantendo a formatação HTML exata (tags <p>, <strong>, <font>, <br>)
+4. REMOVA completamente as seções:
+   - "ENCONTROS COM A COORDENAÇÃO" (tabela inteira)
+   - "Em caso de dúvidas, entre em contato com a coordenação" (parágrafo com telefones)
+5. Mantenha TODO o resto do HTML intacto (header, footer, estrutura de tabelas, espaçamentos)
+
+EXEMPLO DE CONTEÚDO ESPERADO (mantenha a formatação HTML):
+<p style="font-family: Arial, verdana, sans-serif; color: #5b5b5f; font-size: 14px; margin: 0; line-height: 21px;">
+<strong style="color: #002D4B; font-size: 18px;">Inscrições abertas para o [NOME COMPLETO DO CURSO] da [ESCOLA]</strong><br><br>
+Olá, #NOME,
+<br><br>
+O <font style="color:#002D4B;"><strong>[TIPO DE CURSO]</strong></font> [descrição dos objetivos do curso em 2-3 linhas].
+<br><br>
+📌 <strong>Local:</strong> [PRAÇA]<br>
+🎓 <strong>Titulação:</strong> [Mestre/Doutor em...]<br>
+⏳ <strong>Duração:</strong> [X meses/anos]
+</p>
+
+RETORNE APENAS O HTML COMPLETO E BEM FORMATADO.
+"""
+
+    resp = client.chat.completions.create(
+        model="gpt-4o",
+        messages=[
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": USER_PROMPT}
+        ],
+        temperature=0,
+        max_tokens=16000
+    )
+
+    response_text = resp.choices[0].message.content.strip()
+
+    # Limpar markdown se houver
+    if response_text.startswith("```html"):
+        response_text = response_text.replace("```html", "").replace("```", "").strip()
+
+    print(f"[DEBUG] HTML gerado com {len(response_text)} caracteres")
+
+    return response_text
+
+def obter_sigla_escola(praca, escola_planilha):
+    """
+    Mapeia a escola correta usando chave composta (praça + escola da planilha).
+    Corrige o problema de cursos de Brasília que estavam sendo gerados com FGV EESP.
+
+    Args:
+        praca: Praça/localização do curso
+        escola_planilha: Escola que vem da planilha
+
+    Returns:
+        Sigla correta da escola
+    """
+    # Normalizar praça
+    praca_norm = str(praca).strip().upper()
+
+    # Mapeamento baseado em chave composta (praça + escola)
+    # Correção específica para cursos de Brasília com FGV EPPGE
+    if 'BRASÍLIA' in praca_norm or 'BRASILIA' in praca_norm:
+        if 'FGV EPPGE' in str(escola_planilha).upper() or 'EPPGE' in str(escola_planilha).upper():
+            return 'FGV EPPG'
+
+    # Retornar a sigla da planilha para outros casos
+    return escola_planilha
+
+def validar_html_gerado(html_content, nome_curso):
+    """
+    Valida se o HTML gerado tem conteúdo suficiente e estrutura correta.
+
+    Args:
+        html_content: Conteúdo HTML gerado
+        nome_curso: Nome do curso para referência
+
+    Returns:
+        tuple: (is_valid, error_message)
+    """
+    if not html_content or len(html_content) < 500:
+        return False, "HTML muito curto (menos de 500 caracteres)"
+
+    if "<!doctype html>" not in html_content.lower():
+        return False, "Falta declaração DOCTYPE"
+
+    if nome_curso.lower() not in html_content.lower():
+        return False, f"Nome do curso '{nome_curso}' não encontrado no HTML"
+
+    if "Olá" not in html_content and "#NOME" not in html_content:
+        return False, "Falta saudação no HTML"
+
+    if "📌" not in html_content and "Local:" not in html_content:
+        return False, "Falta informações de localização"
+
+    return True, "OK"
+
+def main():
+    client = configurar_cliente_openai()
+    df_cursos = ler_excel_cursos()
+
+    # Criar pasta de saída se não existir
+    os.makedirs(PASTA_SAIDA, exist_ok=True)
+
+    print("\n[INFO] ========================================")
+    print("[INFO] Iniciando processamento individual dos cursos")
+    print("[INFO] ========================================\n")
+
+    cursos_processados = 0
+    cursos_com_erro = 0
+
+    # Processar cada curso INDIVIDUALMENTE
+    for idx, row in df_cursos.iterrows():
+        try:
+            # Extrair informações do curso usando as colunas corretas da planilha
+            codigo = row.get('Código', idx)
+            nome_curso = row.get('Programa', 'Sem nome')
+            praca = row.get('PRAÇA', 'Sem praça')
+            escola_planilha = row.get('Escola', 'FGV')
+            url_curso = row.get('URL CURSO MESTRADO', '')
+
+            # Obter sigla correta da escola usando chave composta
+            escola_correta = obter_sigla_escola(praca, escola_planilha)
+
+            # Determinar tipo de curso e titulação
+            tipo_curso = "Mestrado"
+            titulacao = "Mestre"
+            if "Doutorado" in nome_curso:
+                tipo_curso = "Doutorado"
+                titulacao = "Doutor"
+
+            # Extrair área do curso
+            area = nome_curso.replace("Mestrado Profissional em", "").replace("Mestrado Acadêmico em", "")
+            area = area.replace("Doutorado Profissional em", "").replace("Doutorado Acadêmico em", "").strip()
+
+            # Nome do arquivo de saída usando chave composta para garantir unicidade
+            nome_arquivo_seguro = f"{nome_curso[:50]} - {praca}".replace('/', '_').replace('\\', '_').replace(':', '_')
+            nome_arquivo = f"{PASTA_SAIDA}/{codigo}_{nome_arquivo_seguro}.html"
+
+            print(f"\n[PROCESSANDO] Curso {idx+1}/{len(df_cursos)}")
+            print(f"              Nome: {nome_curso}")
+            print(f"              Praça: {praca}")
+            print(f"              Escola: {escola_correta}")
+            print(f"              Tipo: {tipo_curso}")
+            print(f"              Área: {area}")
+
+            # Preparar texto estruturado com informações do curso
+            texto_curso = f"""
+CURSO: {nome_curso}
+TIPO: {tipo_curso} {'Profissional' if 'Profissional' in nome_curso else 'Acadêmico'}
+ÁREA: {area}
+PRAÇA: {praca}
+ESCOLA: {escola_correta}
+TITULAÇÃO: {titulacao} em {area}
+URL DO CURSO: {url_curso}
+
+DESCRIÇÃO SUGERIDA:
+O {tipo_curso} {'Profissional' if 'Profissional' in nome_curso else 'Acadêmico'} em {area} da {escola_correta} é voltado para profissionais que buscam aprofundar seus conhecimentos e desenvolver competências avançadas na área, contribuindo para a inovação e solução de desafios do mercado.
+
+INFORMAÇÕES ADICIONAIS DA PLANILHA:
+{' | '.join(f'{col}: {row[col]}' for col in df_cursos.columns if pd.notna(row[col]) and col not in ['Código', 'Programa', 'PRAÇA', 'Escola'])}
+"""
+
+            # Gerar HTML usando GPT
+            print("              Status: Gerando HTML com GPT-4o...")
+            html_gerado = criar_prompt_gpt(client, texto_curso)
+            
+            # Pós-processamento: inserir botão INSCREVA-SE no HTML
+            url_mestrado = row.get('URL CURSO MESTRADO', '')
+            url_doutorado = row.get('URL CURSO DOUTORADO', '')
+            urls_curso = {
+                'url_mestrado': url_mestrado if pd.notna(url_mestrado) and url_mestrado else None,
+                'url_doutorado': url_doutorado if pd.notna(url_doutorado) and url_doutorado else None
+            }
+            secao_botoes = gerar_secao_botoes(urls_curso, nome_curso)
+            
+            # Substituir o comentário âncora pelo botão
+            html_gerado = html_gerado.replace('<!-- INSERIR_BOTAO_AQUI -->', secao_botoes)
+            
+            # Limpar possíveis variantes do placeholder que o GPT pode ter gerado
+            html_gerado = re.sub(r'\{\{?SECAO_BOTOES\}?\}?', '', html_gerado)
+            html_gerado = re.sub(r'\{SECAO_BOTOES\}', '', html_gerado)
+
+            # Validar HTML gerado
+            is_valid, error_msg = validar_html_gerado(html_gerado, nome_curso)
+            if not is_valid:
+                print(f"[AVISO] Validação falhou: {error_msg}")
+                print(f"[AVISO] HTML será salvo mesmo assim para revisão manual")
+
+            # Salvar HTML individual do curso
+            with open(nome_arquivo, 'w', encoding='utf-8') as f:
+                f.write(html_gerado)
+
+            cursos_processados += 1
+            print(f"[OK] Curso salvo: {nome_arquivo}")
+            print(f"[OK] Tamanho: {len(html_gerado)} caracteres")
+
+        except Exception as e:
+            cursos_com_erro += 1
+            print(f"[ERRO] Falha ao processar curso {nome_curso}: {e}")
+            import traceback
+            traceback.print_exc()
+            continue
+
+    print("\n[INFO] ========================================")
+    print(f"[INFO] Processamento concluído!")
+    print(f"[INFO] Cursos processados com sucesso: {cursos_processados}")
+    print(f"[INFO] Cursos com erro: {cursos_com_erro}")
+    print(f"[INFO] Arquivos salvos em: {PASTA_SAIDA}/")
+    print("[INFO] ========================================")
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,108 @@
+Régua de Confirmados
+
+Datas sugeridas:
+
+Conteúdo 3 – Lembrete de Prova 20/10 
+Falta 1 semana (1 e 2) - 26/10
+É amanhã (1 e 2) - 01/11
+É hoje - 02/11 e 03/11
+
+
+
+Conteúdo 3 - Lembrete de prova
+
+Html 1 (1 dia de prova): https://www18.fgv.br/mailing/_EXT/2025/RJ/VESTIBULAR/16866_2026-1/lembrete_prova_v1/index.html 
+
+Assunto: Prepare-se para o grande dia: o Vestibular está chegando!
+Variáveis:
+
+%%Nome_Curso%% - todos os cursos, menos Economia-SP, Direito-SP, Dupla Graduação Direito e AE e Dupla Graduação Direito e AP
+%%Nome_Escola%% - por extenso
+%%Dia%% - no dia
+%%URL_email%% (Clique aqui e acompanhe sua inscrição) - Link de acompanhamento do curso
+
+Html 2 (2 dias de prova): https://www18.fgv.br/mailing/_EXT/2025/RJ/VESTIBULAR/16866_2026-1/lembrete_prova_v2/index.html 
+
+Assunto: Prepare-se para o grande dia: o Vestibular está chegando!
+Variáveis:
+
+%%Nome_Curso%% - Economia-SP, Direito-SP, Dupla Graduação Direito e AE e Dupla Graduação Direito e AP
+%%Nome_Escola%% - por extenso
+%%Dia%% - nos dias
+%%URL_email%% (Clique aqui e acompanhe sua inscrição) - Link de acompanhamento do curso
+
+
+Conteúdo 4 - Falta 1 semana
+Html 1 (1 dia de prova): anexo na tarefa
+Assunto: Faltam 7 dias para o Vestibular FGV
+Html 2 (2 dias de prova): anexo na tarefa
+Assunto: Faltam 7 dias para o Vestibular FGV
+WhatsApp - 1 dia de prova
+Olá, {{Nome}}!
+⏳ Faltam 7 dias para o *Vestibular FGV*!
+Você chegou até aqui com dedicação. Agora é hora de revisar com leveza, cuidar de você e confiar no seu preparo.
+📌 Dica: revise o conteúdo, organize seus documentos com antecedência e releia as informações principais referentes ao seu curso no edital.
+💙 É para a vida toda. É FGV.
+
+WhatsApp - 2 dias de prova
+Olá, {{Nome}}!
+⏳ Faltam 7 dias para o *Vestibular FGV*!
+Seu curso tem dois dias de prova, anote aí:
+📅 1ª etapa: 02/11
+📅 2ª etapa: 03/11
+Você chegou até aqui com dedicação. Agora é hora de revisar com leveza, cuidar de você e confiar no seu preparo.
+📌 Dica: revise o conteúdo, organize seus documentos com antecedência e releia as informações principais referentes ao seu curso no edital.
+💙 É para a vida toda. É FGV.
+
+SMS - o mesmo para os dois
+Faltam 7 dias para o Vestibular FGV! Revise o conteúdo com leveza e organize seus documentos para o dia.
+
+Conteúdo 5 - É amanhã
+Html 1 (1 dia de prova): anexo na tarefa
+Assunto: É amanhã o seu Vestibular FGV!
+Html 2 (2 dias de prova): anexo na tarefa
+Assunto: Amanhã começa seu Vestibular FGV!
+WhatsApp - 1 dia de prova
+{{Nome}}, como vai??
+⏳ É amanhã o dia do *Vestibular FGV*!
+✔️ Você se preparou com dedicação. Agora é hora de confiar em tudo o que construiu.
+📌 Dica: releia as instruções da prova, separe seus documentos e descanse bem hoje!
+💙 É para a vida toda. É FGV.
+
+SMS 
+É amanhã! Prepare-se para o Vestibular FGV com tranquilidade. Separe seus documentos e confirme o local do exame.
+
+WhatsApp - 2 dias de prova
+{{Nome}}, como vai??
+ ⏳ É amanhã o dia do *Vestibular FGV*!
+👀 Seu curso tem dois dias de prova, então esteja pronto(a) também para a segunda etapa, no dia 03/11.
+✔️ Você se preparou com dedicação. Agora é hora de confiar em tudo o que construiu.
+📌 Dica: releia as instruções da prova, separe seus documentos e descanse bem hoje! 
+💙 É para a vida toda. É FGV.
+
+SMS - o mesmo para os dois
+Amanhã acontece sua prova do Vestibular FGV! Separe seus documentos e confira novamente como chegar ao local do exame.
+
+Conteúdo 6 - É hoje - Dia 1
+WhatsApp - o mesmo para os dois
+Olá, {{Nome}}!
+⏰ É hoje! Chegou o dia da sua prova do *Vestibular FGV*.
+Não se esqueça de chegar com pelo menos 60 minutos de antecedência e levar documento com foto e cartão de confirmação.
+😎 Confie no seu preparo e bom exame!
+💙 É para a vida toda. É FGV.
+
+SMS - o mesmo para os dois
+É hoje! Boa prova no Vestibular FGV. Não se esqueça do documento com foto e cartão de confirmação.
+
+Conteúdo 6 - É hoje - Dia 2 - Economia-SP, Direito-SP, Dupla Graduação Direito e AE e Dupla Graduação Direito e AP
+
+WhatsApp
+Olá, {{Nome}}!
+⏰ Hoje acontece o *segundo dia* da sua prova do *Vestibular FGV*.
+➡️ Não se esqueça de chegar ao local de prova com antecedência de 60 minutos. 
+Boa sorte!
+💙 É para a vida toda. É FGV.
+
+SMS 
+Hoje acontece o segundo dia de exame do Vestibular FGV. Boa prova!
+

@@ -1,0 +1,2186 @@
+{
+  "data_geracao": "2026-03-30T15:40:17.502599",
+  "nota_minima_aprovacao": 90,
+  "estatisticas": {
+    "total_arquivos": 105,
+    "aprovados": 105,
+    "reprovados": 0,
+    "taxa_aprovacao": "100.0%",
+    "media_notas": 98.3
+  },
+  "resultados": [
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DADR_Flight_26331_corpo-docente_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:19:38.348947",
+      "nota_estrutura": 95,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 90,
+      "nota_final": 96.25,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estrutura",
+          "tipo": "largura_tabela_nao_padrao",
+          "descricao": "Tabela com largura não padrão: 100%px",
+          "sugestao": "Usar larguras padrão: 600px (principal), 500px (conteúdo), 50px (margens)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "variavel_invalida",
+          "descricao": "Variável Salesforce possivelmente inválida: %%Member_Busname%%",
+          "sugestao": "Variáveis válidas: %%Nome%%, %%Primeiro_Nome%%, %%Programa%%, %%Curso%%, %%Escola%%...",
+          "linha": null,
+          "penalidade": 10
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DADR_Flight_26331_diferenciais_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:20:32.434739",
+      "nota_estrutura": 95,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 90,
+      "nota_final": 96.25,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estrutura",
+          "tipo": "largura_tabela_nao_padrao",
+          "descricao": "Tabela com largura não padrão: 100%px",
+          "sugestao": "Usar larguras padrão: 600px (principal), 500px (conteúdo), 50px (margens)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "variavel_invalida",
+          "descricao": "Variável Salesforce possivelmente inválida: %%Member_Busname%%",
+          "sugestao": "Variáveis válidas: %%Nome%%, %%Primeiro_Nome%%, %%Programa%%, %%Curso%%, %%Escola%%...",
+          "linha": null,
+          "penalidade": 10
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DADR_Flight_26331_encantamento_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:20:45.005816",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DADR_Flight_26331_grade-curricular_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:20:56.071583",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DADR_Flight_26331_internacionalizacao_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:21:07.422075",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DADR_Flight_26331_linhas-pesquisa_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:21:18.872734",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DADR_Flight_26331_video_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:21:30.365133",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DARJ_Flight_26331_corpo-docente_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:21:41.573147",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DARJ_Flight_26331_diferenciais_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:21:52.109572",
+      "nota_estrutura": 75,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 90,
+      "nota_final": 91.25,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estrutura",
+          "tipo": "botao_ausente",
+          "descricao": "Botão INSCREVA-SE não encontrado",
+          "sugestao": "Adicionar botão de call-to-action com texto INSCREVA-SE",
+          "linha": null,
+          "penalidade": 20
+        },
+        {
+          "categoria": "estrutura",
+          "tipo": "largura_tabela_nao_padrao",
+          "descricao": "Tabela com largura não padrão: 100%px",
+          "sugestao": "Usar larguras padrão: 600px (principal), 500px (conteúdo), 50px (margens)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "variavel_invalida",
+          "descricao": "Variável Salesforce possivelmente inválida: %%Member_Busname%%",
+          "sugestao": "Variáveis válidas: %%Nome%%, %%Primeiro_Nome%%, %%Programa%%, %%Curso%%, %%Escola%%...",
+          "linha": null,
+          "penalidade": 10
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DARJ_Flight_26331_encantamento_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:22:03.349984",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DARJ_Flight_26331_grade-curricular_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:22:15.053300",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DARJ_Flight_26331_internacionalizacao_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:22:27.154830",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DARJ_Flight_26331_linhas-pesquisa_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:22:38.457420",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DARJ_Flight_26331_video_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:22:49.824074",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DPAP_Flight_26331_corpo-docente_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:23:00.495935",
+      "nota_estrutura": 95,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 90,
+      "nota_final": 96.25,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estrutura",
+          "tipo": "largura_tabela_nao_padrao",
+          "descricao": "Tabela com largura não padrão: 100%px",
+          "sugestao": "Usar larguras padrão: 600px (principal), 500px (conteúdo), 50px (margens)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "variavel_invalida",
+          "descricao": "Variável Salesforce possivelmente inválida: %%Member_Busname%%",
+          "sugestao": "Variáveis válidas: %%Nome%%, %%Primeiro_Nome%%, %%Programa%%, %%Curso%%, %%Escola%%...",
+          "linha": null,
+          "penalidade": 10
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DPAP_Flight_26331_diferenciais_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:23:13.601536",
+      "nota_estrutura": 75,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 90,
+      "nota_final": 91.25,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estrutura",
+          "tipo": "botao_ausente",
+          "descricao": "Botão INSCREVA-SE não encontrado",
+          "sugestao": "Adicionar botão de call-to-action com texto INSCREVA-SE",
+          "linha": null,
+          "penalidade": 20
+        },
+        {
+          "categoria": "estrutura",
+          "tipo": "largura_tabela_nao_padrao",
+          "descricao": "Tabela com largura não padrão: 100%px",
+          "sugestao": "Usar larguras padrão: 600px (principal), 500px (conteúdo), 50px (margens)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "variavel_invalida",
+          "descricao": "Variável Salesforce possivelmente inválida: %%Member_Busname%%",
+          "sugestao": "Variáveis válidas: %%Nome%%, %%Primeiro_Nome%%, %%Programa%%, %%Curso%%, %%Escola%%...",
+          "linha": null,
+          "penalidade": 10
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DPAP_Flight_26331_encantamento_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:23:24.206155",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DPAP_Flight_26331_flexibilidade_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:23:35.347433",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DPAP_Flight_26331_grade-curricular_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:23:45.972901",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DPAP_Flight_26331_internacionalizacao_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:23:58.153282",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DPAP_Flight_26331_video_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:24:09.375676",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DPD_Flight_26331_corpo-docente_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:24:20.399545",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DPD_Flight_26331_diferenciais_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:24:30.834920",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DPD_Flight_26331_encantamento_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:24:41.776682",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DPD_Flight_26331_flexibilidade_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:24:52.849444",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DPD_Flight_26331_grade-curricular_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:25:04.377339",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DPD_Flight_26331_internacionalizacao_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:25:16.054908",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-DPD_Flight_26331_video_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:25:27.387447",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MADR_Flight_26331_corpo-docente_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:25:38.815365",
+      "nota_estrutura": 95,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 90,
+      "nota_final": 96.25,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estrutura",
+          "tipo": "largura_tabela_nao_padrao",
+          "descricao": "Tabela com largura não padrão: 100%px",
+          "sugestao": "Usar larguras padrão: 600px (principal), 500px (conteúdo), 50px (margens)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "variavel_invalida",
+          "descricao": "Variável Salesforce possivelmente inválida: %%Member_Busname%%",
+          "sugestao": "Variáveis válidas: %%Nome%%, %%Primeiro_Nome%%, %%Programa%%, %%Curso%%, %%Escola%%...",
+          "linha": null,
+          "penalidade": 10
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MADR_Flight_26331_diferenciais_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:25:52.235455",
+      "nota_estrutura": 95,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 90,
+      "nota_final": 96.25,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estrutura",
+          "tipo": "largura_tabela_nao_padrao",
+          "descricao": "Tabela com largura não padrão: 100%px",
+          "sugestao": "Usar larguras padrão: 600px (principal), 500px (conteúdo), 50px (margens)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "variavel_invalida",
+          "descricao": "Variável Salesforce possivelmente inválida: %%Member_Busname%%",
+          "sugestao": "Variáveis válidas: %%Nome%%, %%Primeiro_Nome%%, %%Programa%%, %%Curso%%, %%Escola%%...",
+          "linha": null,
+          "penalidade": 10
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MADR_Flight_26331_encantamento_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:26:05.450421",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MADR_Flight_26331_grade-curricular_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:26:16.784798",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MADR_Flight_26331_internacionalizacao_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:26:28.560179",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MADR_Flight_26331_linhas-pesquisa_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:26:39.598565",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MADR_Flight_26331_video_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:26:51.084404",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MARJ_Flight_26331_corpo-docente_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:27:02.070319",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MARJ_Flight_26331_diferenciais_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:27:13.762898",
+      "nota_estrutura": 95,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 90,
+      "nota_final": 96.25,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estrutura",
+          "tipo": "largura_tabela_nao_padrao",
+          "descricao": "Tabela com largura não padrão: 100%px",
+          "sugestao": "Usar larguras padrão: 600px (principal), 500px (conteúdo), 50px (margens)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "variavel_invalida",
+          "descricao": "Variável Salesforce possivelmente inválida: %%Member_Busname%%",
+          "sugestao": "Variáveis válidas: %%Nome%%, %%Primeiro_Nome%%, %%Programa%%, %%Curso%%, %%Escola%%...",
+          "linha": null,
+          "penalidade": 10
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MARJ_Flight_26331_encantamento_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:27:27.127575",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MARJ_Flight_26331_grade-curricular_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:27:38.535578",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MARJ_Flight_26331_internacionalizacao_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:27:50.581564",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MARJ_Flight_26331_linhas-pesquisa_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:28:01.844736",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MARJ_Flight_26331_video_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:28:13.141618",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MGEI_Flight_26331_corpo-docente_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:28:24.365275",
+      "nota_estrutura": 95,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 90,
+      "nota_final": 96.25,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estrutura",
+          "tipo": "largura_tabela_nao_padrao",
+          "descricao": "Tabela com largura não padrão: 100%px",
+          "sugestao": "Usar larguras padrão: 600px (principal), 500px (conteúdo), 50px (margens)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "variavel_invalida",
+          "descricao": "Variável Salesforce possivelmente inválida: %%Member_Busname%%",
+          "sugestao": "Variáveis válidas: %%Nome%%, %%Primeiro_Nome%%, %%Programa%%, %%Curso%%, %%Escola%%...",
+          "linha": null,
+          "penalidade": 10
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MGEI_Flight_26331_diferenciais_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:28:37.656239",
+      "nota_estrutura": 75,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 90,
+      "nota_final": 91.25,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estrutura",
+          "tipo": "botao_ausente",
+          "descricao": "Botão INSCREVA-SE não encontrado",
+          "sugestao": "Adicionar botão de call-to-action com texto INSCREVA-SE",
+          "linha": null,
+          "penalidade": 20
+        },
+        {
+          "categoria": "estrutura",
+          "tipo": "largura_tabela_nao_padrao",
+          "descricao": "Tabela com largura não padrão: 100%px",
+          "sugestao": "Usar larguras padrão: 600px (principal), 500px (conteúdo), 50px (margens)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "variavel_invalida",
+          "descricao": "Variável Salesforce possivelmente inválida: %%Member_Busname%%",
+          "sugestao": "Variáveis válidas: %%Nome%%, %%Primeiro_Nome%%, %%Programa%%, %%Curso%%, %%Escola%%...",
+          "linha": null,
+          "penalidade": 10
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MGEI_Flight_26331_encantamento_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:28:48.967037",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MGEI_Flight_26331_flexibilidade_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:29:00.608588",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MGEI_Flight_26331_grade-curricular_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:29:11.698591",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MGEI_Flight_26331_internacionalizacao_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:29:23.821310",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MGEI_Flight_26331_video_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:29:35.227879",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPAPN_Flight_26331_corpo-docente_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:29:46.417454",
+      "nota_estrutura": 95,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 90,
+      "nota_final": 96.25,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estrutura",
+          "tipo": "largura_tabela_nao_padrao",
+          "descricao": "Tabela com largura não padrão: 100%px",
+          "sugestao": "Usar larguras padrão: 600px (principal), 500px (conteúdo), 50px (margens)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "variavel_invalida",
+          "descricao": "Variável Salesforce possivelmente inválida: %%Member_Busname%%",
+          "sugestao": "Variáveis válidas: %%Nome%%, %%Primeiro_Nome%%, %%Programa%%, %%Curso%%, %%Escola%%...",
+          "linha": null,
+          "penalidade": 10
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPAPN_Flight_26331_diferenciais_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:29:59.229671",
+      "nota_estrutura": 75,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 90,
+      "nota_final": 91.25,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estrutura",
+          "tipo": "botao_ausente",
+          "descricao": "Botão INSCREVA-SE não encontrado",
+          "sugestao": "Adicionar botão de call-to-action com texto INSCREVA-SE",
+          "linha": null,
+          "penalidade": 20
+        },
+        {
+          "categoria": "estrutura",
+          "tipo": "largura_tabela_nao_padrao",
+          "descricao": "Tabela com largura não padrão: 100%px",
+          "sugestao": "Usar larguras padrão: 600px (principal), 500px (conteúdo), 50px (margens)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "variavel_invalida",
+          "descricao": "Variável Salesforce possivelmente inválida: %%Member_Busname%%",
+          "sugestao": "Variáveis válidas: %%Nome%%, %%Primeiro_Nome%%, %%Programa%%, %%Curso%%, %%Escola%%...",
+          "linha": null,
+          "penalidade": 10
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPAPN_Flight_26331_encantamento_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:30:09.587695",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPAPN_Flight_26331_flexibilidade_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:30:21.007951",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPAPN_Flight_26331_grade-curricular_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:30:31.638615",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPAPN_Flight_26331_internacionalizacao_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:30:43.448318",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPAPN_Flight_26331_video_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:30:54.887739",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPA_Flight_26331_corpo-docente_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:31:06.141458",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPA_Flight_26331_diferenciais_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:31:17.397137",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPA_Flight_26331_encantamento_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:31:29.074421",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPA_Flight_26331_flexibilidade_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:31:40.741613",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPA_Flight_26331_grade-curricular_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:31:51.179475",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPA_Flight_26331_internacionalizacao_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:32:02.381283",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPA_Flight_26331_video_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:32:13.479312",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPDNA_Flight_26331_corpo-docente_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:32:24.878237",
+      "nota_estrutura": 95,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 90,
+      "nota_final": 96.25,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estrutura",
+          "tipo": "largura_tabela_nao_padrao",
+          "descricao": "Tabela com largura não padrão: 100%px",
+          "sugestao": "Usar larguras padrão: 600px (principal), 500px (conteúdo), 50px (margens)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "variavel_invalida",
+          "descricao": "Variável Salesforce possivelmente inválida: %%Member_Busname%%",
+          "sugestao": "Variáveis válidas: %%Nome%%, %%Primeiro_Nome%%, %%Programa%%, %%Curso%%, %%Escola%%...",
+          "linha": null,
+          "penalidade": 10
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPDNA_Flight_26331_diferenciais_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:32:37.480771",
+      "nota_estrutura": 95,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 90,
+      "nota_final": 96.25,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estrutura",
+          "tipo": "largura_tabela_nao_padrao",
+          "descricao": "Tabela com largura não padrão: 100%px",
+          "sugestao": "Usar larguras padrão: 600px (principal), 500px (conteúdo), 50px (margens)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "variavel_invalida",
+          "descricao": "Variável Salesforce possivelmente inválida: %%Member_Busname%%",
+          "sugestao": "Variáveis válidas: %%Nome%%, %%Primeiro_Nome%%, %%Programa%%, %%Curso%%, %%Escola%%...",
+          "linha": null,
+          "penalidade": 10
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPDNA_Flight_26331_encantamento_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:32:50.493121",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPDNA_Flight_26331_flexibilidade_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:33:01.919022",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPDNA_Flight_26331_grade-curricular_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:33:13.144361",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPDNA_Flight_26331_internacionalizacao_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:33:25.143391",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPDNA_Flight_26331_video_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:33:36.628181",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPD_Flight_26331_corpo-docente_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:33:47.721166",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPD_Flight_26331_diferenciais_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:33:58.672045",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPD_Flight_26331_encantamento_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:34:10.128242",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPD_Flight_26331_flexibilidade_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:34:21.390017",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPD_Flight_26331_grade-curricular_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:34:32.783251",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPD_Flight_26331_internacionalizacao_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:34:43.916371",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPD_Flight_26331_video_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:34:55.191524",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPE_Flight_26331_corpo-docente_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:35:06.212284",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPE_Flight_26331_diferenciais_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:35:17.536814",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPE_Flight_26331_encantamento_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:35:29.636165",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPE_Flight_26331_flexibilidade_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:35:40.173896",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPE_Flight_26331_grade-curricular_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:35:52.073286",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPE_Flight_26331_internacionalizacao_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:36:03.837943",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPE_Flight_26331_video_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:36:15.018868",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPGC_Flight_26331_corpo-docente_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:36:26.378825",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPGC_Flight_26331_diferenciais_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:36:37.714919",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPGC_Flight_26331_encantamento_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:36:49.088044",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 90,
+      "nota_conteudo": 100,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "cor_nao_padrao",
+          "descricao": "Cor não padrão FGV encontrada: #E0E0E0",
+          "sugestao": "Usar cores padrão: #002d4d, white, #002d4b, #5b5b5f, #FFFFFF...",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "estilos",
+          "tipo": "tamanho_fonte_nao_padrao",
+          "descricao": "Tamanho de fonte não padrão: 13px",
+          "sugestao": "Tamanhos válidos: [12, 14, 16, 18, 21]",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPGC_Flight_26331_flexibilidade_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:37:01.093300",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPGC_Flight_26331_grade-curricular_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:37:12.077514",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 90,
+      "nota_conteudo": 100,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "cor_nao_padrao",
+          "descricao": "Cor não padrão FGV encontrada: #E0E0E0",
+          "sugestao": "Usar cores padrão: #002d4d, white, #002d4b, #5b5b5f, #FFFFFF...",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "estilos",
+          "tipo": "tamanho_fonte_nao_padrao",
+          "descricao": "Tamanho de fonte não padrão: 13px",
+          "sugestao": "Tamanhos válidos: [12, 14, 16, 18, 21]",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPGC_Flight_26331_internacionalizacao_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:37:24.513681",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPGC_Flight_26331_video_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:37:35.679499",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPGI_Flight_26331_corpo-docente_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:37:46.233254",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPGI_Flight_26331_diferenciais_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:37:57.761995",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPGI_Flight_26331_encantamento_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:38:09.045119",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPGI_Flight_26331_flexibilidade_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:38:20.422762",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPGI_Flight_26331_grade-curricular_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:38:31.637632",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPGI_Flight_26331_internacionalizacao_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:38:34.844540",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPGI_Flight_26331_video_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:38:46.023204",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPGPP_Flight_26331_corpo-docente_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:38:57.162122",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPGPP_Flight_26331_diferenciais_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:39:08.277079",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPGPP_Flight_26331_encantamento_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:39:19.615289",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPGPP_Flight_26331_flexibilidade_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:39:30.990390",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPGPP_Flight_26331_grade-curricular_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:39:42.559065",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPGPP_Flight_26331_internacionalizacao_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:39:54.850567",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 95,
+      "nota_conteudo": 95,
+      "nota_final": 97.5,
+      "aprovado": true,
+      "erros": [
+        {
+          "categoria": "estilos",
+          "tipo": "line_height_nao_padrao",
+          "descricao": "Line-height não padrão: 45px",
+          "sugestao": "Usar line-height: 21px (texto) ou 23px (rodapé)",
+          "linha": null,
+          "penalidade": 5
+        },
+        {
+          "categoria": "conteudo",
+          "tipo": "img_sem_alt",
+          "descricao": "Imagem sem atributo alt",
+          "sugestao": "Adicionar alt descritivo para acessibilidade",
+          "linha": null,
+          "penalidade": 5
+        }
+      ]
+    },
+    {
+      "arquivo": "C:\\Users\\PTK\\Documents\\FGV\\PROJETOS\\HTML\\N2_MOMENTO2\\EMAIL\\MU_M2-MPGPP_Flight_26331_video_Engajados_V0_Regular.html",
+      "data_revisao": "2026-03-30T15:40:06.431916",
+      "nota_estrutura": 100,
+      "nota_ortografia": 100,
+      "nota_estilos": 100,
+      "nota_conteudo": 100,
+      "nota_final": 100.0,
+      "aprovado": true,
+      "erros": []
+    }
+  ]
+}

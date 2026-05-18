@@ -1,0 +1,1 @@
+FGV: %%Nome%%, participe do processo seletivo FGV. Inscreva-se ate 30/04. %%LinkSMS%% (p/ sair digite ENCERRAR)

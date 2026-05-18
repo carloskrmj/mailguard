@@ -1,0 +1,13 @@
+openai
+pandas
+requests
+pypdf
+tqdm
+python-docx
+openpyxl
+python-dotenv
+beautifulsoup4
+Pillow
+paramiko
+language-tool-python
+colorama

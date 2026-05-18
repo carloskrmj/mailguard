@@ -1,0 +1,53 @@
+MPEB|Mestrado Profissional em Economia e Finanças|FGV EPPGE|https://mestrado-doutorado.fgv.br/curso/mestrado-profissional/brasilia/economia-e-financas|www.processoseletivo.fgv.br/MPEB/inscricao
+MPPG|Mestrado Acadêmico em Políticas Públicas e Governo|FGV EPPGE|https://mestrado-doutorado.fgv.br/curso/mestrado-academico/brasilia/politicas-publica-e-governo|www.processoseletivo.fgv.br/MPPG/inscricao
+CDEB|Doutorado Profissional em Economia e Finanças|FGV EPPGE|https://mestrado-doutorado.fgv.br/curso/doutorado-profissional/brasilia/economia|www.processoseletivo.fgv.br/CDEB/inscricao
+MPDNA|Mestrado Profissional em Direito dos Negócios e Arbitragem|FGV DIREITO RIO|https://mestrado-doutorado.fgv.br/curso/mestrado-profissional/rio-de-janeiro/direito-dos-negocios-e-arbitragem|www.processoseletivo.fgv.br/MPDNA/inscricao
+MIM|Master in Management|FGV EBAPE|https://mestrado-doutorado.fgv.br/curso/mestrado-profissional/rio-de-janeiro/master-management|www.processoseletivo.fgv.br/MIM/inscricao
+MIM|Master in Management |FGV EBAPE|https://mestrado-doutorado.fgv.br/curso/mestrado-profissional/rio-de-janeiro/master-management|www.processoseletivo.fgv.br/MIM/inscricao
+MGE|Mestrado Profissional em Gestão Empresarial|FGV EBAPE|https://mestrado-doutorado.fgv.br/curso/mestrado-profissional/rio-de-janeiro/gestao-empresarial|www.processoseletivo.fgv.br/MGE/inscricao
+MGEI|Mestrado Profissional em Gestão Empresarial - Intensivo|FGV EBAPE|https://mestrado-doutorado.fgv.br/curso/mestrado-profissional/rio-de-janeiro/gestao-empresarial-intensiva|https://www.processoseletivo.fgv.br/MPGC/inscricao
+DPAP|Doutorado Profissional em Administração Pública|FGV EBAPE|https://mestrado-doutorado.fgv.br/curso/doutorado-profissional/rio-de-janeiro/administracao-publica|www.processoseletivo.fgv.br/DPAP/inscricao
+MPAP|Mestrado Profissional em Administração Pública|FGV EBAPE|https://mestrado-doutorado.fgv.br/curso/mestrado-profissional/rio-de-janeiro/administracao-publica-turma-regular|www.processoseletivo.fgv.br/MPAP/inscricao
+|Mestrado Profissional em Administração Pública - Intensivo|FGV EBAPE|https://mestrado-doutorado.fgv.br/curso/mestrado-profissional/rio-de-janeiro/administracao-publica-intensiva|
+MFEEM|Mestrado Profissional em Economia e Finanças |FGV EPGE|https://mestrado-doutorado.fgv.br/curso/mestrado-profissional/rio-de-janeiro/economia-e-financas|www.processoseletivo.fgv.br/MFEEM/inscricao
+DPEF|Doutorado Profissional em Economia e Finanças|FGV EPGE|https://mestrado-doutorado.fgv.br/curso/doutorado-profissional/rio-de-janeiro/economia-e-financas|www.processoseletivo.fgv.br/DPEF/inscricao
+CMEAN|Mestrado Acadêmico em Economia |FGV EPGE|https://mestrado-doutorado.fgv.br/curso/mestrado-academico/rio-de-janeiro/economia|www.processoseletivo.fgv.br/CMEAN/inscricao
+CDE|Doutorado Acadêmico em Economia |FGV EPGE|https://mestrado-doutorado.fgv.br/curso/doutorado-academico/rio-de-janeiro/economia|www.processoseletivo.fgv.br/CDE/inscricao
+MADR|Mestrado Acadêmico em Direito da Regulação|FGV DIREITO RIO|https://mestrado-doutorado.fgv.br/curso/mestrado-academico/rio-de-janeiro/direito-da-regulacao|www.processoseletivo.fgv.br/MADR/inscricao
+DADR|Doutorado Acadêmico em Direito da Regulação|FGV DIREITO RIO|https://mestrado-doutorado.fgv.br/curso/doutorado-academico/rio-de-janeiro/direito-da-regulacao|www.processoseletivo.fgv.br/DADR/inscricao
+CMMMI|Mestrado Acadêmico em Matemática Aplicada e Ciência de Dados|FGV EMAP|https://mestrado-doutorado.fgv.br/curso/mestrado-academico/rio-de-janeiro/matematica-aplicada-e-ciencia-de-dados|www.processoseletivo.fgv.br/CMMMI/inscricao
+DMM|Doutorado Acadêmico em Matemática Aplicada e Ciência de Dados|FGV EMAP|https://mestrado-doutorado.fgv.br/curso/doutorado-academico/rio-de-janeiro/matematica-aplicada-e-ciencia-de-dados|www.processoseletivo.fgv.br/DMM/inscricao
+MARJ|Mestrado Acadêmico em Administração|FGV EBAPE|https://mestrado-doutorado.fgv.br/curso/mestrado-academico/rio-de-janeiro/administracao|www.processoseletivo.fgv.br/MARJ/inscricao
+DARJ|Doutorado Acadêmico em Administração|FGV EBAPE|https://mestrado-doutorado.fgv.br/curso/doutorado-academico/rio-de-janeiro/administracao|www.processoseletivo.fgv.br/DARJ/inscricao
+CMH|Mestrado Acadêmico em História, Política e Bens Culturais|FGV CPDOC|https://mestrado-doutorado.fgv.br/curso/mestrado-academico/rio-de-janeiro/historia-politica-e-bens-culturais|www.processoseletivo.fgv.br/CMH/inscricao
+CDH|Doutorado Acadêmico em História, Política e Bens Culturais|FGV CPDOC|https://mestrado-doutorado.fgv.br/curso/doutorado-academico/rio-de-janeiro/historia-politica-e-bens-culturais|www.processoseletivo.fgv.br/CDH/inscricao
+MPB|Mestrado Profissional em Bens Culturais e Projetos Sociais|FGV CPDOC|https://mestrado-doutorado.fgv.br/curso/mestrado-profissional/rio-de-janeiro/bens-culturais-e-projetos-sociais|www.processoseletivo.fgv.br/MPB/inscricao
+DPBCP|Doutorado Profissional em Bens Culturais e Projetos Sociais|FGV CPDOC|https://mestrado-doutorado.fgv.br/curso/doutorado-profissional/rio-de-janeiro/bens-culturais-e-projetos-sociais|www.processoseletivo.fgv.br/DPBCP/inscricao
+MPCDC|Mestrado Profissional em Comunicação Digital e Cultura de Dados|FGV Comunicação Rio|https://mestrado-doutorado.fgv.br/curso/mestrado-profissional/rio-de-janeiro/comunicacao-digital-e-cultura-de-dados|www.processoseletivo.fgv.br/MPCDC/inscricao
+MPGC|Mestrado Profissional em Gestão para a Competitividade|FGV EAESP|https://mestrado-doutorado.fgv.br/curso/mestrado-profissional/sao-paulo/gestao-para-competitividade|www.processoseletivo.fgv.br/MPGC/inscricao
+MPGPE|Mestrado Profissional em Gestão para a Competitividade - Gestão de Pessoas|FGV EAESP|https://mestrado-doutorado.fgv.br/gestao-de-pessoas|www.processoseletivo.fgv.br/MPGPE/inscricao
+MPGMK|Mestrado Profissional em Gestão para a Competitividade - Gestão de Marketing|FGV EAESP|https://mestrado-doutorado.fgv.br/gestao-de-marketing|www.processoseletivo.fgv.br/MPGMK/inscricao
+MPSC|Mestrado Profissional em Gestão para a Competitividade - Gestão de Supply Chain|FGV EAESP|https://mestrado-doutorado.fgv.br/gestao-de-supply-chain|www.processoseletivo.fgv.br/MPSC/inscricao
+MPTI|Mestrado Profissional em Gestão para a Competitividade - Tecnologia da Informação|FGV EAESP|https://mestrado-doutorado.fgv.br/tecnologia-da-informacao|www.processoseletivo.fgv.br/MPTI/inscricao
+MPS|Mestrado Profissional em Gestão para a Competitividade - Sustentabilidade|FGV EAESP|https://mestrado-doutorado.fgv.br/sustentabilidade|www.processoseletivo.fgv.br/MPS/inscricao
+MPGES|Mestrado Profissional em Gestão para a Competitividade - Gestão da Saúde|FGV EAESP|https://mestrado-doutorado.fgv.br/gestao-de-saude|www.processoseletivo.fgv.br/MPGES/inscricao
+MPGIC|Mestrado Profissional em Gestão para a Competitividade - Inovação Corporativa|FGV EAESP|https://mestrado-doutorado.fgv.br/inovacao-corporativa|www.processoseletivo.fgv.br/MPGC/inscricao
+MPFC|Mestrado Profissional em Gestão para a Competitividade - Finanças e Controladoria|FGV EAESP|https://mestrado-doutorado.fgv.br/financas-e-controladoria|www.processoseletivo.fgv.br/MPFC/inscricao
+MPRI|Mestrado Profissional em Relações Internacionais|FGV RI|https://mestrado-doutorado.fgv.br/curso/mestrado-profissional/sao-paulo/relacoes-internacionais|www.processoseletivo.fgv.br/MPRI/inscricao
+MPGPP|Mestrado Profissional em Gestão e Políticas Públicas|FGV EAESP|https://mestrado-doutorado.fgv.br/curso/mestrado-profissional/sao-paulo/gestao-e-politicas-publicas|www.processoseletivo.fgv.br/MPGPP/inscricao
+DPA|Doutorado Profissional em Administração|FGV EAESP|https://mestrado-doutorado.fgv.br/curso/doutorado-profissional/sao-paulo/administracao|www.processoseletivo.fgv.br/DPA/inscricao
+MPGI|Mestrado Profissional em Gestão Internacional|FGV EAESP|https://mestrado-doutorado.fgv.br/curso/mestrado-profissional/sao-paulo/gestao-internacional|www.processoseletivo.fgv.br/MPGI/inscricao
+DPGPP|Doutorado Profissional em Gestão e Políticas Públicas|FGV EAESP|https://mestrado-doutorado.fgv.br/curso/doutorado-profissional/sao-paulo/gestao-e-politicas-publicas|www.processoseletivo.fgv.br/DPGPP/inscricao
+MPA|Mestrado Profissional em Administração|FGV EAESP|https://mestrado-doutorado.fgv.br/curso/mestrado-profissional/sao-paulo/administracao|www.processoseletivo.fgv.br/MPA/inscricao
+CMAE|Mestrado Acadêmico em Administração de Empresas|FGV EAESP|https://mestrado-doutorado.fgv.br/curso/mestrado-academico/sao-paulo/administracao-de-empresas|www.processoseletivo.fgv.br/CMAE/inscricao
+CDAE|Doutorado Acadêmico em Administração de Empresas|FGV EAESP|https://mestrado-doutorado.fgv.br/curso/doutorado-academico/sao-paulo/administracao-de-empresas|www.processoseletivo.fgv.br/CDAE/inscricao
+CMAPG|Mestrado Acadêmico em Administração Pública e Governo|FGV EAESP|https://mestrado-doutorado.fgv.br/curso/mestrado-academico/sao-paulo/administracao-publica-e-governo|www.processoseletivo.fgv.br/CMAPG/inscricao
+CDAPG|Doutorado Acadêmico em Administração Pública e Governo|FGV EAESP|https://mestrado-doutorado.fgv.br/curso/doutorado-academico/sao-paulo/administracao-publica-e-governo|www.processoseletivo.fgv.br/CDAPG/inscricao
+MPE|Mestrado Profissional em Finanças e Economia|FGV EESP|https://mestrado-doutorado.fgv.br/curso/mestrado-profissional/sao-paulo/financas-e-economia|www.processoseletivo.fgv.br/MPE/inscricao
+DPE|Doutorado Profissional em Economia|FGV EESP|https://mestrado-doutorado.fgv.br/curso/doutorado-profissional/sao-paulo/economia|www.processoseletivo.fgv.br/DPE/inscricao
+MPD|Mestrado Profissional em Direito e Empreendimento|FGV DIREITO SP|https://mestrado-doutorado.fgv.br/curso/mestrado-profissional/sao-paulo/direito-e-empreendimento-0|www.processoseletivo.fgv.br/MPD/inscricao
+DPD|Doutorado Profissional em Direito e Empreendimento|FGV DIREITO SP|https://mestrado-doutorado.fgv.br/curso/doutorado-profissional/sao-paulo/direito-e-empreendimento|www.processoseletivo.fgv.br/DPD/inscricao
+MD|Mestrado Acadêmico em Direito e Desenvolvimento|FGV DIREITO SP|https://mestrado-doutorado.fgv.br/curso/mestrado-academico/sao-paulo/direito-e-desenvolvimento|www.processoseletivo.fgv.br/MD/inscricao
+DAD|Doutorado Acadêmico em Direito e Desenvolvimento|FGV DIREITO SP|https://mestrado-doutorado.fgv.br/curso/doutorado-academico/sao-paulo/direito-e-desenvolvimento|www.processoseletivo.fgv.br/DAD/inscricao
+CMEE|Mestrado Acadêmico em Economia|FGV EESP|https://mestrado-doutorado.fgv.br/curso/mestrado-academico/sao-paulo/economia|www.processoseletivo.fgv.br/CMEE/inscricao
+CDEE|Doutorado Acadêmico em Economia|FGV EESP|https://mestrado-doutorado.fgv.br/curso/doutorado-academico/sao-paulo/economia|www.processoseletivo.fgv.br/CDEE/inscricao

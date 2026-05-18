@@ -1,0 +1,348 @@
+Received: from SCZP152MB5615.LAMP152.PROD.OUTLOOK.COM (2603:10d6:300:2b::6) by
+ RO2P152MB4461.LAMP152.PROD.OUTLOOK.COM with HTTPS; Fri, 16 Jan 2026 12:20:40
+ +0000
+Received: from BL0PR02CA0090.namprd02.prod.outlook.com (2603:10b6:208:51::31)
+ by SCZP152MB5615.LAMP152.PROD.OUTLOOK.COM (2603:10d6:300:2b::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.9520.6; Fri, 16 Jan
+ 2026 12:20:35 +0000
+Received: from BL6PEPF0001AB57.namprd02.prod.outlook.com
+ (2603:10b6:208:51:cafe::25) by BL0PR02CA0090.outlook.office365.com
+ (2603:10b6:208:51::31) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.9520.8 via Frontend Transport; Fri,
+ 16 Jan 2026 12:20:36 +0000
+Authentication-Results: spf=pass (sender IP is 13.111.75.180)
+ smtp.mailfrom=bounce.e.fgv.br; dkim=pass (signature was verified)
+ header.d=e.fgv.br;dkim=pass (signature was verified)
+ header.d=s11.y.mc.salesforce.com;dmarc=pass action=none
+ header.from=e.fgv.br;compauth=pass reason=100
+Received-SPF: Pass (protection.outlook.com: domain of bounce.e.fgv.br
+ designates 13.111.75.180 as permitted sender)
+ receiver=protection.outlook.com; client-ip=13.111.75.180; helo=mta.e.fgv.br;
+ pr=C
+Received: from mta.e.fgv.br (13.111.75.180) by
+ BL6PEPF0001AB57.mail.protection.outlook.com (10.167.241.9) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.9542.4 via Frontend Transport; Fri, 16 Jan 2026 12:20:34 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=11dkim1; d=e.fgv.br;
+ h=From:To:Subject:Date:List-Unsubscribe:List-Unsubscribe-Post:MIME-Version:
+ Reply-To:Message-ID:Content-Type; i=marketing@e.fgv.br;
+ bh=YWFiu1juTiNXhg0fAb0DT179a+idypR7j8mpfctrnZI=;
+ b=c4BZ9P62bHF3u9ezhwFZ1h2T5wpSCY6cVn0Qu5zBpQtDYgCH0U/DtYf9BmZj47vq8LQvDtv8XKC3
+   desscR6PSkFlJ0pBZ5X4pD0EGH9qhsptuxoXAygXsdOc0kKV+QZLqQ5aLgaUajUwIRtJGV/zJfwU
+   v9u4fuuobp/rWO7yAxOr//bs+TL8DhZMfloVL8Hj0hjPcLM2zMIuC0imYNIUZaJpcsX1z+F1QI4/
+   JIPAQGA83KBPFNmnx+D1B6vREuvDTwgkjrdNVG9YCo3Aa9urAFDyJuKY36VeQzosbDkWfnZowwUY
+   etvAztxh7N+09He9omS2lJ0BzGQCkvi4fjrgaQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=fbldkim11; d=s11.y.mc.salesforce.com;
+ h=From:To:Subject:Date:List-Unsubscribe:MIME-Version:Reply-To:Message-ID:
+ Content-Type;
+ bh=YWFiu1juTiNXhg0fAb0DT179a+idypR7j8mpfctrnZI=;
+ b=D/stBi4AHi2lXb3oPUoR1bL7lL0KRx1hrT9+1BRDbZqK38mGZkTL+aRt3dbabc8Db3oVqR1jI7t7
+   Q2bTKblrDcbud9e3QyMq4NGEN34l1q2LKqaFo4+HpdmGoMKpQoapHQ9/mXwzEWmZSsE+MGzOwWv7
+   cUJ3Pn90FY+NofD+g3OVd2KFFuAwDrFVAuHajD2DboLI2xwOtUWROAzkJWKXG2KTt8hemRhuCGrG
+   rVHHIKRzxFTRGlEIRmggail2NoqEh63KAa8JZdVwrGIfjgI7gZtBdO5imi1Z3H3/Km7YEtPl2CEI
+   118rDr1673WSdFuEO+30Wa6MODfvQJgbT+Q+6w==
+Received: by mta.e.fgv.br id hd8mh42fmd45; Fri, 16 Jan 2026 12:20:34 +0000 (envelope-from <bounce-162_HTML-240610902-635693-110004981-1@bounce.e.fgv.br>)
+From: =?UTF-8?Q?Gradua=C3=A7=C3=A3o_FGV?=
+ <marketing@e.fgv.br>
+To: <romulo.medina@fgv.br>
+Subject: =?UTF-8?Q?[Teste]:Falta_pouco_para_finalizar_sua_inscri=C3=A7?=
+ =?UTF-8?Q?=C3=A3o?=
+Date: Fri, 16 Jan 2026 06:20:34 -0600
+List-Unsubscribe: <https://click.e.fgv.br/subscription_center.aspx?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtaWQiOiIxMTAwMDQ5ODEiLCJzIjoiMjQwNjEwOTAyIiwibGlkIjoiMTYyIiwiaiI6IjYzNTY5MyIsImpiIjoiMSIsImQiOiIxMTAwNTEifQ.ksLwDYC_ThlqHsyY190DMJrcVjwlwQeWv7mPdAZ_aIU>, <mailto:leave-fd521576770b5c392848-fe3716747562057d7c1472-febf127370620d7e-fe371571756404797c1c71-ffce15@leave.e.fgv.br>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Reply-To: =?UTF-8?Q?Gradua=C3=A7=C3=A3o_FGV_-_Fale_Conosco?=
+ <reply-febf127370620d7e-162_HTML-240610902-110004981-1@e.fgv.br>
+X-SFMC-Stack: 11
+x-job: 110004981_635693
+Message-ID: <a6a6e90c-603d-4cf3-82fe-308b6c03f147@atl1s11mta73.xt.local>
+Feedback-ID: 110004981:635693:13.111.75.180:sfmktgcld
+Content-Type: multipart/alternative;
+	boundary="uTNssIhDszdU=_?:"
+Return-Path: bounce-162_HTML-240610902-635693-110004981-1@bounce.e.fgv.br
+X-MS-Exchange-Organization-ExpirationStartTime: 16 Jan 2026 12:20:34.9815
+ (UTC)
+X-MS-Exchange-Organization-ExpirationStartTimeReason: OriginalSubmit
+X-MS-Exchange-Organization-ExpirationInterval: 1:00:00:00.0000000
+X-MS-Exchange-Organization-ExpirationIntervalReason: OriginalSubmit
+X-MS-Exchange-Organization-Network-Message-Id: d119ab39-d858-4d9b-5ace-08de54f9a67a
+X-EOPAttributedMessage: 0
+X-EOPTenantAttributedMessage: 79f6b639-ab12-4280-8077-bdbeef869b33:0
+X-MS-Exchange-Organization-MessageDirectionality: Incoming
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL6PEPF0001AB57:EE_|SCZP152MB5615:EE_|RO2P152MB4461:EE_
+X-MS-Exchange-Organization-AuthSource: BL6PEPF0001AB57.namprd02.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Office365-Filtering-Correlation-Id: d119ab39-d858-4d9b-5ace-08de54f9a67a
+X-MS-Exchange-AtpMessageProperties: SA|SL
+X-MS-Exchange-Organization-BypassFocusedInbox: true
+X-MS-Exchange-Organization-SCL: -1
+X-Microsoft-Antispam: BCL:5;ARA:13230040|2092899012|3072899012|4022899009|1032899013|69100299015|12012899012|2066899003|8096899003|13003099007;
+X-Forefront-Antispam-Report: CIP:13.111.75.180;CTRY:US;LANG:pt;SCL:-1;SRV:;IPV:CAL;SFV:SFE;H:mta.e.fgv.br;PTR:mta.e.fgv.br;CAT:NONE;SFS:(13230040)(2092899012)(3072899012)(4022899009)(1032899013)(69100299015)(12012899012)(2066899003)(8096899003)(13003099007);DIR:INB;
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Jan 2026 12:20:34.5107
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: d119ab39-d858-4d9b-5ace-08de54f9a67a
+X-MS-Exchange-CrossTenant-Id: 79f6b639-ab12-4280-8077-bdbeef869b33
+X-MS-Exchange-CrossTenant-AuthSource: BL6PEPF0001AB57.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: Internet
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SCZP152MB5615
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:06.2539157
+X-MS-Exchange-Processed-By-BccFoldering: 15.20.9520.006
+X-Microsoft-Antispam-Mailbox-Delivery:
+	wl:1;pcwl:1;ucf:0;jmr:0;auth:0;dest:I;ENG:(910005)(944490095)(944506478)(944626604)(920097)(811242)(255002)(410001)(930201)(20251009114)(140003)(1420198);
+X-Microsoft-Antispam-Message-Info:
+	=?iso-8859-1?Q?Eiia3i21mYZsIg2lUXYnTgnwfZ6y3fae0ueummDWSgf2U70qFPWKEXGuKF?=
+ =?iso-8859-1?Q?FI6XSBeRjoxXJNVMJ9uqZ3aXHDUIEoi6NXpwnPLUgKn7T6DwnI0Rke6Mhy?=
+ =?iso-8859-1?Q?j+soHwPhQu6BTXjgYRLVPleQuMNEq5//m/yPjEaTXRi19MGiPYQK5bYlgu?=
+ =?iso-8859-1?Q?mDFBL0fs5yG0Wpyi1JQyVR9sYCXHYNPLesj0cE9+zKwhUaKp/KVlqKxZBi?=
+ =?iso-8859-1?Q?fdTssRJY/ruOZY0HhaDWZtntYXyVChJWzirj3OKyE7Z7uBJcKGJCsXrrKO?=
+ =?iso-8859-1?Q?u4twc1+UCis5AQFdXaKi3uCMBSz6oZRyMfKIng9LxQhQIR4vA3yDNwuYUI?=
+ =?iso-8859-1?Q?hbSIytFtNLGZye1XpzxnjYV/cowiXcvAoR+/JM9kGSzyarU9SCPCBSTTMi?=
+ =?iso-8859-1?Q?z9nxQkiWKFjpFzKoZH+C1SauDJ4qmiBOpsHoPDNR6phqUTl4vsgXDs2d3z?=
+ =?iso-8859-1?Q?/RWSnnqJn0mIgrT1qysgqyOBMzhzE03iFTS8qYUG7myGznXId7yysu4Mq8?=
+ =?iso-8859-1?Q?pxvSZlCsTCKJsxaztVhIYBtMiwg//419wDJ1xU1d+A+EgzqCG52wSQ14Ep?=
+ =?iso-8859-1?Q?0UxCbs2m9guwwajUUxOZQ7GOijGY/0vqEgIa59F1HI7ubMIRtge7Y0hB/v?=
+ =?iso-8859-1?Q?V2pAeEffdzboeSaHfVLfDuGSQ2P4jtU5+vqkjCKm8xVe6vxnM2Hs4MOkUK?=
+ =?iso-8859-1?Q?3wJ0miMkLMASlCyqvF2aX+MsHFNjxFFGSlxJZzVJ+THG+Vjkhp6jwiyS7V?=
+ =?iso-8859-1?Q?l7zyWFMGdNsSiLyPvSx1AbiKzwxOOpovfGHnLB7wPIe82Ip1kWMe5QJ0/o?=
+ =?iso-8859-1?Q?UzBFLAbfcvSsTt3jwq5KwdDNhW+3a7886o71OYCIFsz9POyjbq3NAZZ5JB?=
+ =?iso-8859-1?Q?UBWVEhAJwf37p2dPpNeWneTsfnxULsTXpMatLFJdFpKWeeAwpje3XxeYvN?=
+ =?iso-8859-1?Q?eyCbRY0JXkjYPQ56r7VbxBxsOfYMgtnM1yZ0GvzYDuJCw8FC6A7LFlWwit?=
+ =?iso-8859-1?Q?pqm2xkS8hInkuJd2IM38HJeFi5wMjJMYgA1y8TaMuwb4KFEKKtm0gTgFsC?=
+ =?iso-8859-1?Q?iewJsNkDUI7iXeBlsKF2G0Eqyfpg9O7u0AqxIMmReEIKP9c/6O8ZufCJFx?=
+ =?iso-8859-1?Q?1dxgSrKGBLo5V9M37CrYODPQISn6a9O7hOPWWG2lAzc7tONLx67YCh6Zg8?=
+ =?iso-8859-1?Q?VuwU+zsaQDq5QHgjwfNrX8e4iIyeZ2mlzGlLQKTw6dRGuOXAiwH00U8mZn?=
+ =?iso-8859-1?Q?vKeWJ8EGEdmp1oiYFXuRUBlcBrXXdBlueHpquRVjVRoSdwOwS/m2QAhdKo?=
+ =?iso-8859-1?Q?pcG5IJcYjMhQ20OEDSwTnVSuejQDODGfqFA6qIlXym5ZEmrdL/ms9rK4ZT?=
+ =?iso-8859-1?Q?+Xok8ybVhX9JilcK9OqxCJVTQvKyqvCqdHwrorw5JtyuuZj/1AQLj6QrN0?=
+ =?iso-8859-1?Q?6E8PYBwbavL5AY619sehBxeh0EsMRx7NnqnBIoYgWOMzouM4hwm478pY2a?=
+ =?iso-8859-1?Q?wgVlXzOsFXdouP0RMp9H8YxMne0l7tf87CnrqSnWg6anWFQyX/FdFTUmV/?=
+ =?iso-8859-1?Q?dKV6CXosP23O7ow9SDS2DtoJnTVAwoa4D1OmaWJOWhYpEhoKU5U2kL1ue7?=
+ =?iso-8859-1?Q?a6Szm8Gzv7CYJJY0QY2cz77ImRlDb1Gutgqo8cZNcVLi+k7vNxaN7vudqa?=
+ =?iso-8859-1?Q?wvXnOUxuCgRDkKR45hRXemDeUiEOuJxJrYs3asuEK3nS/Rzst26utJBOYu?=
+ =?iso-8859-1?Q?pHtN95P/32FFE8geyztRQg1cnj79RdZzJpZzw24wsWQc90alW0Df2NWEbc?=
+ =?iso-8859-1?Q?MKsYyobRRHnpTD6BHWsV47mQ8+bW/U7qDlLdHG8adzt/PjS1QVihDrvEZ6?=
+ =?iso-8859-1?Q?Nqo7yyGRILjA6ZO7T8Ucl4TH7oMWRwuiGprK7U3FiP8dNyU+HRwZNRbX+c?=
+ =?iso-8859-1?Q?R3t1CqqiD/8UqkyHlM4o4c0XxhFxc5aNB8MLCai/Pn/axgAUhaB0cvCzz+?=
+ =?iso-8859-1?Q?ih6A0dYK9JirmjMu14QzdvjfzopLjJnv5Z9Cw2zzA7W/+81Tpjpnony4mo?=
+ =?iso-8859-1?Q?E0b22+cask5QKBnfwp15Ie7ey8TE5/A7g46sXV7W+jukDpApx9H8KVH7lL?=
+ =?iso-8859-1?Q?CHp5or7IPiJx2PAcrIKDKFOGdKPY40WZ3zc2Dst0fxn7iDNx0xqd6mSfGT?=
+ =?iso-8859-1?Q?J4VqWfIwLf50hpFJX/95flImDt0jGSA3jYuYSWlx8xJZp1Se7bah+ZSC+0?=
+ =?iso-8859-1?Q?5DI0xtQYT7PjWhGi6Io6ODAQrH0DLsR41j5l9HG6qeWmivOlmCNCUQc6rt?=
+ =?iso-8859-1?Q?FfWyvozaCRMErO7rbE3/lK0V8hH/ZdICL0kdRskdoq6GE7QgcEGA7GCC8Z?=
+ =?iso-8859-1?Q?o9ijuQU9eLkXObc8QNpXA/iiTotleSqXE5o1pd3raqyq5dQfXimhOcvC0u?=
+ =?iso-8859-1?Q?Uh5JqkgmsTXV8Y8WZ7Gv5s+goIHnhLaHUiIGvlip8oK/0+6JSVCUfUT5XT?=
+ =?iso-8859-1?Q?d+atjFKkbwfOIyc2clqvBy1i7/FLMbQLhmUNocut2zdAjxoyMXLnsyVpfQ?=
+ =?iso-8859-1?Q?U6r0vS20FBj14OXBMPkgwbL+dzqPFxcbeTKcSr5NWo0NRvSNhcg4y1rfzr?=
+ =?iso-8859-1?Q?Moof0+uJhvDgkgdWsgBFw7SYZMnIfcXXPOodeGmK9oR8llyZsKaZ/ul5Gj?=
+ =?iso-8859-1?Q?cel0AO756mOkQS5/h9Evl+/l9iAjAb5HHLF9M0BWhsducOgcy1dX7QjxWt?=
+ =?iso-8859-1?Q?bWYMxCUz32EGGO7i7o4K9aByuVTO5p/KJ0g2LC1Ld46bNVqKzjrEP3BmhY?=
+ =?iso-8859-1?Q?i6xZ5gOTLhfpUZumhS1UmcFuTHGpJ7H5fMXGS1pY0HfzKGYzCk9mCntPW6?=
+ =?iso-8859-1?Q?H+u6sRirxc2hdxy/1jSh7giT0T?=
+MIME-Version: 1.0
+
+--uTNssIhDszdU=_?:
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+
+VESTIBULAR FGV
+
+Olá, 
+ Jullia,Vimos que você iniciou sua inscrição para a Graduação em Administração de Empresas, mas ainda não efetuou o pagamento do boleto. Lembre-se de que o documento vencerá amanhã.
+
+
+
+ Clique no botão abaixo para emitir a segunda via.
+
+
+
+ Essa é a sua oportunidade de fazer parte da FGV EAESP em 2026.
+
+https://bit.ly/3X1ws9j 
+ATUALIZE SEU BOLETO 
+
+Se você já efetuou o pagamento, pedimos que desconsidere esta mensagem.
+
+Caso haja dúvidas, você poderá entrar em contato com a FGV pelo e-mail 
+mailto:processoseletivo@fgv.br 
+processoseletivo@fgv.br ou pelos telefones 
+tel:+551137997711 
+(11) 3799-7711 (São Paulo e Grande São Paulo) ou 
+tel:08007700423 
+0800 770 0423 (demais localidades)
+
+https://click.e.fgv.br/?qs=c80d06c3bb7b94a2254296694b2b84a5f7acc5b7639086df7962ade1e5e9f5fbcee2002af6f5e0a05ab3f8f843b22709d331cd71c086e7f4 
+
+https://click.e.fgv.br/?qs=7e36be586655995dfe47fa8cb08a1738d4bd168396b32fe2ad7409c6ccf4c915580a8ce2b157a219e2d7046539379493e25dea8646ac18aa 
+
+https://click.e.fgv.br/?qs=7e36be586655995ded01cf9d6c6e07e91259868c1df1574bf9b78efeaae2a1dcd9846f87b49a9f70d5deb246b3a530afa3a9fa9d4c050ec4 
+
+https://click.e.fgv.br/?qs=7e36be586655995d40b424e0d80a085e07fe1a093bd82f61a66b1e7ce3c264b875bc0b5047fb355b414cc176b3dceee08063c7ea84c490e1 
+
+https://click.e.fgv.br/?qs=7e36be586655995df86a7dcd49e60fd71d773b8a947161600af5838e67bbc29fc1a5667214666668e95000b665456e4fb30486b326c2e409 
+
+https://click.e.fgv.br/?qs=7e36be586655995d0eb8597e140211b73010848955110259005e6a5315da7ed03e99731bc229911dee0717f6a3e261d6b1bde3d6672a08ed 
+
+https://click.e.fgv.br/?qs=7e36be586655995d845c9a372cfa5b64802b25d57dccbea659a6c41b393c1315ab33e8b375b948afa51fd7c12c1223bcb88cc2f7b47f72fa 
+
+https://click.e.fgv.br/?qs=7e36be586655995dbf8fa47b0d521053d3e336ba92d96a036a26a50cce43c2ed8f7de2dcfdaf81ee79eb12701fb23f96e2dc90374baca10a 
+
+
+  
+ 
+Este e-mail foi enviado por: Fundação Getulio Vargas
+Praia de Botafogo 190 Rio De Janeiro, RJ, 22250-900, BR
+
+
+
+ 
+ Para visualizar este e-mail como página da web, acesse 
+https://view.e.fgv.br/?qs=3b94e4ce751b1910f3b8d97b884c9fae4e328b642339286f31a97ed2ba34369a051b438bc52598e365aff6574f19990c60bbca78ee62eb134989b681f1777680111cfc379ac39a36e3186a73b537de57 
+ aqui .
+
+
+ Acesse 
+https://click.e.fgv.br/profile_center.aspx?qs=7f4f415d0e829906b13a25529389b652fe6823a711fc008cccbab86e17b4482e5fcafa04f2db7ea7d13bd0da74b84724beeeea58a7f36509bcf9dcb5e213fdb34fcc0a9b2f25d3d6 
+aqui  para atualizar seus dados conosco.
+
+
+
+ Caso não queira mais receber nossos e-mails, clique 
+https://click.e.fgv.br/unsub_center.aspx?qs=7f4f415d0e829906d99f9c4d9aa2e0ada5b8d01cd3e2f5a15b75fe99e1360ee072961223a658c26486ccbea6d4043b7a680fdd89ba067c87e01bdee3d33e284bfacfb02c7aaec897 
+aqui .
+ 
+
+
+  
+ 
+
+
+--uTNssIhDszdU=_?:
+Content-Type: text/html;
+	charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<!DOCTYPE html><html><head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"><title>VESTIBULAR FGV</title>
+</head>
+<body bgcolor="#FFFFFF" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<!--Topo/Header-->
+<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#FEFEFE">
+  <tr>
+    <td width="600" height="auto"><img src="https://www18.fgv.br/mailing/_EXT/2025/RJ/VESTIBULAR/8863_pecas_2025_2/lembrete_vencimento/images/header3.png" style="display: block; border: 0;" alt="Graduação FGV" width="600" height="auto"></td>
+  </tr>
+  <tr>
+    <td width="600" height="30"></td>
+  </tr>
+</table>
+<!--Topo/Header--> 
+<!--Conteudo/Texto-->
+<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#FEFEFE">
+  <tr>
+    <td width="30"></td>
+    <td width="540" align="left" style="font-family: Arial, Verdana, sans-serif; font-size: 15px; line-height: 22px; color: #0F4176; letter-spacing: -0.2px;">Olá, <strong>
+      Jullia</strong>,<br>
+      <br>Vimos que você iniciou sua inscrição para a Graduação em <strong>Administração de Empresas</strong>, mas ainda não efetuou o pagamento do boleto. <strong>Lembre-se de que o documento vencerá amanhã</strong>.<br><br>
+
+        Clique no botão abaixo para emitir a segunda via.<br><br>
+
+        Essa é a sua oportunidade de fazer parte da <strong>FGV EAESP</strong> em 2026.</td>
+    <td width="30"></td>
+  </tr>
+</table>
+<!-- <table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#FEFEFE">         <tr>         <td width="30" height="30"></td>         <td width="540" height="30"></td>         <td width="30" height="30"></td>     </tr>     <tr>         <td width="30" height="auto"></td>         <td width="540" height="auto">             <a href="https://www.youtube.com/watch?v=re2-4Pq73P0&feature=youtu.be" target="_blank"><img src="https://www18.fgv.br/mailing/_EXT/2025/RJ/VESTIBULAR/8863_pecas_2025_2/lembrete_vencimento/images/video.png" style="display: block; border: 0px;" alt="video"></a>         </td>         <td width="30" height="auto"></td>     </tr> </table>-->
+<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#FEFEFE">
+  <tr>
+    <td width="150" height="40"></td>
+    <td width="300" height="40"></td>
+    <td width="150" height="40"></td>
+  </tr>
+  <tr>
+    <td width="150" height="40"></td>
+    <td width="300" height="40" align="center" bgcolor="#0F4176" style="font-family: Arial, Verdana, sans-serif; font-size: 18px; line-height: 22px; color: #FFFFFF; letter-spacing: -0.0px;"><strong><a href="https://nam10.safelinks.protection.outlook.com/?url=https%3A%2F%2Fclick.e.fgv.br%2F%3Fqs%3Dc80d06c3bb7b94a2e63268ec46b8009edf65ba11237aadccea79ea6f2eac1b1eaec83fbdeba71c45ba453f54943ef7569de2da3eda9e33e2&amp;data=05%7C02%7Cromulo.medina%40fgv.br%7Cd119ab39d8584d9b5ace08de54f9a67a%7C79f6b639ab1242808077bdbeef869b33%7C0%7C0%7C639041628409317589%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&amp;sdata=Hm8QcLbGfAT5Z7aO%2BlRj4wsDX%2Fg28xATzsjNfao%2FFtw%3D&amp;reserved=0" originalsrc="https://click.e.fgv.br/?qs=c80d06c3bb7b94a2e63268ec46b8009edf65ba11237aadccea79ea6f2eac1b1eaec83fbdeba71c45ba453f54943ef7569de2da3eda9e33e2" target="_blank" style=" text-decoration: none; color: #FFFFFF">ATUALIZE SEU BOLETO</a></strong></td>
+    <td width="150" height="40"></td>
+  </tr>
+</table>
+<!--Conteudo/Texto--> 
+<!--Consideracao Final-->
+<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#FEFEFE">
+  <tr>
+        <td width="30" height="40"></td>
+        <td width="540" height="40"></td>
+        <td width="30" height="40"></td>
+    </tr><tr>
+    <td width="30"></td>
+    <td width="540" align="center" style="font-family: Arial, Verdana, sans-serif; font-size: 15px; line-height: 22px; color: #0F4176; letter-spacing: -0.2px;"><strong>Se você já efetuou o pagamento, pedimos que desconsidere esta mensagem.</strong></td>
+    <td width="30"></td>
+  </tr>
+</table>
+<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#FEFEFE">
+  <tr>
+    <td width="30"></td>
+    <td width="540" height="40"></td>
+    <td width="30"></td>
+  </tr>
+</table>
+<!--Consideracao Final--> 
+<!--Rodape/Footer-->
+<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#e6e6e6">
+  <tr>
+    <td width="50"></td>
+    <td width="270" align="left" bgcolor="#e6e6e6"><p style="font-family: Arial, verdana, sans-serif; color: #003a78; font-size: 14px; line-height: 23px; margin: 0px;">Caso haja dúvidas, você poderá entrar em contato com a FGV pelo e-mail <a href="mailto:processoseletivo@fgv.br" style="text-decoration: none; color: #b43193" target="_blank"><strong>processoseletivo@fgv.br</strong></a> ou pelos telefones <a href="tel:+551137997711" style="text-decoration: none; color: #b43193" target="_blank"><strong>(11) 3799-7711</strong></a> (São Paulo e Grande São Paulo) ou <a href="tel:08007700423" style="text-decoration: none; color: #b43193" target="_blank"><strong>0800 770 0423</strong></a> (demais localidades)</p></td>
+    <td width="30"></td>
+    <td width="250"><a href="https://nam10.safelinks.protection.outlook.com/?url=https%3A%2F%2Fclick.e.fgv.br%2F%3Fqs%3Dc80d06c3bb7b94a2254296694b2b84a5f7acc5b7639086df7962ade1e5e9f5fbcee2002af6f5e0a05ab3f8f843b22709d331cd71c086e7f4&amp;data=05%7C02%7Cromulo.medina%40fgv.br%7Cd119ab39d8584d9b5ace08de54f9a67a%7C79f6b639ab1242808077bdbeef869b33%7C0%7C0%7C639041628409352941%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&amp;sdata=ADzj34xtCbhn3U0f6CdnfFMAuRDYxBJ9MBun4t3z6AY%3D&amp;reserved=0" originalsrc="https://click.e.fgv.br/?qs=c80d06c3bb7b94a2254296694b2b84a5f7acc5b7639086df7962ade1e5e9f5fbcee2002af6f5e0a05ab3f8f843b22709d331cd71c086e7f4" target="_blank" style="border: 0;"><img src="https://www18.fgv.br/mailing/_EXT/2025/SP/VESTIBULAR/16866_vestibular-2026-1/cadastrados_01/RJ/economia/images/tulio2.png" style="display: block; border: 0;" alt="Graduação FGV" width="250" height="auto"></a></td>
+  </tr>
+</table>
+<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#FEFEFE">
+  <tr>
+    <td width="30"></td>
+    <td width="540" height="30"></td>
+    <td width="30"></td>
+  </tr>
+</table>
+<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#FEFEFE">
+  <tr>
+    <td width="600" height="auto"><img src="https://www18.fgv.br/mailing/_EXT/2025/RJ/VESTIBULAR/8863_pecas_2025_2/lembrete_vencimento/images/footer.png" style="display: block; border: 0;" alt="GRADUAÇÃO FGV" width="600" height="auto"></td>
+  </tr>
+</table>
+<!--Rodape/Footer--> 
+<!-- INÍCIO BARRA DICOM 2024 -->
+<table width="600" height="53" border="0" cellpadding="0" cellspacing="0" align="center" bgcolor="#ffffff">
+  <tr>
+    <td width="auto" height="auto" bgcolor="#ffffff"><a href="https://nam10.safelinks.protection.outlook.com/?url=https%3A%2F%2Fclick.e.fgv.br%2F%3Fqs%3D7e36be586655995dfe47fa8cb08a1738d4bd168396b32fe2ad7409c6ccf4c915580a8ce2b157a219e2d7046539379493e25dea8646ac18aa&amp;data=05%7C02%7Cromulo.medina%40fgv.br%7Cd119ab39d8584d9b5ace08de54f9a67a%7C79f6b639ab1242808077bdbeef869b33%7C0%7C0%7C639041628409380358%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&amp;sdata=mrdM1y1hHX%2B7FbqXuIqxFcaq4ttlhPa0SY7UNJ2oggk%3D&amp;reserved=0" originalsrc="https://click.e.fgv.br/?qs=7e36be586655995dfe47fa8cb08a1738d4bd168396b32fe2ad7409c6ccf4c915580a8ce2b157a219e2d7046539379493e25dea8646ac18aa" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2025/600/pt/imagens/barra_dicom_600px_pt_01.jpg" width="363" height="53" alt="DICOM" style="display:block; border:0px"></a></td>
+    <td bgcolor="#ffffff"><a href="https://nam10.safelinks.protection.outlook.com/?url=https%3A%2F%2Fclick.e.fgv.br%2F%3Fqs%3D7e36be586655995ded01cf9d6c6e07e91259868c1df1574bf9b78efeaae2a1dcd9846f87b49a9f70d5deb246b3a530afa3a9fa9d4c050ec4&amp;data=05%7C02%7Cromulo.medina%40fgv.br%7Cd119ab39d8584d9b5ace08de54f9a67a%7C79f6b639ab1242808077bdbeef869b33%7C0%7C0%7C639041628409405046%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&amp;sdata=dgtElC5884h04TR9pEbmmDYtICiFdrNvLokbOqAXxt8%3D&amp;reserved=0" originalsrc="https://click.e.fgv.br/?qs=7e36be586655995ded01cf9d6c6e07e91259868c1df1574bf9b78efeaae2a1dcd9846f87b49a9f70d5deb246b3a530afa3a9fa9d4c050ec4" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2025/600/pt/imagens/barra_dicom_600px_pt_02.jpg" width="42" height="53" alt="LinkedIn" style="display:block; border:0px"></a></td>
+    <td bgcolor="#ffffff"><a href="https://nam10.safelinks.protection.outlook.com/?url=https%3A%2F%2Fclick.e.fgv.br%2F%3Fqs%3D7e36be586655995d40b424e0d80a085e07fe1a093bd82f61a66b1e7ce3c264b875bc0b5047fb355b414cc176b3dceee08063c7ea84c490e1&amp;data=05%7C02%7Cromulo.medina%40fgv.br%7Cd119ab39d8584d9b5ace08de54f9a67a%7C79f6b639ab1242808077bdbeef869b33%7C0%7C0%7C639041628409427964%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&amp;sdata=Y8Drhy94Yn%2BIikOaOk0syCgd2TbK1e43d4K5QlWRa2g%3D&amp;reserved=0" originalsrc="https://click.e.fgv.br/?qs=7e36be586655995d40b424e0d80a085e07fe1a093bd82f61a66b1e7ce3c264b875bc0b5047fb355b414cc176b3dceee08063c7ea84c490e1" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2025/600/pt/imagens/barra_dicom_600px_pt_03.jpg" width="26" height="53" alt="Facebook" style="display:block; border:0px"></a></td>
+    <td width="auto" height="auto" bgcolor="#ffffff"><a href="https://nam10.safelinks.protection.outlook.com/?url=https%3A%2F%2Fclick.e.fgv.br%2F%3Fqs%3D7e36be586655995df86a7dcd49e60fd71d773b8a947161600af5838e67bbc29fc1a5667214666668e95000b665456e4fb30486b326c2e409&amp;data=05%7C02%7Cromulo.medina%40fgv.br%7Cd119ab39d8584d9b5ace08de54f9a67a%7C79f6b639ab1242808077bdbeef869b33%7C0%7C0%7C639041628409450350%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&amp;sdata=Sh7zvc7KJPePxGmx0xv7XshKkAmpTseyEJ2mQ80rqYY%3D&amp;reserved=0" originalsrc="https://click.e.fgv.br/?qs=7e36be586655995df86a7dcd49e60fd71d773b8a947161600af5838e67bbc29fc1a5667214666668e95000b665456e4fb30486b326c2e409" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2025/600/pt/imagens/barra_dicom_600px_pt_04.jpg" width="27" height="53" alt="Instagram" style="display:block; border:0px"></a></td>
+    <td width="auto" height="auto" bgcolor="#ffffff"><a href="https://nam10.safelinks.protection.outlook.com/?url=https%3A%2F%2Fclick.e.fgv.br%2F%3Fqs%3D7e36be586655995d0eb8597e140211b73010848955110259005e6a5315da7ed03e99731bc229911dee0717f6a3e261d6b1bde3d6672a08ed&amp;data=05%7C02%7Cromulo.medina%40fgv.br%7Cd119ab39d8584d9b5ace08de54f9a67a%7C79f6b639ab1242808077bdbeef869b33%7C0%7C0%7C639041628409473537%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&amp;sdata=9Oqbw60bDEAkgtnSBStfBvUKVIz4O8YDS97kXGsWr%2Bo%3D&amp;reserved=0" originalsrc="https://click.e.fgv.br/?qs=7e36be586655995d0eb8597e140211b73010848955110259005e6a5315da7ed03e99731bc229911dee0717f6a3e261d6b1bde3d6672a08ed" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2025/600/pt/imagens/barra_dicom_600px_pt_05.jpg" width="26" height="53" alt="Twitter" style="display:block; border:0px"></a></td>
+    <td bgcolor="#ffffff"><a href="https://nam10.safelinks.protection.outlook.com/?url=https%3A%2F%2Fclick.e.fgv.br%2F%3Fqs%3D7e36be586655995d845c9a372cfa5b64802b25d57dccbea659a6c41b393c1315ab33e8b375b948afa51fd7c12c1223bcb88cc2f7b47f72fa&amp;data=05%7C02%7Cromulo.medina%40fgv.br%7Cd119ab39d8584d9b5ace08de54f9a67a%7C79f6b639ab1242808077bdbeef869b33%7C0%7C0%7C639041628409495455%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&amp;sdata=l2ZSJo5gSV%2B%2FZ%2F36oN%2BCxs4%2F%2BG6fgdkK9v%2F7VbkSYsY%3D&amp;reserved=0" originalsrc="https://click.e.fgv.br/?qs=7e36be586655995d845c9a372cfa5b64802b25d57dccbea659a6c41b393c1315ab33e8b375b948afa51fd7c12c1223bcb88cc2f7b47f72fa" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2025/600/pt/imagens/barra_dicom_600px_pt_06.jpg" width="26" height="53" alt="TikTok" style="display:block; border:0px"></a></td>
+    <td bgcolor="#ffffff"><a href="https://nam10.safelinks.protection.outlook.com/?url=https%3A%2F%2Fclick.e.fgv.br%2F%3Fqs%3D7e36be586655995dbf8fa47b0d521053d3e336ba92d96a036a26a50cce43c2ed8f7de2dcfdaf81ee79eb12701fb23f96e2dc90374baca10a&amp;data=05%7C02%7Cromulo.medina%40fgv.br%7Cd119ab39d8584d9b5ace08de54f9a67a%7C79f6b639ab1242808077bdbeef869b33%7C0%7C0%7C639041628409518028%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&amp;sdata=zTB7tgEz4pgjADG2W6U49ub18nZoGDCR8STMGmt%2Fuf0%3D&amp;reserved=0" originalsrc="https://click.e.fgv.br/?qs=7e36be586655995dbf8fa47b0d521053d3e336ba92d96a036a26a50cce43c2ed8f7de2dcfdaf81ee79eb12701fb23f96e2dc90374baca10a" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2025/600/pt/imagens/barra_dicom_600px_pt_07.jpg" width="27" height="53" alt="YouTube" style="display:block; border:0px"></a></td>
+    <td width="30"></td>
+  </tr>
+</table>
+<!-- FIM BARRA DICOM 2024 -->
+</body>
+</html>
+<img src="https://click.e.fgv.br/open.aspx?ffcb10-febf127370620d7e-fe2d17747d6c0579761572-fe371571756404797c1c71-ff66157677-fe3716747562057d7c1472-ffce15&amp;d=110051&amp;bmt=0" width="1" height="1" alt="">
+<p>
+      &nbsp;
+    </p>
+  
+  <table cellpadding="2" cellspacing="0" id="Table5" border="0" width="100%">
+    <tr><td align="center"><font face="Arial, sans-serif" color="#444444" size="1">Este e-mail foi enviado por: <b>Fundação Getulio Vargas</b><br>Praia de Botafogo 190 Rio De Janeiro, RJ, 22250-900, BR<br><br>
+
+ 
+ Para visualizar este e-mail como página da web, acesse <a href="https://nam10.safelinks.protection.outlook.com/?url=https%3A%2F%2Fview.e.fgv.br%2F%3Fqs%3D3b94e4ce751b1910f3b8d97b884c9fae4e328b642339286f31a97ed2ba34369a051b438bc52598e365aff6574f19990c60bbca78ee62eb134989b681f1777680111cfc379ac39a36e3186a73b537de57&amp;data=05%7C02%7Cromulo.medina%40fgv.br%7Cd119ab39d8584d9b5ace08de54f9a67a%7C79f6b639ab1242808077bdbeef869b33%7C0%7C0%7C639041628409542996%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&amp;sdata=0IIM5ESEyvxzoqQnaQb8vwr5%2FeWwNKUJq9%2BpZvpbV%2Fg%3D&amp;reserved=0" originalsrc="https://view.e.fgv.br/?qs=3b94e4ce751b1910f3b8d97b884c9fae4e328b642339286f31a97ed2ba34369a051b438bc52598e365aff6574f19990c60bbca78ee62eb134989b681f1777680111cfc379ac39a36e3186a73b537de57"> aqui</a>.<br><br>
+ Acesse <a href="https://nam10.safelinks.protection.outlook.com/?url=https%3A%2F%2Fclick.e.fgv.br%2Fprofile_center.aspx%3Fqs%3D7f4f415d0e829906b13a25529389b652fe6823a711fc008cccbab86e17b4482e5fcafa04f2db7ea7d13bd0da74b84724beeeea58a7f36509bcf9dcb5e213fdb34fcc0a9b2f25d3d6&amp;data=05%7C02%7Cromulo.medina%40fgv.br%7Cd119ab39d8584d9b5ace08de54f9a67a%7C79f6b639ab1242808077bdbeef869b33%7C0%7C0%7C639041628409566188%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&amp;sdata=xwoBoO3sMzvF47uNngzbU%2FB3SHN0a4gTyZ%2Bhaak7%2Fyw%3D&amp;reserved=0" originalsrc="https://click.e.fgv.br/profile_center.aspx?qs=7f4f415d0e829906b13a25529389b652fe6823a711fc008cccbab86e17b4482e5fcafa04f2db7ea7d13bd0da74b84724beeeea58a7f36509bcf9dcb5e213fdb34fcc0a9b2f25d3d6">aqui</a> para atualizar seus dados conosco.<br><br>
+
+  Caso não queira mais receber nossos e-mails, clique <a href="https://nam10.safelinks.protection.outlook.com/?url=https%3A%2F%2Fclick.e.fgv.br%2Funsub_center.aspx%3Fqs%3D7f4f415d0e829906d99f9c4d9aa2e0ada5b8d01cd3e2f5a15b75fe99e1360ee072961223a658c26486ccbea6d4043b7a680fdd89ba067c87b6974f8a71c8bbc2435dba3c4c1d294a&amp;data=05%7C02%7Cromulo.medina%40fgv.br%7Cd119ab39d8584d9b5ace08de54f9a67a%7C79f6b639ab1242808077bdbeef869b33%7C0%7C0%7C639041628409589509%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&amp;sdata=PTA5H%2B3yLNsa7Ga9G5JTFBhdpGcDuJGmBUaGjzBWR0w%3D&amp;reserved=0" originalsrc="https://click.e.fgv.br/unsub_center.aspx?qs=7f4f415d0e829906d99f9c4d9aa2e0ada5b8d01cd3e2f5a15b75fe99e1360ee072961223a658c26486ccbea6d4043b7a680fdd89ba067c87b6974f8a71c8bbc2435dba3c4c1d294a">aqui</a>.
+      </font>
+      </td></tr>
+  </table>
+    <p>
+      &nbsp;
+    </p>
+
+--uTNssIhDszdU=_?:--

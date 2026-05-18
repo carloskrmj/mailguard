@@ -1,0 +1,5 @@
+LOGICA PARA CRIAR SMS NO SF:
+
+O Salesforce Marketing Cloud esconde o tipo "Mensagem SMS" atrás do AssetType 230 (jsonmessage) e utiliza um payload super complexo e restrito que envelope os metadados do disparo junto com HTML do preview (dentro de uma view especial chamada sMS em vez de apenas texto).
+
+Adaptei toda a integração e implementei essa lógica no nosso upload_sms do sfmc_service.py! Agora ele monta rigorosamente a matriz real de SMS nativa do Content Builder/MobileConnect, sem transformar em blocos em branco ou em e-mail HTML.

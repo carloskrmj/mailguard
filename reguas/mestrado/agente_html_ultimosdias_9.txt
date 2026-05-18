@@ -1,0 +1,825 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Agente Email HTML - Últimos Dias de Inscrição
+==============================================
+
+Este script:
+1. Lê o arquivo Excel com dados dos cursos
+2. Extrai informações sobre prazos de inscrição
+3. Gera emails HTML comunicando que restam ÚLTIMOS DIAS
+4. Inclui urgência elegante, reforço de valor e CTA direto
+5. Cria senso de urgência forte mas sofisticado
+
+Autor: Agente de Email Marketing - Últimos Dias
+Data: 2025
+"""
+
+import os
+from datetime import datetime
+from typing import Dict, List, Optional
+import openai
+import pandas as pd
+import unicodedata
+import re
+
+# ============================================================================
+# CONFIGURAÇÕES
+# ============================================================================
+
+# Pasta de saída
+PASTA_SAIDA = "HTML_ULTIMOS_DIAS"
+
+# Nova URL da imagem header
+NOVA_URL_HEADER = "https://www18.fgv.br/mailing/_EXT/2026/Header/institucional.png"
+
+# Email de contato
+EMAIL_CONTATO = "faleconosco@fgv.br"
+
+# Caminho do arquivo Excel com dados dos cursos
+CAMINHO_EXCEL_CURSOS = "Banco_de_videos_e_thumbs_Mestradao.xlsx"
+
+# Caminho do arquivo Excel com URLs dos cursos
+CAMINHO_EXCEL_VIDEOS = r"C:\Users\sicri\OneDrive\Documentos\PTK\FGV\PROJETOS\HTML\Banco_de_videos_e_thumbs_Mestradao.xlsx"
+
+# Caminho do arquivo de chave OpenAI
+CAMINHO_CHAVE_OPENAI = "Chave_openAI.txt"
+
+# HTML template completo
+HTML_TEMPLATE = f"""<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>FGV - Últimos Dias de Inscrição</title>
+</head>
+<body bgcolor="#FFFFFF" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0">
+<table width="600" height="auto" border="0" cellpadding="0" cellspacing="0" align="center">
+  <tr>
+    <td><img src="{NOVA_URL_HEADER}" width="600" height="auto" alt="header" style="display: block; border: 0;"></td>
+  </tr>
+</table>
+<table width="600" height="auto" border="0" cellpadding="0" cellspacing="0" align="center">
+  <tr>
+    <td width="50" height="40"></td>
+    <td width="500" height="auto"></td>
+    <td width="50" height="auto"></td>
+  </tr>
+  <tr>
+    <td width="50" height="auto"></td>
+    <td width="500" height="auto"><p style="font-family: Arial, verdana, sans-serif; color: #5b5b5f; font-size: 14px; margin: 0; line-height: 21px;"><strong style="color: #002D4B; font-size: 18px;">{{{{TITULO_CURSO}}}}</strong><br><br>
+    Olá, #NOME,
+    <br><br>
+    {{{{CONTEUDO_ULTIMOS_DIAS}}}}
+    </p></td>
+    <td width="50" height="auto"></td>
+  </tr>
+  <tr>
+    <td width="50" height="30"></td>
+    <td width="500" height="auto"></td>
+    <td width="50" height="auto"></td>
+  </tr>
+</table>
+{{{{SECAO_BOTOES}}}}
+<table width="600" height="auto" border="0" cellpadding="0" cellspacing="0" align="center">
+  <tr>
+    <td width="50" height="auto"></td>
+    <td width="500" height="1" bgcolor="#002D4D"></td>
+    <td width="50" height="auto"></td>
+  </tr>
+  <tr>
+    <td width="50" height="auto"></td>
+    <td width="500" height="40"></td>
+    <td width="50" height="auto"></td>
+  </tr>
+</table>
+<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#dbe1e4">
+<tr>
+  <td width="50" height="auto"></td>
+  <td width="320" height="20"></td>
+  <td width="30" height="20"></td>
+  <td width="150" height="20"></td>
+  <td width="50" height="auto"></td>
+</tr>
+<tr>
+  <td width="50"></td>
+  <td width="300" align="left">
+  <p style="font-family: Arial, verdana, sans-serif; color: #003a78; font-size: 16px; line-height: 23px; margin: 0px; letter-spacing: 0.3px">Caso haja dúvidas, você poderá entrar em contato com a FGV pelo e-mail <a href="mailto:{EMAIL_CONTATO}" target="_blank" style="color: #002d4b; text-decoration: none;"><strong>{EMAIL_CONTATO}</strong></a> ou pelo telefone <strong style="color: #002d4b;">0800-334-4444</strong></p>
+</td>
+<td width="50"></td>
+<td width="150">
+<a href="https://go.fgv.br/TRC0SALrme3" target="_blank" style="border: 0;"><img src="https://www18.fgv.br/mailing/_EXT/2025/RJ/PRESIDENCIA/10268_mestrado/DPE/inscricao/images/tulio.png" style="display: block; border: 0;" alt="Graduação FGV" width="150" height="auto"/></a>
+</td>
+<td width="50"></td>
+</tr>
+<tr>
+  <td width="50" height="auto"></td>
+  <td width="320" height="20"></td>
+  <td width="30" height="20"></td>
+  <td width="150" height="20"></td>
+  <td width="50" height="auto"></td>
+</tr>
+</table>
+<table width="600" height="auto" border="0" cellpadding="0" cellspacing="0" align="center">
+  <tr>
+<td width="600" height="30">
+</td>
+</tr>
+  <tr>
+<td width="600" height="auto">
+<img src="https://www18.fgv.br/mailing/_EXT/2025/RJ/PRESIDENCIA/10268_mestrado/DPE/inscricao/images/footer.png" width="600" height="auto" alt="Além de tudo, FGV" style="display: block; border: 0;"/>
+</td>
+</tr>
+</table>
+<!--Barra DICOM 2024 Portugues-->
+<table width="600" height="53" border="0" cellpadding="0" cellspacing="0" align="center" bgcolor="#ffffff">
+  <tr>
+    <td width="auto" height="auto" bgcolor="#ffffff"><a href="https://portal.fgv.br/" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2025/600/pt/imagens/barra_dicom_600px_pt_01.jpg" width="363" height="53" alt="DICOM" style="display:block; border:0px"></a></td>
+    <td bgcolor="#ffffff"><a href="https://www.linkedin.com/company/fgv" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2025/600/pt/imagens/barra_dicom_600px_pt_02.jpg" width="42" height="53" alt="LinkedIn" style="display:block; border:0px"></a></td>
+    <td bgcolor="#ffffff"><a href="https://www.facebook.com/FGV/" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2025/600/pt/imagens/barra_dicom_600px_pt_03.jpg" width="26" height="53" alt="Facebook" style="display:block; border:0px"></a></td>
+    <td width="auto" height="auto" bgcolor="#ffffff"><a href="https://www.instagram.com/FGV.OFICIAL/" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2025/600/pt/imagens/barra_dicom_600px_pt_04.jpg" width="27" height="53" alt="Instagram" style="display:block; border:0px"></a></td>
+    <td width="auto" height="auto" bgcolor="#ffffff"><a href="https://twitter.com/fgv" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2025/600/pt/imagens/barra_dicom_600px_pt_05.jpg" width="26" height="53" alt="Twitter" style="display:block; border:0px"></a></td>
+    <td bgcolor="#ffffff"><a href="https://www.tiktok.com/@fgv.oficial" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2025/600/pt/imagens/barra_dicom_600px_pt_06.jpg" width="26" height="53" alt="TikTok" style="display:block; border:0px"></a></td>
+    <td bgcolor="#ffffff"><a href="https://www.youtube.com/fgv" target="_blank"><img src="https://www18.fgv.br/mailing/_BARRA_DICOM/2025/600/pt/imagens/barra_dicom_600px_pt_07.jpg" width="27" height="53" alt="YouTube" style="display:block; border:0px"></a></td>
+    <td width="30"></td>
+  </tr>
+</table>
+<!--Barra DICOM 2024 Portugues-->
+</body>
+</html>"""
+
+# ============================================================================
+# FUNÇÕES AUXILIARES
+# ============================================================================
+
+def configurar_cliente_openai() -> Optional[openai.OpenAI]:
+    """Configura o cliente OpenAI."""
+    try:
+        if not os.path.exists(CAMINHO_CHAVE_OPENAI):
+            print(f"[AVISO] Arquivo de chave OpenAI não encontrado: {CAMINHO_CHAVE_OPENAI}")
+            print("[INFO] O script continuará sem LLM.")
+            return None
+        
+        with open(CAMINHO_CHAVE_OPENAI, 'r') as f:
+            api_key = f.read().strip()
+        
+        client = openai.OpenAI(api_key=api_key)
+        
+        test_resp = client.chat.completions.create(
+            model="gpt-4o",
+            messages=[{"role": "user", "content": "Teste"}],
+            max_tokens=10
+        )
+        print("[OK] Cliente OpenAI configurado com sucesso!")
+        return client
+    except Exception as e:
+        print(f"[AVISO] Erro ao configurar OpenAI: {e}")
+        print("[INFO] O script continuará sem LLM.")
+        return None
+
+
+def ler_excel_cursos() -> Optional[pd.DataFrame]:
+    """Lê o arquivo Excel com dados dos cursos."""
+    try:
+        if not os.path.exists(CAMINHO_EXCEL_CURSOS):
+            print(f"[ERRO] Arquivo Excel de cursos não encontrado: {CAMINHO_EXCEL_CURSOS}")
+            return None
+        
+        print(f"[INFO] Lendo arquivo Excel de cursos: {CAMINHO_EXCEL_CURSOS}")
+        df_cursos = pd.read_excel(CAMINHO_EXCEL_CURSOS, engine='openpyxl')
+
+
+        # Criar chave composta (nome do curso + praça) como guardrail
+        df_cursos['chave_composta'] = df_cursos['Programa'].astype(str) + ' - ' + df_cursos['PRAÇA'].astype(str)
+        print(f"[OK] {len(df_cursos)} cursos carregados")
+        return df_cursos
+    except Exception as e:
+        print(f"[ERRO] Erro ao ler arquivo Excel de cursos: {e}")
+        return None
+
+
+def ler_excel_urls() -> Optional[pd.DataFrame]:
+    """Lê o arquivo Excel com URLs dos cursos."""
+    try:
+        if not os.path.exists(CAMINHO_EXCEL_VIDEOS):
+            print(f"[AVISO] Arquivo Excel de URLs não encontrado: {CAMINHO_EXCEL_VIDEOS}")
+            return None
+        
+        print(f"[INFO] Lendo arquivo Excel de URLs: {os.path.basename(CAMINHO_EXCEL_VIDEOS)}")
+        df_urls = pd.read_excel(CAMINHO_EXCEL_VIDEOS, engine='openpyxl')
+        print(f"[OK] Arquivo de URLs lido com sucesso!")
+        return df_urls
+    except Exception as e:
+        print(f"[AVISO] Erro ao ler arquivo Excel de URLs: {e}")
+        return None
+
+
+def limpar_nome_curso(nome_curso: str) -> str:
+    """Limpa o nome do curso removendo prefixos de cidade e sufixos entre parênteses."""
+    nome_limpo = str(nome_curso).strip()
+    
+    if '_' in nome_limpo:
+        nome_limpo = nome_limpo.split('_', 1)[1]
+    
+    nome_limpo = re.sub(r'\s*\([^)]*\)\s*$', '', nome_limpo)
+    
+    return nome_limpo.lower().strip()
+
+
+def extrair_data_limite(texto_curso: str) -> Optional[str]:
+    """
+    Extrai a data limite de inscrição do texto do curso.
+    Procura por padrões como: "até 15/03/2025", "prazo: 20/04/2025", etc.
+    """
+    # Padrões de data: dd/mm/yyyy, dd/mm/yy
+    padroes_data = [
+        r'até\s+(\d{1,2}/\d{1,2}/\d{4})',
+        r'prazo[:\s]+(\d{1,2}/\d{1,2}/\d{4})',
+        r'inscrições até[:\s]+(\d{1,2}/\d{1,2}/\d{4})',
+        r'limite[:\s]+(\d{1,2}/\d{1,2}/\d{4})',
+        r'encerram[:\s]+(\d{1,2}/\d{1,2}/\d{4})',
+        r'(\d{1,2}/\d{1,2}/\d{4})',  # Qualquer data no formato dd/mm/yyyy
+    ]
+    
+    texto_lower = texto_curso.lower()
+    
+    for padrao in padroes_data:
+        match = re.search(padrao, texto_lower)
+        if match:
+            data_encontrada = match.group(1)
+            print(f"[DEBUG] Data limite encontrada: {data_encontrada}")
+            return data_encontrada
+    
+    print("[AVISO] Data limite de inscrição não encontrada no texto")
+    return None
+
+
+def extrair_valor_curso(texto_curso: str) -> Optional[str]:
+    """
+    Extrai informações sobre o valor/proposta do curso.
+    Procura por padrões relacionados a benefícios, valor, reconhecimento, etc.
+    """
+    texto_lower = texto_curso.lower()
+    
+    # Padrões para encontrar valor/proposta
+    padroes_valor = [
+        r'reconhecid[oa]\s+([^.]+\.)',
+        r'referência\s+([^.]+\.)',
+        r'excelência\s+([^.]+\.)',
+        r'destaca-se\s+([^.]+\.)',
+        r'formação\s+([^.]+\.)',
+    ]
+    
+    for padrao in padroes_valor:
+        match = re.search(padrao, texto_lower)
+        if match:
+            valor = match.group(1).strip()
+            print(f"[DEBUG] Valor do curso encontrado: {valor[:80]}...")
+            return valor
+    
+    print("[INFO] Valor específico não encontrado, será inferido do contexto")
+    return None
+
+
+def buscar_urls_curso(df_urls: pd.DataFrame, nome_curso: str) -> Dict[str, Optional[str]]:
+    """Busca as URLs do curso (Mestrado e/ou Doutorado) no Excel."""
+    resultado = {
+        'url_mestrado': None, 
+        'url_doutorado': None,
+        'url_inscricao': None
+    }
+    
+    if df_urls is None or df_urls.empty:
+        return resultado
+    
+    colunas = df_urls.columns.tolist()
+    
+    coluna_programa = None
+    for col in colunas:
+        col_lower = col.lower()
+        if 'programa' in col_lower or 'curso' in col_lower or 'nome' in col_lower:
+            coluna_programa = col
+            break
+    
+    if not coluna_programa:
+        return resultado
+    
+    coluna_url_mestrado = None
+    coluna_url_doutorado = None
+    
+    for col in colunas:
+        col_lower = col.lower()
+        if 'url' in col_lower and 'curso' in col_lower and 'mestrado' in col_lower:
+            coluna_url_mestrado = col
+        elif 'url' in col_lower and 'curso' in col_lower and 'doutorado' in col_lower:
+            coluna_url_doutorado = col
+    
+    nome_curso_limpo = limpar_nome_curso(nome_curso)
+    
+    match = df_urls[df_urls[coluna_programa].astype(str).str.lower().str.strip() == nome_curso_limpo]
+    
+    if match.empty:
+        match = df_urls[df_urls[coluna_programa].astype(str).str.lower().str.contains(nome_curso_limpo, na=False, regex=False)]
+    
+    if match.empty:
+        for idx, row in df_urls.iterrows():
+            programa_valor = str(row[coluna_programa]).lower().strip()
+            if nome_curso_limpo in programa_valor or programa_valor in nome_curso_limpo:
+                match = df_urls.iloc[[idx]]
+                break
+    
+    if not match.empty:
+        if coluna_url_mestrado:
+            url_mestrado = match.iloc[0][coluna_url_mestrado]
+            if pd.notna(url_mestrado) and str(url_mestrado).strip() and str(url_mestrado).strip().lower() != 'nan':
+                url_final = str(url_mestrado).strip()
+                if url_final.lower().startswith(('http://', 'https://')):
+                    resultado['url_mestrado'] = url_final
+        
+        if coluna_url_doutorado:
+            url_doutorado = match.iloc[0][coluna_url_doutorado]
+            if pd.notna(url_doutorado) and str(url_doutorado).strip() and str(url_doutorado).strip().lower() != 'nan':
+                url_final = str(url_doutorado).strip()
+                if url_final.lower().startswith(('http://', 'https://')):
+                    resultado['url_doutorado'] = url_final
+    
+    return resultado
+
+
+def gerar_secao_botoes(urls_curso: Dict[str, Optional[str]], nome_curso: str) -> str:
+    """Gera a seção de botões com apenas o botão INSCREVA-SE centralizado."""
+    # Converter nome_curso para string de forma segura (evita erro com NaN/float)
+    nome_curso_str = str(nome_curso) if pd.notna(nome_curso) else ""
+    nome_normalizado = unicodedata.normalize('NFKD', nome_curso_str.lower()).encode('ASCII', 'ignore').decode('ASCII')
+    
+    tem_mestrado_nome = ('mestrado' in nome_normalizado or 'master' in nome_normalizado)
+    tem_doutorado_nome = ('doutorado' in nome_normalizado)
+    
+    tem_url_mestrado = urls_curso.get('url_mestrado') is not None
+    tem_url_doutorado = urls_curso.get('url_doutorado') is not None
+    
+    print(f"[DEBUG BOTÕES] Nome: {nome_curso}")
+    print(f"[DEBUG BOTÕES] Mestrado no nome: {tem_mestrado_nome}, Doutorado no nome: {tem_doutorado_nome}")
+    print(f"[DEBUG BOTÕES] URL Mestrado: {tem_url_mestrado}, URL Doutorado: {tem_url_doutorado}")
+    
+    # Determinar a URL do curso para o botão INSCREVA-SE
+    if tem_doutorado_nome or tem_url_doutorado:
+        url_inscricao = urls_curso.get('url_doutorado') or "https://mestrado-doutorado.fgv.br/"
+    elif tem_mestrado_nome or tem_url_mestrado:
+        url_inscricao = urls_curso.get('url_mestrado') or "https://mestrado-doutorado.fgv.br/"
+    else:
+        url_inscricao = urls_curso.get('url_mestrado') or urls_curso.get('url_doutorado') or "https://mestrado-doutorado.fgv.br/"
+    
+    print(f"[DEBUG BOTÕES] URL de inscrição: {url_inscricao}")
+    
+    # Retornar botão INSCREVA-SE centralizado (largura fixa 200px)
+    return f"""<table width="600" height="auto" border="0" cellpadding="0" cellspacing="0" align="center">
+  <tr>
+    <td width="50" height="auto"></td>
+    <td width="500" height="40"></td>
+    <td width="50" height="auto"></td>
+  </tr>
+  <tr>
+    <td width="200" height="auto"></td>
+    <td width="200" height="45" bgcolor="#002D4D"><p style="font-family: Arial, Verdana, sans-serif; font-size: 18px; line-height: 21px; margin: 0px; text-align: center; color: #FFFFFF;"><strong><a href="{url_inscricao}" target="_blank" style="text-decoration: none; color: #FFFFFF;">INSCREVA-SE</a></strong></p></td>
+    <td width="200" height="auto"></td>
+  </tr>
+  <tr>
+    <td width="50" height="auto"></td>
+    <td width="500" height="30"></td>
+    <td width="50" height="auto"></td>
+  </tr>
+</table>"""
+
+
+def obter_sigla_escola(praca, escola_planilha):
+    """
+    Mapeia a escola correta usando chave composta (praça + escola da planilha).
+    Corrige o problema de cursos de Brasília que estavam sendo gerados com FGV EESP.
+
+    Args:
+        praca: Praça/localização do curso
+        escola_planilha: Escola que vem da planilha
+
+    Returns:
+        Sigla correta da escola
+    """
+    # Normalizar praça
+    praca_norm = str(praca).strip().upper()
+
+    # Mapeamento baseado em chave composta (praça + escola)
+    # Correção específica para cursos de Brasília com FGV EPPGE
+    if 'BRASÍLIA' in praca_norm or 'BRASILIA' in praca_norm:
+        if 'FGV EPPGE' in str(escola_planilha).upper() or 'EPPGE' in str(escola_planilha).upper():
+            return 'FGV EPPG'
+
+    # Retornar a sigla da planilha para outros casos
+    return escola_planilha
+
+def validar_html_gerado(html_content, nome_curso):
+    """
+    Valida se o HTML gerado tem conteúdo suficiente e estrutura correta.
+
+    Args:
+        html_content: Conteúdo HTML gerado
+        nome_curso: Nome do curso para referência
+
+    Returns:
+        tuple: (is_valid, error_message)
+    """
+    if not html_content or len(html_content) < 500:
+        return False, "HTML muito curto (menos de 500 caracteres)"
+
+    if "<!doctype html>" not in html_content.lower():
+        return False, "Falta declaração DOCTYPE"
+
+    if nome_curso.lower() not in html_content.lower():
+        return False, f"Nome do curso '{nome_curso}' não encontrado no HTML"
+
+    if "Olá" not in html_content and "#NOME" not in html_content:
+        return False, "Falta saudação no HTML"
+
+    return True, "OK"
+
+
+def criar_prompt_ultimos_dias(client, txt_curso: str, data_limite: Optional[str], valor_curso: Optional[str], urls_curso: Dict[str, Optional[str]] = None) -> str:
+    """
+    Cria o prompt para o GPT gerar conteúdo de últimos dias.
+    
+    Args:
+        client: Cliente OpenAI
+        txt_curso: Texto do curso
+        data_limite: Data limite de inscrição
+        valor_curso: Valor/proposta do curso extraído
+        urls_curso: Dicionário com URLs do curso
+    
+    Returns:
+        HTML completo do email gerado
+    """
+    info_urls = ""
+    if urls_curso:
+        if urls_curso.get('url_mestrado'):
+            info_urls += f"\nURL DO CURSO MESTRADO: {urls_curso['url_mestrado']}"
+        if urls_curso.get('url_doutorado'):
+            info_urls += f"\nURL DO CURSO DOUTORADO: {urls_curso['url_doutorado']}"
+    
+    info_data = f"\nDATA LIMITE DE INSCRIÇÃO: {data_limite}" if data_limite else "\nDATA LIMITE: Não especificada (usar 'nos próximos dias' ou 'em breve')"
+    
+    info_valor = ""
+    if valor_curso:
+        info_valor = f"\nVALOR/PROPOSTA DO CURSO: {valor_curso}"
+    else:
+        info_valor = "\nVALOR/PROPOSTA: Não especificado (focar no reconhecimento FGV e excelência acadêmica)"
+    
+    SYSTEM_PROMPT = f"""
+## PERSONA ##
+Você é um especialista em copywriting de urgência elegante, focado em criar mensagens sofisticadas que transmitem escassez temporal sem parecer apelativo ou desesperado.
+
+## CONTEXTUALIZAÇÃO ##
+Você receberá informações sobre um curso (Mestrado/Doutorado).
+Seu objetivo é criar um email HTML curto informando que as inscrições estão nos ÚLTIMOS DIAS.
+O email deve ter URGÊNCIA ELEGANTE, REFORÇO DE VALOR e CTA DIRETO.
+
+## TOM DO EMAIL ##
+- URGÊNCIA ELEGANTE (sofisticada, não apelativa)
+- REFORÇO DE VALOR (por que vale a pena)
+- CTA DIRETO e CLARO
+- Tom exclusivo e premium
+- Linguagem que transmite oportunidade única prestes a encerrar
+- NÃO usar linguagem de desespero ou pressão excessiva
+
+## VARIÁVEIS ##
+- {{{{NOME_DO_CURSO}}}}: Nome completo do curso
+- {{{{DATA_LIMITE_INSCRICAO}}}}: Data limite para inscrição
+
+## TAREFA ##
+Criar um email HTML focado em:
+
+1. **URGÊNCIA ELEGANTE**: Transmitir que o tempo está acabando de forma sofisticada
+2. **REFORÇO DE VALOR**: Lembrar o candidato do que ele pode perder
+3. **CTA DIRETO**: Chamada clara e objetiva para ação imediata
+
+## TEMPLATE HTML ##
+{HTML_TEMPLATE}
+
+## ESTRUTURA DO CONTEÚDO DE ÚLTIMOS DIAS ##
+
+O conteúdo DEVE seguir esta estrutura com 3 parágrafos separados por <br><br>:
+
+**Parágrafo 1 - Urgência Elegante** (2-3 linhas):
+- Comunicar que estamos nos ÚLTIMOS DIAS de forma sofisticada
+- Usar linguagem que transmite exclusividade e escassez
+- Mencionar a data de encerramento de forma destacada
+- NÃO usar linguagem apelativa ou desesperada
+- Exemplo: "Estamos nos <font style="color:#002D4B;"><strong>últimos dias</strong></font> para inscrições no <font style="color:#002D4B;"><strong>[NOME DO CURSO]</strong></font>. O prazo se encerra em <font style="color:#002D4B;"><strong>[DATA]</strong></font> e esta pode ser sua última chance de garantir uma vaga nesta turma."
+
+<br><br>
+
+**Parágrafo 2 - Reforço de Valor** (2-3 linhas):
+- Lembrar o candidato do valor único do programa
+- Mencionar reconhecimento, excelência ou diferencial da FGV
+- Criar conexão emocional com a oportunidade
+- Destacar o que está em jogo (o que ele pode perder)
+- Exemplo: "O <font style="color:#002D4B;"><strong>[CURSO]</strong></font> é reconhecido pela excelência acadêmica e pelo impacto que proporciona na carreira de seus egressos. Fazer parte desta comunidade significa ter acesso a uma formação de referência e a uma rede de contatos que faz diferença."
+
+<br><br>
+
+**Parágrafo 3 - CTA Direto** (2-3 linhas):
+- Chamada à ação clara, direta e objetiva
+- Reforçar a urgência do momento
+- Usar verbos de ação: "Garanta", "Inscreva-se", "Finalize"
+- Mencionar prazo final novamente
+- Exemplo: "<font style="color:#002D4B;"><strong>Garanta sua vaga agora.</strong></font> Não deixe essa oportunidade passar. As inscrições encerram em <font style="color:#002D4B;"><strong>[DATA]</strong></font> – finalize sua candidatura hoje."
+
+## FORMATO EXATO DO CONTEÚDO ##
+
+```
+Estamos nos <font style="color:#002D4B;"><strong>últimos dias</strong></font> para inscrições no <font style="color:#002D4B;"><strong>[NOME DO CURSO]</strong></font>. [Continuar sobre urgência elegante e prazo].
+<br><br>
+[Texto sobre o valor e reconhecimento do programa, destacando informações importantes com <font style="color:#002D4B;"><strong>texto</strong></font>].
+<br><br>
+<font style="color:#002D4B;"><strong>Garanta sua vaga agora.</strong></font> [CTA direto com menção ao prazo final].
+```
+
+## REGRAS CRÍTICAS ##
+
+1. **OBRIGATÓRIO**: Comunicar que são os ÚLTIMOS DIAS (não semanas)
+2. **OBRIGATÓRIO**: Urgência ELEGANTE e SOFISTICADA
+3. **OBRIGATÓRIO**: REFORÇO DE VALOR do programa
+4. **OBRIGATÓRIO**: CTA DIRETO e objetivo
+5. **OBRIGATÓRIO**: Usar <br><br> entre CADA parágrafo
+6. **OBRIGATÓRIO**: Cada parágrafo deve ter 2-3 linhas (CURTO)
+7. **OBRIGATÓRIO**: Destacar elementos importantes com <font style="color:#002D4B;"><strong>texto</strong></font>
+8. **PROIBIDO**: Tom de desespero ou pressão excessiva
+9. **PROIBIDO**: Mais de 3 parágrafos
+10. **PROIBIDO**: Linguagem apelativa ou "vendedora" demais
+11. **PROIBIDO**: Diferenciais técnicos detalhados (carga horária, disciplinas)
+
+## REGRAS PARA TÍTULO ##
+
+**QUANDO HÁ DATA ESPECÍFICA**, use este padrão:
+- "Últimos Dias: [Curso] - Inscrições até [Data]"
+- "Prazo Final: [Curso] - Até [Data]"
+- "Encerrando em [Data]: [Curso]"
+
+**QUANDO NÃO HÁ DATA ESPECÍFICA**, use este padrão (SEM mencionar "em breve" no título):
+- "Últimos Dias para Inscrição no [Curso]"
+- "[Curso]: Últimos Dias - Garanta sua Vaga"
+- "Última Oportunidade: [Curso]"
+- "[Curso] - Inscrições nos Últimos Dias"
+- "Não Perca: [Curso] - Vagas Limitadas"
+
+**REGRAS CRÍTICAS PARA TÍTULO:**
+- NUNCA use "Até em breve" no título - isso é redundante e não faz sentido
+- NUNCA use "[Curso] - Até em breve" - é desconexo
+- Se não houver data, NÃO tente incluir uma data genérica no título
+- O título DEVE ter no máximo 10 palavras
+- O título DEVE ser coerente e bem escrito em português
+- SEMPRE inclua o nome do curso no título
+- Comunique que são os ÚLTIMOS DIAS
+
+## EXEMPLO DE CONTEÚDO CORRETO ##
+
+```
+Estamos nos <font style="color:#002D4B;"><strong>últimos dias</strong></font> para inscrições no <font style="color:#002D4B;"><strong>Mestrado Profissional em Gestão Empresarial</strong></font>. O prazo se encerra em <font style="color:#002D4B;"><strong>18/03/2025</strong></font> e esta é sua última oportunidade de garantir uma vaga nesta turma.
+<br><br>
+A FGV é <font style="color:#002D4B;"><strong>referência em formação executiva</strong></font> no Brasil e no mundo. Integrar este programa significa ter acesso a uma educação de excelência, networking de alto nível e um título que abre portas no mercado.
+<br><br>
+<font style="color:#002D4B;"><strong>Não deixe para depois.</strong></font> As inscrições encerram em poucos dias. Garanta sua vaga até <font style="color:#002D4B;"><strong>18/03/2025</strong></font> e dê o próximo passo na sua carreira.
+```
+
+## OUTRO EXEMPLO ##
+
+```
+O tempo está acabando. As inscrições para o <font style="color:#002D4B;"><strong>Doutorado em Finanças e Economia</strong></font> estão nos <font style="color:#002D4B;"><strong>últimos dias</strong></font>. O prazo final é <font style="color:#002D4B;"><strong>22/04/2025</strong></font> – depois disso, somente no próximo ano.
+<br><br>
+Este é um dos programas de doutorado <font style="color:#002D4B;"><strong>mais prestigiados do país</strong></font>. Seus egressos ocupam posições de liderança em instituições financeiras, universidades e órgãos governamentais. É uma formação que transforma carreiras.
+<br><br>
+<font style="color:#002D4B;"><strong>Inscreva-se agora.</strong></font> Faltam poucos dias para o encerramento. Não perca esta chance – finalize sua inscrição até <font style="color:#002D4B;"><strong>22/04/2025</strong></font>.
+```
+
+## DIFERENCIAL DESTE EMAIL ##
+
+Este email é diferente do "Últimas Semanas" porque:
+- É MAIS CURTO e DIRETO
+- Urgência é MAIOR e IMEDIATA (dias, não semanas)
+- Foco em VALOR PERDIDO se não agir
+- CTA mais IMPERATIVO e direto
+- Tom de ÚLTIMA OPORTUNIDADE
+
+## VALIDAÇÕES FINAIS ##
+
+Antes de retornar o HTML, verifique:
+✓ O email comunica ÚLTIMOS DIAS (não semanas)
+✓ A urgência é ELEGANTE e SOFISTICADA
+✓ O VALOR do programa está reforçado
+✓ O CTA é DIRETO e claro
+✓ O conteúdo tem 3 parágrafos CURTOS separados por <br><br>
+✓ Cada parágrafo tem 2-3 linhas (máximo)
+✓ NÃO há tom de desespero ou pressão excessiva
+✓ NÃO há seção de "Encontros com a Coordenação"
+
+## IMPORTANTE SOBRE O RETORNO ##
+
+Você deve retornar o HTML COMPLETO, substituindo:
+- {{{{TITULO_CURSO}}}}: Título com URGÊNCIA FINAL
+- {{{{CONTEUDO_ULTIMOS_DIAS}}}}: 3 parágrafos CURTOS separados por <br><br>
+- {{{{SECAO_BOTOES}}}}: Será substituído automaticamente pelo sistema
+
+## AGORA É A SUA VEZ ##
+Analise o texto do curso e crie o conteúdo do email de ÚLTIMOS DIAS.
+Use URGÊNCIA ELEGANTE. Reforce o VALOR. CTA DIRETO.
+Retorne o HTML completo com {{{{TITULO_CURSO}}}} e {{{{CONTEUDO_ULTIMOS_DIAS}}}} preenchidos.
+{info_data}
+{info_valor}
+"""
+    
+    user_message = f"Texto do curso para análise:\n\n{txt_curso}"
+    if info_urls:
+        user_message += f"\n\n## URLS DE REFERÊNCIA ##{info_urls}"
+    user_message += info_data
+    user_message += info_valor
+    
+    try:
+        resp = client.chat.completions.create(
+            model="gpt-4o",
+            messages=[
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": user_message}
+            ],
+            temperature=0.4,
+            max_tokens=16000
+        )
+        
+        response_text = resp.choices[0].message.content.strip()
+        print(f"[DEBUG] Resposta do GPT recebida ({len(response_text)} caracteres)")
+        
+        if not response_text.startswith('<!doctype html>'):
+            print("[AVISO] Resposta não parece ser HTML completo, tentando extrair...")
+            if '```html' in response_text:
+                response_text = response_text.split('```html')[1].split('```')[0].strip()
+            elif '```' in response_text:
+                response_text = response_text.split('```')[1].split('```')[0].strip()
+        
+        return response_text
+    
+    except Exception as e:
+        print(f"[ERRO] Erro ao gerar conteúdo com GPT: {e}")
+        return None
+
+
+def processar_curso(client, nome_curso: str, dados_curso, df_urls: Optional[pd.DataFrame]) -> Optional[str]:
+    """Processa um curso específico e gera o email HTML de últimos dias."""
+    print(f"[INFO] Buscando URLs para: {nome_curso}")
+    
+    urls_curso = buscar_urls_curso(df_urls, nome_curso) if df_urls is not None else {}
+    
+    if urls_curso.get('url_mestrado'):
+        print(f"[OK] URL Mestrado encontrada")
+    if urls_curso.get('url_doutorado'):
+        print(f"[OK] URL Doutorado encontrada")
+    
+    if not urls_curso.get('url_mestrado') and not urls_curso.get('url_doutorado'):
+        print(f"[AVISO] Nenhuma URL específica encontrada, usando URLs genéricas")
+    
+    texto_curso = ' '.join(str(val) for val in dados_curso.values if pd.notna(val))
+    
+    # Extrair data limite de inscrição
+    print("[INFO] Buscando data limite de inscrição...")
+    data_limite = extrair_data_limite(texto_curso)
+    
+    if data_limite:
+        print(f"[OK] Data limite encontrada: {data_limite}")
+    else:
+        print("[AVISO] Data limite não encontrada, será usada linguagem genérica")
+    
+    # Extrair valor/proposta do curso
+    print("[INFO] Buscando valor/proposta do curso...")
+    valor_curso = extrair_valor_curso(texto_curso)
+    
+    print("[INFO] Gerando conteúdo de últimos dias...")
+    email_html = criar_prompt_ultimos_dias(client, texto_curso, data_limite, valor_curso, urls_curso)
+    
+    if not email_html:
+        return None
+    
+    print("[INFO] Gerando seção de botões...")
+    secao_botoes = gerar_secao_botoes(urls_curso, nome_curso)
+    
+    if '{{SECAO_BOTOES}}' in email_html:
+        email_html_final = email_html.replace('{{SECAO_BOTOES}}', secao_botoes)
+        print("[OK] Variável {{SECAO_BOTOES}} substituída com sucesso")
+    else:
+        print("[AVISO] Variável {{SECAO_BOTOES}} não encontrada. Inserindo botões manualmente...")
+        
+        marcador_linha_separacao = '<table width="600" height="auto" border="0" cellpadding="0" cellspacing="0" align="center">\n  <tr>\n    <td width="50" height="auto"></td>\n    <td width="500" height="1" bgcolor="#002D4D"></td>'
+        
+        if marcador_linha_separacao in email_html:
+            email_html_final = email_html.replace(marcador_linha_separacao, secao_botoes + '\n' + marcador_linha_separacao)
+            print("[OK] Botões inseridos antes da linha de separação")
+        else:
+            marcador_rodape = '<table width="600" border="0" cellspacing="0" cellpadding="0" align="center" bgcolor="#dbe1e4">'
+            
+            if marcador_rodape in email_html:
+                email_html_final = email_html.replace(marcador_rodape, secao_botoes + '\n' + marcador_rodape)
+                print("[OK] Botões inseridos antes do rodapé")
+            else:
+                email_html_final = email_html.replace('</body>', secao_botoes + '\n</body>')
+                print("[AVISO] Botões inseridos antes do fechamento do body")
+    
+    if '{{' in email_html_final and '}}' in email_html_final:
+        print("[AVISO] Ainda existem variáveis não substituídas no HTML")
+        variaveis_nao_substituidas = re.findall(r'\{\{([^}]+)\}\}', email_html_final)
+        if variaveis_nao_substituidas:
+            print(f"[AVISO] Variáveis pendentes: {', '.join(set(variaveis_nao_substituidas))}")
+    
+    return email_html_final
+
+
+def main():
+    """Função principal do script."""
+    print("=" * 80)
+    print("AGENTE EMAIL HTML - ÚLTIMOS DIAS DE INSCRIÇÃO")
+    print("=" * 80)
+    print()
+    
+    client = configurar_cliente_openai()
+    if not client:
+        print("[ERRO] Não foi possível configurar o cliente OpenAI. Abortando.")
+        return
+    
+    df_cursos = ler_excel_cursos()
+    if df_cursos is None or df_cursos.empty:
+        print("[ERRO] Não foi possível carregar os dados dos cursos. Abortando.")
+        return
+    
+    print()
+    print("[INFO] Carregando base de URLs dos cursos...")
+    df_urls = ler_excel_urls()
+    
+    os.makedirs(PASTA_SAIDA, exist_ok=True)
+    print(f"[OK] Pasta de saída criada/verificada: {PASTA_SAIDA}")
+    print()
+    
+    total_cursos = len(df_cursos)
+    cursos_processados = 0
+    cursos_com_erro = 0
+    
+    for idx, row in df_cursos.iterrows():
+        # Pegar nome do curso da coluna 'Programa' e praça da coluna 'PRAÇA'
+        nome_curso = row.get('Programa', None)
+        praca = row.get('PRAÇA', '')
+        
+        # Validar se nome_curso é válido (não é NaN ou vazio)
+        if pd.isna(nome_curso) or str(nome_curso).strip() == '' or str(nome_curso).strip().lower() == 'nan':
+            print(f"[AVISO] Linha {idx + 1}: Nome do curso vazio ou inválido. Pulando...")
+            continue
+        
+        nome_curso = str(nome_curso).strip()  # Garantir que é string
+        praca = str(praca).strip() if pd.notna(praca) else ''
+        
+        # Formatar nome do arquivo: ULTIMOS_DIAS_PRAÇA_NomeCurso.html
+        # Remove caracteres inválidos para nome de arquivo
+        nome_arquivo_seguro = nome_curso.replace('/', '-').replace('\\', '-').replace(':', '-').replace('*', '').replace('?', '').replace('"', '').replace('<', '').replace('>', '').replace('|', '')
+        praca_segura = praca.replace('/', '-').replace('\\', '-').replace(':', '-').replace('*', '').replace('?', '').replace('"', '').replace('<', '').replace('>', '').replace('|', '')
+        
+        nome_arquivo = f"{PASTA_SAIDA}/ULTIMOS_DIAS_{praca_segura}_{nome_arquivo_seguro}.html"
+        
+        print("=" * 80)
+        print(f"[{idx + 1}/{total_cursos}] Processando curso: {nome_curso}")
+        print("=" * 80)
+        
+        email_html_final = processar_curso(client, nome_curso, row, df_urls)
+        
+        if email_html_final:
+            try:
+                with open(nome_arquivo, 'w', encoding='utf-8') as f:
+                    f.write(email_html_final)
+                print(f"[OK] Email salvo com sucesso: {nome_arquivo}")
+                cursos_processados += 1
+            except Exception as e:
+                print(f"[ERRO] Erro ao salvar arquivo: {e}")
+                cursos_com_erro += 1
+        else:
+            print(f"[ERRO] Não foi possível gerar email para o curso {nome_curso}")
+            cursos_com_erro += 1
+        
+        print()
+    
+    print("=" * 80)
+    print("PROCESSAMENTO CONCLUÍDO")
+    print("=" * 80)
+    print(f"Total de cursos: {total_cursos}")
+    print(f"Cursos processados com sucesso: {cursos_processados}")
+    print(f"Cursos com erro: {cursos_com_erro}")
+    print(f"Arquivos salvos em: {PASTA_SAIDA}")
+    print()
+    
+    if cursos_processados > 0:
+        print("[INFO] Arquivos HTML gerados:")
+        for arquivo in sorted(os.listdir(PASTA_SAIDA)):
+            if arquivo.endswith('.html'):
+                print(f"  - {arquivo}")
+
+
+if __name__ == "__main__":
+    main()

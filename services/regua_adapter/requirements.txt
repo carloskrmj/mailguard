@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+openai
+pandas
+requests
+pypdf
+tqdm
+python-docx
+openpyxl
+beautifulsoup4
+Pillow
+paramiko
+language-tool-python
+colorama

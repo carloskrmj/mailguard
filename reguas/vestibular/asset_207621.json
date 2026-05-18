@@ -1,0 +1,64 @@
+{
+  "id": 207621,
+  "customerKey": "0b0310c5-2264-4eb4-9b5b-3c68520adf39",
+  "objectID": "edb7be0a-6a76-4a32-9930-7ff1683f43e8",
+  "assetType": {
+    "id": 230,
+    "name": "jsonmessage",
+    "displayName": "JSON Message"
+  },
+  "name": "MU_M3-Todos_2026_26331_ULTIMOS-DIAS_Cadastrados_SMS",
+  "description": "SMS Gerado - Momento: M3 - N3_CADASTRADO",
+  "owner": {
+    "id": 714420695,
+    "email": "",
+    "name": "DICOM - Espinha Dorsal app user",
+    "userId": "714420695"
+  },
+  "createdDate": "2026-03-09T16:01:05.223-06:00",
+  "createdBy": {
+    "id": 714420695,
+    "email": "",
+    "name": "DICOM - Espinha Dorsal app user",
+    "userId": "714420695"
+  },
+  "modifiedDate": "2026-03-13T11:49:23.947-06:00",
+  "modifiedBy": {
+    "id": 714420695,
+    "email": "",
+    "name": "DICOM - Espinha Dorsal app user",
+    "userId": "714420695"
+  },
+  "enterpriseId": 110004981,
+  "memberId": 110004981,
+  "status": {
+    "id": 1,
+    "name": "Draft"
+  },
+  "thumbnail": {
+    "thumbnailUrl": "/v1/assets/207621/thumbnail"
+  },
+  "category": {
+    "id": 110516
+  },
+  "views": {
+    "sMS": {
+      "thumbnail": {},
+      "content": "<!doctype html>\n<html>\n<head>\n\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\t<style>\n\thtml, body { margin: 0; padding: 0; height: 100%; width: 100%; font-family: sans-serif; background-color: #ECEBEA; line-height: 1.4; }\n\t.sms-previewer { width: inherit; height: inherit; position: relative; }\n\theader { height: 45px; background-color: #16325C; text-align: center; color: #fff; padding: 12px 8px 8px; }\n\t.user-icon { width: 22px; height: 22px; margin: 0 auto 4px; background: url('https://image.s8.exacttarget.com/lib/fe8e1c72746d057a70/m/1/bdf53405-b91f-461f-b82c-d4d8fbe46097.png'); }\n\t.from-name { font-size: 12px; }\n\t.sms-content-container { padding: 24px 12px; }\n\t.text-bubble { position: relative; padding: 12px; background: white; border-radius: 10px; color: black; display: block; font-size: 14px; max-width: 214px; margin: 0px 54px 8px 7px; word-break: break-word; white-space: pre-wrap; }\n\t.text-bubble:before { content: \"\"; position: absolute; z-index: 2; bottom: -2px; left: -7px; height: 20px; border-left: 20px solid white; border-bottom-right-radius: 16px 14px; transform: translate(0, -2px); }\n\t.text-bubble:after { content: \"\"; position: absolute; z-index: 3; bottom: -2px; left: 4px; width: 26px; height: 20px; background: #ecebea; border-bottom-right-radius: 10px; transform: translate(-30px, -2px); }\n\t.clearfix:after { visibility: hidden; display: block; content: \"\"; clear: both; height: 0; }\n\t</style>\n</head>\n<body>\n\t<div class=\"sms-previewer\">\n\t\t<header><div class=\"user-icon\"></div><div class=\"from-name\">FGV</div></header>\n\t\t<div class=\"sms-content-container clearfix\">\n\t\t\t<div class=\"text-bubble\"><span>FGV: Ultimos dias p/ concluir sua inscricao no Mestrado FGV. Finalize agora: %%LinkSMS%% (p/ sair envie ENCERRAR)</span></div>\n\t\t</div>\n\t</div>\n</body>\n</html>",
+      "meta": {
+        "options": {
+          "customBlockData": {
+            "display:message": "FGV: Ultimos dias p/ concluir sua inscricao no Mestrado FGV. Finalize agora: %%LinkSMS%% (p/ sair envie ENCERRAR)",
+            "template": "sms",
+            "channel": "sms"
+          }
+        }
+      },
+      "modelVersion": 2
+    }
+  },
+  "availableViews": [
+    "sMS"
+  ],
+  "modelVersion": 2
+}

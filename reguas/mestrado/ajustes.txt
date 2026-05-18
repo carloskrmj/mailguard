@@ -1,0 +1,41 @@
+N0 --> avise-me à tudo ok, fez certo, só precisaremos assim que voltar o servidor (pasta de mailing) seguir com os headers variados nos demais e-mails:
+-Não tem exigencia de Alias
+https://www18.fgv.br/mailing/_EXT/2026/Header/institucional.png
+https://www18.fgv.br/mailing/_EXT/2026/Header/institucional_v2.png
+https://www18.fgv.br/mailing/_EXT/2026/Header/institucional_v3.png
+https://www18.fgv.br/mailing/_EXT/2026/Header/institucional_v4.png
+
+N1 -> áreas de conhecimento à tudo ok, fez certo
+
+N2 --> engajados à ajustar o alias e assunto com o %%Programa%%
+- Engajados Momento 1 - 1 peça genérica (abertura de inscrições)
+- Engajados Momento 2 - 1 peça só
+- Engajados Momento 3 - 1 peça só genérica (últimas semanas)
+
+N3 --> cadastrados à ajustar o alias e assunto com o %%Programa%%
+- Cadastrados Momento 1 - 1 peça genérica (abertura de inscrições)
+- Cadastrados Momento 3 - 1 peça só genérica (últimas semanas)
+
+----------------------------------------------------
+
+Nivel 2 - engajados
+header deve ser dinamico com tag %%Sigla%%
+O Alias também deve ser dinamico com a tag %%Sigla%%
+
+-----------------------------------------------------
+
+E-mails genéricos:
+O assunto deve vir como no exemplo: "Últimas Semanas: Inscreva-se até o dia %%DataFinalEmail%% no %%Programa%% em %%Curso%%"
+Todas essas tags podem ser utilizadas para personalizar o campo de assuntos:
+CAMPOS PERSONALIZADOS
+São esses os campos que podemos vir a usar nas peças:
+%%Nome%% - Primeiro nome do candidato
+%%Escola%% - Sigla da Escola (Ex.: EAESP) - sem o FGV, se for precisar ter o FGV, deve vir como texto na peça (Ex: FGV %%Escola%%)
+%%Sigla%% - Sigla do processo (Ex.: MPA) - para usarmos nos links, principalmente
+%%Curso%% - Nome do curso (Ex.: Administração Pública)
+%%Programa%% - Programa do curso (Ex.: Mestrado Profissional)
+(Como o nome do curso e o tipo de programa são separados, sempre que quisermos o texto inteiro "Mestrado Profissional em Administração Pública", devemos ter na peça a sequência %%Programa%% em %%Curso%%)
+%%NomeEscola%% - O nome por extenso da Escola (Ex.: Escola de Administração de Empresas de São Paulo)
+%%HashEngajados%% - Esse eu vou usar para a automação do link exclusivamente
+%%DataFinalEmail%% - Para colocarmos o dia final de inscrições nas peças
+isso se aplica somente aos níveis 2 e 3
