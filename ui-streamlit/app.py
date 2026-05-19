@@ -1098,7 +1098,7 @@ if new_file is not None:
         if processed_ok:
             st.session_state["top_new_docx_processed_sig"] = new_file_sig
 
-tab_ide, = st.tabs(["Régua IDE"])
+tab_ide, tab_mestradao = st.tabs(["Régua IDE", "Mestradão"])
 with tab_ide:
     if "generated_result" in st.session_state:
         generated_result = st.session_state["generated_result"]
