@@ -11,8 +11,7 @@ try:
 except ModuleNotFoundError:
     import sys
 
-    # Em runtime Docker, o projeto da UI fica em /app; parents[1] evita cair em "/".
-    sys.path.append(str(Path(__file__).resolve().parents[1]))
+    sys.path.append(str(Path(__file__).resolve().parents[2]))
     from html_utils import processar_html_completo
 
 from app_core.template_scoring import evaluate_template_score
