@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# Env
+.env
+.env.local
+
+# Node
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# OS
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+
+# Claude Code (configurações locais de sessão)
+.claude/
+
+# Headers gerados pela IA (locais, sobrescritos a cada geração)
+api/generated_headers/

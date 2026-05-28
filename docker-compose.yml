@@ -1,0 +1,50 @@
+name: regua_crm
+
+services:
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    env_file:
+      - .env
+    environment:
+      REGUA_CONFIG_PATH: /app/config/reguas.json
+      REGUA_SERVICE_URL_HTML: http://regua-html:8000
+      REGUA_SERVICE_URL_HTML_VESTIBULAR: http://regua-vestibular:8000
+      SFMC_ENV_PATH: /app/.env
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./.env:/app/.env:ro
+      - ./config:/app/config
+      - ./data:/app/data
+
+  regua-html:
+    build:
+      context: ./services/regua_adapter
+      dockerfile: Dockerfile
+    environment:
+      REGUA_ID: html
+      REGUA_LABEL: Mestrado e Doutorado
+      REGUA_PROJECT_ROOT: /workspace/regua
+    ports:
+      - "8010:8000"
+    volumes:
+      - type: bind
+        source: ./reguas/mestrado
+        target: /workspace/regua
+
+  regua-vestibular:
+    build:
+      context: ./services/regua_adapter
+      dockerfile: Dockerfile
+    environment:
+      REGUA_ID: html_vestibular
+      REGUA_LABEL: Vestibular
+      REGUA_PROJECT_ROOT: /workspace/regua
+    ports:
+      - "8020:8000"
+    volumes:
+      - type: bind
+        source: ./reguas/vestibular
+        target: /workspace/regua

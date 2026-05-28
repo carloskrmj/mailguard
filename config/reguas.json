@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "reguas": {
+    "ide": {
+      "label": "IDE",
+      "status": "ready",
+      "flow": {
+        "mode": "native_mail_guard",
+        "service_url": ""
+      },
+      "storage": {
+        "root": "data/reguas/ide"
+      },
+      "sfmc": {
+        "enabled": true,
+        "asset_type": "htmlemail",
+        "default_folder": {
+          "path": [
+            "MBA",
+            "2026"
+          ],
+          "folder_id": null
+        },
+        "folder_mappings": {}
+      }
+    },
+    "html": {
+      "label": "Mestrado e Doutorado",
+      "status": "ready",
+      "flow": {
+        "mode": "external_service",
+        "service_url": "http://127.0.0.1:8010",
+        "project_path": "C:/Users/PTK/Documents/FGV/PROJETOS/MAIL_GUARD/reguas/mestrado"
+      },
+      "storage": {
+        "root": "data/reguas/html"
+      },
+      "sfmc": {
+        "enabled": true,
+        "asset_type": "htmlemail",
+        "default_folder": {
+          "path": [
+            "MU",
+            "MU 2026",
+            "Nivel 3"
+          ],
+          "folder_id": null
+        },
+        "folder_mappings": {
+          "HTML_NIVEL0_AVISEME": {
+            "path": [
+              "MU",
+              "MU 2026",
+              "Nivel 0"
+            ],
+            "folder_id": null
+          },
+          "HTML_NIVEL1_HUB": {
+            "path": [
+              "MU",
+              "MU 2026",
+              "Nivel 1"
+            ],
+            "folder_id": null
+          },
+          "HTML_MOMENTO1_CADASTRADOS": {
+            "path": [
+              "MU",
+              "MU 2026",
+              "Nivel 3",
+              "M1"
+            ],
+            "folder_id": null
+          },
+          "HTML_MOMENTO3_CADASTRADOS": {
+            "path": [
+              "MU",
+              "MU 2026",
+              "Nivel 3",
+              "M3"
+            ],
+            "folder_id": null
+          }
+        }
+      }
+    },
+    "html_vestibular": {
+      "label": "Vestibular",
+      "status": "ready",
+      "flow": {
+        "mode": "external_service",
+        "service_url": "http://127.0.0.1:8020",
+        "project_path": "C:/Users/PTK/Documents/FGV/PROJETOS/MAIL_GUARD/reguas/vestibular"
+      },
+      "storage": {
+        "root": "data/reguas/html_vestibular"
+      },
+      "sfmc": {
+        "enabled": true,
+        "asset_type": "htmlemail",
+        "default_folder": {
+          "path": [
+            "DICOM",
+            "Vestibular",
+            "26.2"
+          ],
+          "folder_id": null
+        },
+        "folder_mappings": {
+          "HTML_VEST_GERAL": {
+            "path": [
+              "DICOM",
+              "Vestibular",
+              "26.2",
+              "Geral"
+            ],
+            "folder_id": null
+          },
+          "HTML_VEST_ENGAJADOS": {
+            "path": [
+              "DICOM",
+              "Vestibular",
+              "26.2",
+              "Engajados"
+            ],
+            "folder_id": null
+          },
+          "HTML_VEST_CADASTRADOS": {
+            "path": [
+              "DICOM",
+              "Vestibular",
+              "26.2",
+              "Cadastrados"
+            ],
+            "folder_id": null
+          },
+          "HTML_VEST_BOLETOS": {
+            "path": [
+              "DICOM",
+              "Vestibular",
+              "26.2",
+              "Cadastrados"
+            ],
+            "folder_id": null
+          }
+        }
+      }
+    }
+  }
+}

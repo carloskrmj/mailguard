@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+  .btn-md {
+    @apply px-4 py-2 text-sm;
+  }
+  .btn-primary {
+    @apply btn btn-md bg-fgv-700 text-white hover:bg-fgv-600 focus:ring-2 focus:ring-fgv-500/40 focus:outline-none dark:bg-fgv-500 dark:hover:bg-fgv-400 dark:text-slate-950;
+  }
+  .btn-secondary {
+    @apply btn btn-md bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 focus:ring-2 focus:ring-slate-200 focus:outline-none dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700 dark:hover:bg-slate-700 dark:focus:ring-slate-600;
+  }
+  .btn-ghost {
+    @apply btn btn-md text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800;
+  }
+  .card {
+    @apply bg-white rounded-xl border border-slate-200 shadow-card dark:bg-slate-900 dark:border-slate-800;
+  }
+  .card-header {
+    @apply flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800;
+  }
+  .card-body {
+    @apply p-5;
+  }
+  .input {
+    @apply w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-fgv-500 focus:outline-none focus:ring-2 focus:ring-fgv-500/20 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-fgv-400 dark:focus:ring-fgv-400/20;
+  }
+  .label {
+    @apply text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300;
+  }
+  .chip-blue {
+    @apply chip bg-fgv-50 text-fgv-700 dark:bg-fgv-500/15 dark:text-fgv-200;
+  }
+  .chip-amber {
+    @apply chip bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-200;
+  }
+  .chip-green {
+    @apply chip bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-200;
+  }
+  .chip-red {
+    @apply chip bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-200;
+  }
+  .progress-track {
+    @apply h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800;
+  }
+  .progress-fill {
+    @apply h-full bg-fgv-500 transition-all dark:bg-fgv-400;
+  }
+}
+
+/* Scrollbar customizations */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}

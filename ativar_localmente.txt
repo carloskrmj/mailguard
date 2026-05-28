@@ -1,0 +1,16 @@
+• Para rodar localmente de forma mais simples, use Docker (no diretório C:\Users\PTK\Documents\FGV\PROJETOS\MAIL_GUARD):
+                                                                                                                                                                    
+  docker compose up -d --build                                                                                                                                      
+                                                                                                                                                                    
+  Depois abra:                                                                                                                                                      
+                                                                                                                                                                    
+  - UI: http://localhost:8501                                                                                                                                       
+  - Health adapters: http://localhost:8010/health e http://localhost:8020/health                                                                                    
+                                                                                                                                                                    
+  Para validar containers:                                                                                                                                          
+                                                                                                                                                                    
+  docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"                                                                                                    
+                                                                                                                                                                    
+  Para parar tudo:                                                                                                                                                  
+                                                                                                                                                                    
+  docker compose down  
