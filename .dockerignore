@@ -14,3 +14,10 @@ venv/
 data/
 .env
 reguas/
+node_modules/
+ui-web/dist/
+ui-web/.vite/
+ui-web/vite.config.js
+ui-web/vite.config.d.ts
+ui-web/tsconfig.tsbuildinfo
+ui-web/tsconfig.node.tsbuildinfo
