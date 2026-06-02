@@ -12,6 +12,13 @@ services:
     volumes:
       - ./fases_geradas.md:/app/fases_geradas.md
       - ./api/generated_headers:/app/api/generated_headers
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      SFMC_AUTH_URL: ${SFMC_AUTH_URL}
+      SFMC_CLIENT_ID: ${SFMC_CLIENT_ID}
+      SFMC_CLIENT_SECRET: ${SFMC_CLIENT_SECRET}
+      SFMC_ACCOUNT_ID: ${SFMC_ACCOUNT_ID}
+    restart: always
 
   web:
     build:
